@@ -259,7 +259,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .don{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.don span{font-size:11px;color:var(--d);background:var(--s1);border-radius:5px;padding:1px 6px}
 .dsw{display:inline-block;width:28px;height:14px;border-radius:5px;background:var(--c)}
 @media(max-width:760px){.dv{grid-template-columns:1fr}.dtop{top:0}}
-.auto{color:var(--ok)}.auto.bad{color:var(--bad)}
+.campoff{width:100%;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}.auto{color:var(--ok)}.auto.bad{color:var(--bad)}
 .mini{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}.mini>div{display:flex;align-items:center;gap:10px}.mini .mono{font-size:13px}.mini .nums{flex:1}.mini .btn{padding:4px 7px}.mini .btn svg{width:15px;height:15px;margin:0}
 .hip{color:var(--m);font-size:13.5px;line-height:1.5;padding:10px 0 4px}
 @media(max-width:760px){.acch{padding:14px}.acch .at{font-size:17px}.accb .bar{bottom:calc(78px + env(safe-area-inset-bottom))}}
@@ -326,7 +326,7 @@ document.addEventListener("change",async e=>{const i=e.target.closest&&e.target.
  try{await api("enviarMetrica",tipo,{name:f.name,data:b64});toast(tipo==="meta"?"CSV da Meta enviado. Atualizando os números…":"Vendas enviadas. Atualizando…");load()}catch(err){toast("Não enviou: "+err.message,true)}});
 const temAtivos=of=>{const m=M();return!!(m&&m.temVeic&&(m.linhas||[]).some(l=>l.ativo&&(!l.oferta||l.oferta===(of||S.of))))};
 const fresco=()=>{const m=M(),p=m&&m.periodo;if(!p||!p.ate)return null;const hoje=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"})),a=new Date(p.ate+"T12:00:00"),d=Math.round((hoje-a)/864e5);return{de:p.de,ate:p.ate,dias:Math.max(0,d)}};
-function campanhas(of){const m=M();if(!m)return[];const g={},nc=new Set((m.linhas||[]).map(l=>l.conta||"")).size;(m.linhas||[]).forEach(l=>{if(l.oferta&&l.oferta!==(of||S.of))return;const k=(nc>1&&l.conta?l.conta+" · ":"")+(l.campanha||(m.temVeic?(l.ativo?"Anúncios no ar":"Anúncios desligados"):"Todos os anúncios"));const x=g[k]||(g[k]={nome:k,ativo:false,gasto:0,vendas:0,ic:0,n:0});x.gasto+=l.gasto;x.vendas+=l.vendas;x.ic+=l.ic||0;x.n++;if(l.ativo)x.ativo=true});
+function campanhas(of){const m=M();if(!m)return[];const g={},nc=new Set((m.linhas||[]).map(l=>l.conta||"")).size;(m.linhas||[]).forEach(l=>{if(!l.oferta||l.oferta!==(of||S.of))return;const k=(nc>1&&l.conta?l.conta+" · ":"")+(l.campanha||(m.temVeic?(l.ativo?"Anúncios no ar":"Anúncios desligados"):"Todos os anúncios"));const x=g[k]||(g[k]={nome:k,ativo:false,gasto:0,vendas:0,ic:0,n:0});x.gasto+=l.gasto;x.vendas+=l.vendas;x.ic+=l.ic||0;x.n++;if(l.ativo)x.ativo=true});
  return Object.values(g).sort((a,b)=>(b.ativo-a.ativo)||(b.gasto-a.gasto))}
 
 /* copies no ar: soma os anúncios de cada versão de copy */
@@ -397,7 +397,7 @@ R.semana=()=>{const sl=leva(),all=[...sl.o,...sl.t],on=all.filter(s=>!S.off[s.id
   ${soAt?`<p class="tip" style="border-top:1px solid var(--line)">Abaixo, só os anúncios ligados. O histórico de todos fica no Catálogo.</p>`:""}
   ${!c.length?`<p class="empty">Envie o CSV da Meta exportado na aba Anúncios para ver as decisões.</p>`:`<div class="today">${(()=>{const sai=act.filter(z=>z.d[0]==="Pode sair"),out=act.filter(z=>z.d[0]!=="Pode sair");return(sai.length>1?`<div class="tr"><div><b>Pausar ${sai.length} anúncios</b></div><span class="pill ${sai[0].d[1]}">Pode sair</span><p class="why">Cada um gastou ${brl(o.cpa_equilibrio)} ou mais sem nenhuma venda. Pela régua, só sai anúncio assim.</p><div class="mini">${sai.map(({x})=>`<div><b class="mono">${esc(x.copia)}</b><span class="nums">${brl(x.gasto)} · hook ${pct(x.hook)}</span>${x.ref?`<button class="btn sm" data-ler="${esc(x.ref)}" data-var="${esc(x.copia)}" aria-label="Ler a copy do ${esc(x.copia)}">${I.book}</button>`:""}</div>`).join("")}</div></div>`:sai.map(ad).join(""))+out.map(ad).join("")})()||`<p class="empty" style="padding:16px">Nenhum anúncio pede ação agora.</p>`}</div>
   ${resto.length?`<button class="linkbtn" id="restoBtn">${S.resto?"Esconder":"Ver"} ${resto.length===1?"o 1 que segue":`os ${resto.length} que seguem`} rodando sem ação</button>${S.resto?`<div class="today">${resto.map(ad).join("")}</div>`:""}`:""}`}
-  <p class="src">${M()?`Dados: ${esc((M().arquivos||{}).meta||"")}`:""}</p>`;
+  <p class="src">${M()?`Dados: ${/^API - /.test((M().arquivos||{}).meta||"")?"busca automática da Meta e da Kiwify":esc((M().arquivos||{}).meta||"")}`:""}</p>`;
  const lv=`<div class="levah"><div class="cap"><button data-cap="-1" aria-label="Menos">−</button><span><b>${S.cap}</b> criativos</span><button data-cap="1" aria-label="Mais">+</button></div><span class="muted" style="font-size:13px">${sl.o.length} de otimização · ${sl.t.length} de teste · toque num item para ver o porquê</span></div>
   ${sl.o.length?`<div class="grp">Otimização · mexe no que já vende</div>${sl.o.map(row).join("")}`:""}
   <div class="grp">Teste · mensagem nova</div>${sl.t.map(row).join("")||`<p class="empty">Sem referências novas que cabem na oferta.</p>`}
@@ -410,6 +410,7 @@ A.semana=()=>{
  $("#main").onclick=async e=>{const su=e.target.closest("[data-sau]");if(su){e.stopPropagation();S.sau[su.dataset.sau]=S.sau[su.dataset.sau]==="trocar"?"":"trocar";render();return}
   const ah=e.target.closest("[data-acch]");if(ah){const k=ah.dataset.acch,sec=ah.parentNode,op=!sec.classList.contains("on");sec.classList.toggle("on",op);S.acc[k]=op;localStorage["v2.acc"]=JSON.stringify(S.acc);return}
   if(e.target.closest("#restoBtn")){S.resto=!S.resto;render();return}
+  if(e.target.closest("#offTog")){S.offOpen=!S.offOpen;render();return}
   const k=e.target.closest("[data-ck]");if(k){e.stopPropagation();S.off[k.dataset.ck]=!S.off[k.dataset.ck];render();return}
   if(e.target.closest("a"))return;
   const s=e.target.closest(".sh");if(s){const id=s.parentNode.dataset.s;S.open[id]=!S.open[id];s.parentNode.classList.toggle("open");return}
@@ -552,7 +553,10 @@ function autoPick(sl,V){const o=OF(),LP=o.loops||[],vs=catVersoes(),st=elStats(v
 function campSt(c){const o=OF(),g=c.reduce((s,x)=>s+x.gasto,0),v=c.reduce((s,x)=>s+x.vendas,0),cpa=v?g/v:null,eq=o.cpa_equilibrio||128,alvo=o.cpa_alvo||74,es=o.cpa_escala||0;
  const[t,cl]=!v?(g>=eq?["Sem venda e já passou do corte","bad"]:["Sem venda ainda",""]):es&&cpa<=es?["Pode escalar","ok"]:cpa<=alvo?["Dentro do alvo","ok"]:cpa<=eq?["Tolerância","warn"]:["Acima do corte","bad"];return[t,cl,g,v,cpa]}
 function campHtml(){const cs=campanhas();if(!cs.length)return"";const m=M();
- return`<div class="camps">${cs.map(x=>{const[t,cl]=campSt([x]);return`<div class="camp ${x.ativo?"":"off"}"><div class="cn"><b style="font-weight:600">${esc(x.nome)}</b><span class="nums">${brl(x.gasto)} · ${x.vendas} ${x.vendas===1?"venda":"vendas"}${x.vendas?` · ${brl(x.gasto/x.vendas)} por venda`:""} · ${x.ic} IC${x.ic&&x.gasto?` a ${brl(x.gasto/x.ic)}`:""}</span></div><span class="pill ${x.ativo?cl:""}">${x.ativo?t:"Desligada"}</span></div>`}).join("")}
+ const on=cs.filter(x=>x.ativo),off=cs.filter(x=>!x.ativo),so=off.reduce((t,x)=>({gasto:t.gasto+x.gasto,vendas:t.vendas+x.vendas,ic:t.ic+x.ic}),{gasto:0,vendas:0,ic:0});
+ const offRow=off.length>1?`<button class="camp off campoff" id="offTog"><div class="cn"><b style="font-weight:600">${off.length} campanhas desligadas</b><span class="nums">${brl(so.gasto)} · ${so.vendas} ${so.vendas===1?"venda":"vendas"}${so.vendas?` · ${brl(so.gasto/so.vendas)} por venda`:""} · ${so.ic} IC</span></div><span class="pill">${S.offOpen?"Esconder":"Ver"}</span></button>`:"";
+ const lst=off.length>1?[...on,...(S.offOpen?off:[])]:cs;
+ return`<div class="camps">${offRow&&!on.length?offRow:""}${lst.map(x=>{const[t,cl]=campSt([x]);return`<div class="camp ${x.ativo?"":"off"}"><div class="cn"><b style="font-weight:600">${esc(x.nome)}</b><span class="nums">${brl(x.gasto)} · ${x.vendas} ${x.vendas===1?"venda":"vendas"}${x.vendas?` · ${brl(x.gasto/x.vendas)} por venda`:""} · ${x.ic} IC${x.ic&&x.gasto?` a ${brl(x.gasto/x.ic)}`:""}</span></div><span class="pill ${x.ativo?cl:""}">${x.ativo?t:"Desligada"}</span></div>`}).join("")}${on.length?offRow:""}
  ${m&&!m.temCampanha?`<p class="tip">Para ver a ABO e a CBO separadas, inclua a coluna <b>Nome da campanha</b> na exportação da Meta (aba Anúncios). Até lá, o painel separa pelo que está ligado e desligado.</p>`:""}</div>`}
 const dm=d=>d?String(d).slice(8,10)+"/"+String(d).slice(5,7):"";
 R.catalogo=()=>{const o=OF(),ofs=S.catAll?Object.keys(S.v2.ofertas||{}):[S.of],vs=ofs.flatMap(k=>catVersoes(k)),cnt={bom:0,med:0,ruim:0,teste:0};vs.forEach(v=>cnt[v.k[0]]++);
