@@ -209,7 +209,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .ofcard{padding:16px;margin-bottom:12px}.ofcard h3{font-size:15px;font-weight:600;margin-bottom:8px}
 .ofgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
 .ofgrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--d)}
-.ofgrid input,.ofgrid select{background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 9px;color:var(--t);font:inherit;font-size:14px}
+.ofgrid input,.ofgrid select,.inp{background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:7px 9px;color:var(--t);font:inherit;font-size:14px}
 .mec{font-size:13.5px;line-height:1.55;color:var(--m)}.mec b{color:var(--t);font-weight:600}
 .modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:#0009;padding:20px}
 .modal.on{display:flex}.mbox{background:var(--bg);border:1px solid var(--line2);border-radius:16px;max-width:460px;width:100%;padding:20px}
@@ -524,6 +524,59 @@ A.catalogo=()=>{$("#main").onclick=e=>{const f=e.target.closest("[data-cf]");if(
  if(e.target.closest("#catAll")){S.catAll=!S.catAll;render();syncCat()}}};
 
 
+/* ---------- DICIONÁRIO: o que quer dizer cada código e palavra do painel (puxa loops e ideias da oferta) ---------- */
+R.dicionario=()=>{const o=OF(),alvo=o.cpa_alvo||74,eq=o.cpa_equilibrio||128,esc_=o.cpa_escala||55,nv=o.vendas_para_validar||2,ni=(o.codigo||"DB01").slice(0,2),vr=(o.vsl||{}).ref||`${ni}-0901`;
+ const T=(id,t,p)=>`<div class="lp dic" data-q="${esc((id+" "+t+" "+p.replace(/<[^>]+>/g,"")).toLowerCase())}"><span class="id">${id}</span><div><p><b style="font-weight:600">${t}</b></p><small>${p}</small></div><div></div></div>`;
+ const sec=(h,s,rows)=>`<h2>${h}</h2>${s?`<p class="h2s">${s}</p>`:""}<div class="card">${rows.join("")}</div>`;
+ return`<div class="ph"><div><h1>Dicionário</h1><p class="sub">O que quer dizer cada código e cada palavra do painel. Loops e ideias vêm da oferta ${esc(o.codigo||"")}.</p></div><a class="btn sm" href="javascript:history.back()">Voltar</a></div>
+ <input class="inp" id="dicq" placeholder="Procurar (ex.: L3, edt, hook, frankenstein)" style="width:100%;margin:0 0 6px">
+ ${sec("Como o trabalho se divide","",[
+  T("1","O painel decide pelos números","Lê o CSV da Meta, aplica a régua, monta a leva e escolhe loop e CTA sozinho. São regras fixas, sem inteligência artificial."),
+  T("2","O Codex escreve","Lê os pedidos aprovados no Drive e faz as copies, os frankensteins e as aberturas, seguindo o LEIA-ME da esteira."),
+  T("3","Vocês aprovam","Tiago e Matheus aprovam a leva e avaliam os vídeos. É a única parte manual."),
+  T("4","O Claude mexe na ferramenta","Só quando for preciso mudar o painel ou as regras. Para o dia a dia, ele não precisa estar ligado.")])}
+ ${sec("Códigos dos criativos","",[
+  T(esc(o.codigo||"DB01"),"Oferta",`Duas letras do nicho (${ni} = diabetes) e o número da oferta nesse nicho.`),
+  T(`${ni}-0037`,"Referência","Um anúncio de concorrente que foi garimpado, lido e numerado. A pasta dele fica em <i>criativos/</i>. O número nunca é reaproveitado."),
+  T(`${ni}0037 v2`,"Anúncio nosso no ar","A nossa versão modelada da referência DB-0037. v1, v2, v3… são versões com copy diferente."),
+  T("edt","Versão editada","Mesma copy, outra edição (corte, ritmo, imagens). Conta como uma versão à parte no catálogo."),
+  T(esc(vr),"Código reservado da VSL",`Não é concorrente: são os anúncios que nascem da própria VSL. Nome no ar: ${esc(vr.replace("-",""))} v1, v2… Oferta nova usa o próximo ${ni}-09NN livre.`),
+  T("a03","Abertura","Número da abertura dentro de uma entrega (ex.: DB0037 edt a03 = 3ª abertura nova do DB0037 edt)."),
+  T("Nome","Nome padrão completo","<b>DB01_REC_AV02_G07-B03-C02_V1</b> = oferta · estilo · avatar (AV00 = sem) · gancho nº 7 · bloco do meio nº 3 · CTA nº 2 · versão de edição 1. Mudou o texto de uma parte, ela ganha número novo; mudou só a edição, sobe o V.")])}
+ ${sec("Loops desta oferta (L)","Loop é uma pergunta que o anúncio abre e a VSL responde. Quem clica quer a resposta, e ela está na VSL. “Lead” = a resposta vem logo no começo da VSL (é a preferência).",(o.loops||[]).map(l=>T(esc(l.id),esc(l.nome),`Abre: “${esc(l.abre||"")}”<br>Fecha na VSL em ${esc(l.fecha||"?")}${l.lead?" · <b>liga na lead</b>":""}${l.antes_pitch===false?" · só depois do pitch":""}`)))}
+ ${(o.ideias_vsl||[]).length?sec("Ideias da VSL (V)","Pedaços da própria VSL que viram anúncio. PT = o número da parte no roteiro da VSL.",o.ideias_vsl.map(x=>T(esc(x.id),esc(x.nome),`${esc(x.tipo)} · trecho ${esc(x.trecho)}${x.loop?` · abre ${esc(x.loop)}`:""}<br>${esc(x.resumo||"")}`))):""}
+ ${sec("O que o painel diz de cada anúncio","Faixa desta oferta, em custo por venda (CPA).",[
+  T("≤ "+brl(esc_),"Escalar",`${nv}+ vendas com custo até ${brl(esc_)}. Pode subir verba, até 25% por dia.`),
+  T("≤ "+brl(alvo),"Bom",`${nv}+ vendas dentro do alvo. Deixa rodar e faz aberturas novas.`),
+  T("≤ "+brl(eq),"Validou: variar","Vende, mas caro. A mensagem funciona: fazer aberturas novas para baixar o custo."),
+  T("&gt; "+brl(eq),"Observar","Vendeu, mas acima do corte. Não sai sozinho; vale olhar a campanha toda."),
+  T("0 venda","Pode sair",`Gastou ${brl(eq)} ou mais sem nenhuma venda. É o único caso em que um anúncio sai.`),
+  T("…","Seguir","Ainda não gastou o bastante para julgar. Não mexe."),
+  T("Cat.","Bom / Mediano / Ruim / Em teste","As mesmas faixas, usadas no Catálogo para comparar versões, loops, CTA e ideias.")])}
+ ${sec("Pedidos da leva","Otimização mexe no que já vende, uma coisa por vez. Teste traz mensagem nova.",[
+  T("O1","Aberturas novas","Mesmo corpo de um anúncio que vende, só muda o começo. Você revisa na aba Aberturas."),
+  T("O2","Frankenstein","Gancho de um anúncio que segurou a atenção mas não vendeu + corpo de um que vende."),
+  T("O3","Outra voz","Mesma copy, outra pessoa falando (homem/mulher, outra idade)."),
+  T("O4","Outro formato","Mesma copy em outro estilo (ex.: Cinemático → UGC)."),
+  T("O5","Ângulo primo","Uma referência vizinha da que vendeu, com o mesmo mecanismo."),
+  T("O6","Versão curta","Mesma mensagem em 30–40 s."),
+  T("T","Ângulo novo / Da VSL","Mensagem nova, em 3 aberturas no formato que já funciona, até validar."),
+  T("Tag","Cabe direto / Adaptável / Não cabe","Se a referência combina com a nossa oferta sem mudar nada, com ajuste, ou não serve."),
+  T("Tag","com CTA / sem CTA","Se o anúncio pede o clique no fim. O painel alterna metade com, metade sem, até os números decidirem."),
+  T("Tag","Ponto sensível","Parte da referência que não se encaixa na oferta (promessa de saúde, cura etc.). No pedido: igual ao modelo ou trocar.")])}
+ ${sec("Estilos (formato do vídeo)","",Object.entries(STY).map(([k,v])=>T(k,esc(v),"")))}
+ ${sec("Palavras e números","",[
+  T("CPA","Custo por venda","Quanto custou cada venda (gasto ÷ vendas)."),
+  T("Hook","Retenção nos 3 s","% de quem viu que passou dos 3 primeiros segundos. Mostra se o começo prende."),
+  T("CTR","Taxa de clique","% de quem viu que clicou no link."),
+  T("Ret75","Retenção a 75%","% que assistiu até 3/4 do vídeo."),
+  T("IC","Início de checkout","Gente que chegou ao carrinho. Sinal de venda antes da venda."),
+  T("Gancho","Primeira frase","O que prende nos primeiros segundos."),
+  T("Corpo","Meio do anúncio","O argumento que convence."),
+  T("Leva","Pacote da semana","Os criativos que vão ser produzidos e sobem juntos na sexta."),
+  T("Bidcap","Lance máximo","O máximo que a Meta pode pagar por venda no leilão."),
+  T("Microlead","Começo de VSL sob medida","Um início de VSL feito para casar com um criativo campeão (para o futuro).")])}`};
+A.dicionario=()=>{const q=$("#dicq");if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll(".dic").forEach(e=>{e.style.display=!v||e.dataset.q.includes(v)?"":"none"})}};
 /* ---------- GUIA: passo a passo de cada aba (botão "Guia desta aba"; abre sozinho na 1ª visita) ---------- */
 const GUIA={
  semana:[
@@ -572,6 +625,7 @@ const GUIA={
 };
 let TG=null;
 function guiaPos(r){const ph=document.querySelector("#main .ph");if(ph&&!ph.querySelector("#guiaBtn")&&GUIA[r]){const novo=!localStorage["v2.guia."+r];ph.insertAdjacentHTML("beforeend",`<button class="btn sm guia ${novo?"novo":""}" id="guiaBtn">${I.help}Guia desta aba</button>`);$("#guiaBtn").onclick=e=>{e.stopPropagation();guia(r)}}
+ if(ph&&!ph.querySelector("#dicBtn")&&r!=="dicionario"){const g=ph.querySelector("#guiaBtn");g?g.insertAdjacentHTML("beforebegin",`<span class="phb" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"></span>`):ph.insertAdjacentHTML("beforeend",`<span class="phb"></span>`);const w=ph.querySelector(".phb");if(g)w.appendChild(g);w.insertAdjacentHTML("beforeend",`<a class="btn sm" id="dicBtn" href="#dicionario">Dicionário</a>`)}
  if(TG){if(TG.r!==r)guiaFim();else guiaDraw();return}
  if(GUIA[r]&&!localStorage["v2.guia."+r]&&!document.querySelector("#main .loading")){localStorage["v2.guia."+r]=1;setTimeout(()=>{if(route()===r&&!TG)guia(r)},500)}}
 function guia(r){const st=(GUIA[r]||[]).filter(s=>!s.el||s.sempre||document.querySelector(s.el));if(!st.length)return;TG={r,i:0,st};localStorage["v2.guia."+r]=1;const b=$("#guiaBtn");if(b)b.classList.remove("novo");guiaDraw()}
