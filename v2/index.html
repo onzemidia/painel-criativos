@@ -310,9 +310,10 @@ function leva(){const o=OF(),L=LEI(),cs=copias(),V=validados().sort((a,b)=>b.ven
   out.o.push({id:"ct",tipo:"o",oferta:S.of,ref:V.ref,estilo:vf,t:`Versão curta do ${V.copia} (30–40 s)`,h:"Quinto passo: mesma mensagem, mais curta.",tags:[V.copia,"duração"],partes:[P("Corte","Manter gancho, mecanismo e CTA","Tirar a lista de receitas do meio")]})}
  const rank={"2. EDIÇÃO":0,"1. MODELAGEM":1},bc=((S.v2.banco||{})[S.of.slice(0,2)]||[]),dias=Object.fromEntries(bc.map(b=>[b.id,b]));
  const usados=new Set(cs.map(c=>c.ref));
- const cand=Object.values(L).filter(x=>{const e=(x.encaixe||{})[S.of];return e&&e.nivel!=="nao"&&!usados.has(x.ref)})
+ const cand=Object.values(L).filter(x=>{const e=(x.encaixe||{})[S.of];return e&&e.nivel!=="nao"&&!usados.has(x.ref)&&!out.o.some(y=>y.ref===x.ref)})
   .sort((a,b)=>((a.encaixe[S.of].nivel==="direto"?0:1)-(b.encaixe[S.of].nivel==="direto"?0:1))||((rank[(dias[a.ref]||{}).status]??2)-(rank[(dias[b.ref]||{}).status]??2))||(((dias[b.ref]||{}).dias||0)-((dias[a.ref]||{}).dias||0)));
  cand.forEach(x=>{const e=x.encaixe[S.of],b=dias[x.ref]||{};out.t.push({id:"t"+x.ref,tipo:"t",oferta:S.of,ref:x.ref,estilo:o.formato_teste||"CIN",qtd:3,t:`Ângulo novo: ${x.argumento}`,h:`${b.dias?`No ar há ${b.dias} dias no concorrente. `:""}3 aberturas, no formato que já funciona (${STY[o.formato_teste]||o.formato_teste||"CIN"}), até validar a mensagem.`,tags:[x.ref,ENC[e.nivel]],partes:[P("Ângulo",(x.angulo||{}).tipo||"",x.argumento),P("Encaixe",ENC[e.nivel],e.motivo)]})});
+ const vt=ideiasLeva();if(vt.length){const t2=[],a=out.t;for(let i=0;i<Math.max(a.length,vt.length);i++){if(vt[i])t2.push(vt[i]);if(a[i])t2.push(a[i])}out.t=t2}
  const nO=Math.min(out.o.length,Math.round(S.cap*.6));return autoPick({o:out.o.slice(0,nO),t:out.t.slice(0,S.cap-nO)},V)}
 
 
@@ -461,9 +462,14 @@ const FECHA={"aberto":"Aberto (a VSL fecha)","fechado no anúncio":"Fechado no p
 const DIMS=[["angulo","Ângulo",f=>f.angulo],["loop","Loop que o anúncio abre",f=>f.loop,(x,of)=>{const l=loopDe(x,of);return l?`${x} · ${l.nome}`:x}],["estado","Loop aberto ou fechado",f=>FECHA[f.loop_estado]||f.loop_estado],
  ["cta","CTA",f=>f.cta===true?"Com CTA":f.cta===false?"Sem CTA":null],["ctatipo","Para onde o CTA leva",f=>f.cta?({video:"Para o vídeo",produto:"Para o produto"}[f.cta_tipo]||null):null],
  ["sensivel","Ponto sensível",f=>{const l=sensDe(f);return l.length?l:"Nenhum"}],["nivel","Nível de consciência",f=>f.nivel],["formato","Formato",(f,v)=>STY[v.formato]||v.formato,null,true],
- ["estrutura","Estrutura",(f,v)=>v.estrutura,null,true],["prova","Prova usada",f=>f.prova],["sazonal","Época",f=>f.sazonal||"Sem data"]];
+ ["estrutura","Estrutura",(f,v)=>v.estrutura,null,true],["ideia","Ideia da VSL",f=>f.ideia,(x,of)=>{const i=((S.v2.ofertas[of||S.of]||{}).ideias_vsl||[]).find(y=>y.id===x);return i?`${x} · ${i.nome}`:x}],["prova","Prova usada",f=>f.prova],["sazonal","Época",f=>f.sazonal||"Sem data"]];
 function elStats(vs){const out={};DIMS.forEach(([k,,fn,,semFicha])=>{const m={};vs.forEach(v=>{if(!v.gasto)return;if(!v.ficha&&!semFicha)return;let val=fn(v.ficha||{},v);if(val==null||val==="")return;(Array.isArray(val)?val:[val]).forEach(x=>{const a=m[x]||(m[x]={n:0,gasto:0,vendas:0,imp:0,p3:0,ic:0});a.n++;a.gasto+=v.gasto||0;a.vendas+=v.vendas||0;a.imp+=v.imp||0;a.p3+=(v.hook||0)*(v.imp||0);a.ic+=v.ic||0})});
  Object.values(m).forEach(a=>{a.cpa=a.vendas?a.gasto/a.vendas:null;a.hook=a.imp?a.p3/a.imp:null});out[k]=m});return out}
+function ideiasLeva(){const o=OF(),I=o.ideias_vsl||[];if(!I.length||!S.st)return[];const vs=catVersoes(),usada=new Set(vs.filter(v=>v.ficha&&v.ficha.ideia&&v.gasto).map(v=>v.ficha.ideia)),ped=pedIdeias(),LP=o.loops||[];
+ const ord=x=>{const l=LP.find(y=>y.id===x.loop);return l&&l.lead?0:1};
+ return I.filter(x=>!usada.has(x.id)&&!ped.has(x.id)).sort((a,b)=>ord(a)-ord(b)).map(x=>({id:"v"+x.id,tipo:"t",oferta:S.of,ref:(o.vsl||{}).ref||"",estilo:o.formato_teste||"CIN",qtd:3,t:`Da VSL (${x.id}): ${x.nome}`,h:`Ideia tirada da própria VSL (${x.tipo}, trecho ${x.trecho}). 3 aberturas no formato que já funciona, até validar a mensagem.`,tags:["VSL",x.tipo],
+  partes:[{k:"Trecho da VSL",t:x.resumo,s:x.trecho},{k:"Gancho sugerido",t:x.gancho,s:"Ponto de partida; o Codex pode melhorar."},{k:"Ficha",t:`ideia: ${x.id}`,s:"Para o catálogo saber de onde veio."}],loopFixo:x.loop||"",sens:x.sensivel||[]}))}
+function pedIdeias(){const s=new Set();(S.st&&S.st.pedidos||[]).forEach(p=>{if(p.erro||p.status==="descartado")return;const m=String(p.pedido||"").match(/Da VSL \((V\d+)\)/);if(m)s.add(m[1])});return s}
 function sensDe(f,ref){if(f&&Array.isArray(f.sensivel))return f.sensivel;if(f&&f.saude)return["promessa de glicemia"];if(f)return[];
  const L=LEI()[ref]||{},mp=L.mapa||{},t=[...(mp.promessas||[]),...(mp.dores||[])].join(" "),e=(L.encaixe||{})[S.of],o=[];
  if(/glic|glucos|insulin/i.test(t))o.push("promessa de glicemia");if(/\bcur[ae]|revert|remédio|medicament/i.test(t))o.push("promessa de cura");
@@ -473,11 +479,12 @@ function autoPick(sl,V){const o=OF(),LP=o.loops||[],vs=catVersoes(),st=elStats(v
  const fila=LP.slice().sort((a,b)=>score(a)-score(b)||(((ls[a.id]||{}).cpa??1e9)-((ls[b.id]||{}).cpa??1e9)));
  const com=ct["Com CTA"]||{},sem=ct["Sem CTA"]||{},temOsDois=com.gasto>0&&sem.gasto>0;let pCom=.5,whyC="Metade da leva com CTA e metade sem, até os números mostrarem qual vende mais.";
  if(temOsDois&&(com.vendas||sem.vendas)){const bc=com.vendas&&(!sem.vendas||com.cpa<=sem.cpa);pCom=bc?.7:.3;whyC=`${bc?"Com":"Sem"} CTA está vendendo mais barato: fica com 70% da leva.`}
- let qi=0,k=0;[...sl.o,...sl.t].forEach(it=>{if(it.ab)return;
+ let qi=0;const kg={};[...sl.o,...sl.t].forEach(it=>{if(it.ab)return;const g=it.tipo==='o'?'o':it.loopFixo!==undefined?'vsl':'ref',k=kg[g]=(kg[g]??-1)+1;
   const doV=V&&it.ref===V.ref;let l=null,why="";if(LP.length){if(doV&&vf&&vf.loop){l=loopDe(vf.loop);why=`Mesmo loop do ${V.copia}: é modelagem do que vende.`}
-   if(!l){l=fila[qi%fila.length];qi++;why=tested(l.id)?`Loop que já rodou com o melhor custo.`:(l.lead?"Liga na lead da VSL e ainda não foi testado.":"Ainda não foi testado.")}}
-  const cta=Math.floor((k+1)*pCom)>Math.floor(k*pCom);k++;
-  const base=doV&&vf?vf:((LEI()[it.ref]||{}).ficha||null),sens=sensDe(base,it.ref);
+   if(!l&&it.loopFixo!==undefined){l=it.loopFixo?loopDe(it.loopFixo):null;why=l?"Loop que a própria ideia abre.":""}
+   if(!l&&it.loopFixo===undefined){l=fila[qi%fila.length];qi++;why=tested(l.id)?`Loop que já rodou com o melhor custo.`:(l.lead?"Liga na lead da VSL e ainda não foi testado.":"Ainda não foi testado.")}}
+  const cta=Math.floor((k+1)*pCom)>Math.floor(k*pCom);
+  const base=doV&&vf?vf:((LEI()[it.ref]||{}).ficha||null),sens=it.sens||sensDe(base,it.ref);
   if(l){it.partes.push(P("Loop",`${l.id} · ${l.abre}`,`Fecha na VSL em ${l.fecha}${l.lead?" · liga na lead":""}. ${why}`));it.tags.push(l.id)}
   it.partes.push(P("CTA",cta?"Com CTA para o vídeo (“toque e veja o vídeo”), apontando para o loop":"Sem CTA: termina com o loop aberto",whyC));it.tags.push(cta?"com CTA":"sem CTA");
   if(sens.length){const tr=S.sau[it.id]==="trocar",lst=sens.join("; ");it.partes.push(P("Ponto sensível",tr?`Trocar (${lst}) por algo que a oferta entrega`:`Igual ao modelo: mantém ${lst}`,tr?"Você pediu para trocar.":`${doV?`O ${V.copia}`:"A referência"} tem algo que pode não se encaixar (na oferta ou nas regras da Meta). Decida.`,{sau:it.id}))}
@@ -510,7 +517,9 @@ R.catalogo=()=>{const o=OF(),ofs=S.catAll?Object.keys(S.v2.ofertas||{}):[S.of],v
  ${semFicha.length?`<p class="warnbox" style="color:var(--warn);background:var(--warnS)">${semFicha.length} ${semFicha.length===1?"versão está":"versões estão"} sem ficha (${semFicha.map(v=>esc(v.copia)).join(", ")}). O Codex preenche na próxima leitura.</p>`:""}
  ${LP.length?`<h2>Loops da VSL</h2><p class="h2s">O que o anúncio pode abrir e onde a VSL fecha. A leva prefere os que ligam na lead e ainda não foram testados. ${o.vsl&&o.vsl.doc?`<a href="${esc(o.vsl.doc)}" target="_blank" rel="noopener" style="color:var(--a)">Abrir o roteiro da VSL</a>`:""}</p>
  <div class="card">${LP.map(l=>{const a=ls[l.id],kk=a?clsDe(a,o):null;return`<div class="lp"><span class="id">${esc(l.id)}</span><div><p>${esc(l.abre)}</p><small>Fecha em ${esc(l.fecha)}${l.lead?" · liga na lead":""}${l.antes_pitch===false?" · só depois do pitch":""}${l.saude?" · fala de glicemia":""}</small></div><div>${a?`<span class="cls ${kk[0]}">${kk[1]}</span><div class="nums" style="margin-top:4px;text-align:right">${a.n} ${a.n===1?"versão":"versões"} · ${brl(a.gasto)}</div>`:`<span class="cls teste">Não testado</span>`}</div></div>`}).join("")}</div>
- <p class="h2s" style="margin-top:8px">Para o futuro: microlead casada com o criativo campeão (o loop do anúncio fecha logo no começo da VSL).</p>`:""}`};
+ <p class="h2s" style="margin-top:8px">Para o futuro: microlead casada com o criativo campeão (o loop do anúncio fecha logo no começo da VSL).</p>`:""}
+ ${(o.ideias_vsl||[]).length?(()=>{const iv=st.ideia||{},pi=pedIdeias(),nx=new Set(leva().t.map(x=>(x.t.match(/^Da VSL \((V\d+)\)/)||[])[1]).filter(Boolean));return`<h2 id="ideiasH">Ideias da VSL</h2><p class="h2s">Pedaços da própria VSL que viram anúncio: bônus, garantia, objeções, provas e histórias. A leva puxa as que ainda não foram testadas, alternando com as referências.</p>
+ <div class="card">${o.ideias_vsl.map(x=>{const a=iv[x.id],kk=a?clsDe(a,o):null;return`<div class="lp"><span class="id">${esc(x.id)}</span><div><p><b style="font-weight:600">${esc(x.nome)}</b> · <span class="muted">${esc(x.tipo)}</span></p><small>“${esc(x.gancho)}”</small><small>Trecho ${esc(x.trecho)}${x.loop?` · abre ${esc(x.loop)}`:""}</small></div><div>${a?`<span class="cls ${kk[0]}">${kk[1]}</span><div class="nums" style="margin-top:4px;text-align:right">${a.n} ${a.n===1?"versão":"versões"} · ${brl(a.gasto)}</div>`:pi.has(x.id)?`<span class="pill warn">Em pedido</span>`:nx.has(x.id)?`<span class="pill acc">Na leva</span>`:`<span class="cls teste">Não testada</span>`}</div></div>`}).join("")}</div>`})():""}`};
 A.catalogo=()=>{$("#main").onclick=e=>{const f=e.target.closest("[data-cf]");if(f){S.cf=f.dataset.cf;render();return}const l=e.target.closest("[data-ler]");if(l){ler(l.dataset.ler,l.dataset.var);return}
  if(e.target.closest("#catAll")){S.catAll=!S.catAll;render();syncCat()}}};
 
@@ -524,7 +533,7 @@ const GUIA={
   {el:".camp",t:"A campanha",p:"Custo por venda de todos os anúncios juntos, comparado com a faixa da oferta. É a campanha que decide (régua de 16/12): <b>Tolerância</b> quer dizer seguir rodando e observar."},
   {el:".today",t:"Cada anúncio",p:"O rótulo diz o que fazer: <b>Escalar</b>, <b>Bom</b>, <b>Validou: variar</b>, <b>Observar</b> (já vendeu, fica no time) e <b>Pode sair</b> (gastou o corte sem nenhuma venda). <b>Ler a copy</b> mostra o texto; <b>Fazer aberturas</b> leva para a aba Aberturas."},
   {el:"#rbtn",t:"Regras",p:"Abre a faixa da oferta: alvo, corte (equilíbrio) e quantas vendas validam. Mudou aqui, fica salvo para todo mundo."},
-  {el:".levah",t:"Leva da semana",p:"Escolha quantos criativos quer no <b>− / +</b>. O painel monta a lista sozinho: <b>Otimização</b> modela o que já vende, <b>Teste</b> traz ângulos novos que cabem na oferta."},
+  {el:".levah",t:"Leva da semana",p:"Escolha quantos criativos quer no <b>− / +</b>. O painel monta a lista sozinho: <b>Otimização</b> modela o que já vende. <b>Teste</b> alterna ângulos novos das referências com <b>ideias tiradas da própria VSL</b> (bônus, garantia, objeções, provas)."},
   {el:".slot",t:"Cada criativo da leva",p:"Toque para abrir: aparece a hipótese, o <b>loop</b> que ele abre, se vai <b>com ou sem CTA</b> (o painel escolhe) e, quando o modelo tem um <b>ponto sensível</b> (algo que pode não se encaixar na oferta ou nas regras da Meta), o botão <b>Trocar</b>. O tique da esquerda tira o item da leva."},
   {el:"#aprov",t:"Aprovar leva",p:"Cria um pedido para cada item marcado. Depois, no Codex, é só dizer <b>“processa a fila”</b>."},
   {el:"#pedidosH",t:"Pedidos na esteira",p:"Tudo o que foi pedido e em que pé está. <b>Ler</b> abre a copy da referência. A <b>lixeira</b> tira o pedido da fila, e dá para desfazer."}],
@@ -548,6 +557,7 @@ const GUIA={
   {el:".vrow",t:"Cada versão",p:"Gancho, números (gasto, vendas, custo por venda, hook, retenção, custo por checkout) e a <b>ficha</b>: ângulo, loop, CTA, ponto sensível, época. <b>Ler</b> abre a copy daquela versão."},
   {el:".dim",t:"O que os números dizem",p:"Cada elemento somado em todas as versões que o usam. Quando todas usam a mesma coisa, ele avisa que ainda não dá para comparar. É daqui que a leva automática decide o que repetir e o que testar."},
   {el:".lp",t:"Loops da VSL",p:"O que o anúncio pode abrir e em que trecho a VSL fecha. A leva prefere os que <b>ligam na lead</b> e ainda não foram testados."},
+  {el:"#ideiasH",t:"Ideias da VSL",p:"Pedaços da VSL que viram anúncio. Mostra quais já rodaram, quais estão em pedido e quais entram na próxima leva."},
   {el:"#catAll",t:"Outras ofertas",p:"Quando houver mais de uma oferta, junta o catálogo de todas."}],
  resultados:[
   {el:".ph",t:"Resultados",p:"Números do último CSV da Meta (aba Anúncios), com as vendas da plataforma. O CSV ainda se envia no painel antigo, aba Métricas.",sempre:true},
