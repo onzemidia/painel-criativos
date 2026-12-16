@@ -214,7 +214,21 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:#0009;padding:20px}
 .modal.on{display:flex}.mbox{background:var(--bg);border:1px solid var(--line2);border-radius:16px;max-width:460px;width:100%;padding:20px}
 .mbox h3{font-size:17px;font-weight:600;margin-bottom:6px}.mbox p{color:var(--m);font-size:14px;line-height:1.5}.mbox .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
-@media (max-width:760px){.tabbar{grid-template-columns:repeat(5,1fr)}.ofgrid{grid-template-columns:1fr 1fr}.ab textarea{font-size:16px}}
+/* catálogo */
+.cls{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.cls.bom{background:var(--okS);color:var(--ok)}.cls.med{background:var(--warnS);color:var(--warn)}.cls.ruim{background:var(--badS);color:var(--bad)}.cls.teste{background:var(--s1);color:var(--m)}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 16px;border-top:1px solid var(--line)}.vrow:first-child{border-top:0}
+.vrow .vt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vrow .vg{color:var(--m);font-size:13.5px;line-height:1.45;grid-column:1/-1}
+.vrow .tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.mx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 10px;grid-column:1/-1;font-size:12.5px;color:var(--d);font-variant-numeric:tabular-nums}.mx b{display:block;color:var(--t);font-weight:600;font-size:13.5px}
+.dim{padding:4px 0}.dim h4{font-size:13px;font-weight:600;padding:12px 16px 4px}.dim .note{font-size:12.5px;color:var(--d);padding:0 16px 8px;line-height:1.45}
+.el{display:grid;grid-template-columns:minmax(0,1fr) 70px 70px 80px 70px;gap:8px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:13px}
+.el .n{font-variant-numeric:tabular-nums;text-align:right;color:var(--m)}.el.hd{color:var(--d);font-size:11.5px;border-top:0;padding-top:2px}
+.lp{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;padding:12px 16px;border-top:1px solid var(--line);align-items:start}.lp:first-child{border-top:0}
+.lp .id{font:600 12px var(--mono,monospace);color:var(--a);padding-top:2px}.lp p{line-height:1.45}.lp small{color:var(--d);font-size:12.5px;display:block;margin-top:2px}
+.ofsel{background:transparent;border:1px solid var(--line2);border-radius:7px;color:var(--m);font:inherit;font-size:12px;padding:2px 4px;margin-top:4px;max-width:100%}
+.camp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+@media (max-width:760px){.tabbar{grid-template-columns:repeat(6,1fr)}.mx{grid-template-columns:repeat(3,minmax(0,1fr))}.el{grid-template-columns:minmax(0,1fr) 56px 64px}.el .h{display:none}.ofgrid{grid-template-columns:1fr 1fr}.ab textarea{font-size:16px}}
 </style>
 </head>
 <body>
@@ -241,7 +255,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>(
 const pct=x=>x==null?"—":(x*100).toFixed(x<.1?1:0).replace(".",",")+"%",brl=x=>x==null?"—":"R$ "+Math.round(x).toLocaleString("pt-BR");
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const I={sem:sv('<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>'),ab:sv('<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/>'),av:sv('<path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/>'),res:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),ref:sv('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'),
- ck:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),chev:sv('<path d="M6 9l6 6 6-6"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),play:sv('<path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/>'),book:sv('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),trash:sv('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
+ ck:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),chev:sv('<path d="M6 9l6 6 6-6"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),play:sv('<path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/>'),book:sv('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),trash:sv('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),cat:sv('<path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><circle cx="18" cy="18" r="3"/><path d="M20.2 20.2 22 22"/>'),globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
 const KC={dor:"Dor",desejo:"Desejo",mecanismo:"Mecanismo",publico:"Público",solucao:"Solução que falhou",promessa:"Promessa",prova:"Prova"};
 const STY={CIN:"Cinemático",UGC:"UGC",ATO:"Ator na Tela",POD:"Podcast",REC:"Receita Estranha",REA:"React",FOF:"Fofoca",CXP:"Caixinha de Perguntas",ENT:"Entrevista",NOT:"Notícia",TEL:"Tela Dividida",TIK:"TikTok",REE:"Reels",IMG:"Imagem IA",VIA:"Vídeo IA",VET:"Vídeo Vetor",HAC:"Hack do Corpo"};
 const ENC={direto:"Cabe direto",adaptavel:"Adaptável",nao:"Não cabe"};
@@ -254,21 +268,22 @@ function confirmar(t,p,ok){$("#mbox").innerHTML=`<h3>${esc(t)}</h3><p>${p}</p><d
 
 /* ---------- estado ---------- */
 const S={role:localStorage["v2.role"]||"TM",of:localStorage["v2.of"]||"DB01",cap:+localStorage["v2.cap"]||10,off:{},open:{},rk:"g",ref:"cabem",q:"",cur:0,playing:false,lf:"",
- st:null,met:null,v2:null,at:0,ab:{},abSel:null,tr:{}};
-async function load(){try{const [st,met,v2]=await Promise.all([api("getState"),api("getMetricas").catch(e=>({erro:String(e)})),api("getV2")]);S.st=st;S.met=met;S.v2=v2;S.at=Date.now();if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];render()}
+ st:null,met:null,v2:null,at:0,ab:{},abSel:null,tr:{},cat:{},catAll:false,cf:"todas",sau:{}};
+async function load(){try{const [st,met,v2]=await Promise.all([api("getState"),api("getMetricas").catch(e=>({erro:String(e)})),api("getV2")]);S.st=st;S.met=met;S.v2=v2;S.at=Date.now();if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];render();syncCat()}
  catch(e){$("#main").innerHTML=`<div class="page"><div class="loading"><h3>Não consegui ler o Drive</h3><p>${esc(e.message||e)}</p><button class="btn" onclick="load()">Tentar de novo</button></div></div>`}}
 const OF=()=>S.v2.ofertas[S.of]||{};
 const LEI=()=>S.v2.leituras||{};
 const M=()=>S.met&&!S.met.erro?S.met:null;
 
 /* copies no ar: soma os anúncios de cada versão de copy */
-function copias(){const m=M();if(!m)return[];const g={};(m.linhas||[]).forEach(l=>{if(!l.copia)return;const x=g[l.copia]||(g[l.copia]={copia:l.copia,ref:l.ref,argumento:l.argumento,estrutura:l.estrutura,formato:l.formato,gancho:l.gancho,gasto:0,vendas:0,imp:0,p3:0});x.gasto+=l.gasto;x.vendas+=l.vendas;x.imp+=l.imp;x.p3+=(l.taxas.hook||0)*l.imp});
- return Object.values(g).map(x=>Object.assign(x,{hook:x.imp?x.p3/x.imp:null,cpa:x.vendas?x.gasto/x.vendas:null}))}
-function decide(c){const o=OF(),alvo=o.cpa_alvo||70,eq=o.cpa_equilibrio||116,nv=o.vendas_para_validar||2;
- if(c.vendas>=nv&&c.cpa<=alvo)return["Escalar","ok",`${c.vendas} vendas a ${brl(c.cpa)}, dentro do alvo de ${brl(alvo)}. Duplique e suba a verba.`,true];
- if(c.vendas>=nv)return["Validou: variar","acc",`${c.vendas} vendas a ${brl(c.cpa)} (alvo ${brl(alvo)}, equilíbrio ${brl(eq)}). A mensagem vende: faça aberturas novas para baixar o custo.`,true];
- if(!c.vendas&&c.gasto>=eq)return["Matar","bad",`Gastou ${brl(c.gasto)} sem vender (limite: ${brl(eq)}). Libera a verba para a leva nova.`];
- if(c.vendas&&c.cpa>eq&&c.gasto>=2*eq)return["Matar","bad",`Custo por venda de ${brl(c.cpa)}, acima do equilíbrio de ${brl(eq)}.`];
+function copias(of){of=of||S.of;const m=M();if(!m)return[];const g={};(m.linhas||[]).forEach(l=>{if(!l.copia||(l.oferta&&l.oferta!==of))return;const x=g[l.copia]||(g[l.copia]={copia:l.copia,ref:l.ref,argumento:l.argumento,estrutura:l.estrutura,formato:l.formato,gancho:l.gancho,gasto:0,vendas:0,imp:0,p3:0,ic:0,cS:0,rS:0,pS:0});const t=l.taxas||{};x.gasto+=l.gasto;x.vendas+=l.vendas;x.imp+=l.imp;x.ic+=l.ic||0;x.p3+=(t.hook||0)*l.imp;x.cS+=(t.ctr||0)*l.imp;x.rS+=(t.ret75||0)*l.imp;x.pS+=(t.play||0)*l.imp});
+ return Object.values(g).map(x=>Object.assign(x,{hook:x.imp?x.p3/x.imp:null,ctr:x.imp?x.cS/x.imp:null,ret75:x.imp?x.rS/x.imp:null,play:x.imp?x.pS/x.imp:null,cpa:x.vendas?x.gasto/x.vendas:null}))}
+function decide(c){const o=OF(),alvo=o.cpa_alvo||74,eq=o.cpa_equilibrio||128,esc_=o.cpa_escala||0,nv=o.vendas_para_validar||2;
+ if(c.vendas>=nv&&esc_&&c.cpa<=esc_)return["Escalar","ok",`${c.vendas} vendas a ${brl(c.cpa)}, abaixo de ${brl(esc_)}. Pode subir a verba (até 25% por dia).`,true];
+ if(c.vendas>=nv&&c.cpa<=alvo)return["Bom","ok",`${c.vendas} vendas a ${brl(c.cpa)}, dentro do alvo de ${brl(alvo)}. Deixe rodar e faça aberturas novas.`,true];
+ if(c.vendas>=nv&&c.cpa<=eq)return["Validou: variar","acc",`${c.vendas} vendas a ${brl(c.cpa)}: na faixa de tolerância (alvo ${brl(alvo)}, corte ${brl(eq)}). A mensagem vende: faça aberturas novas para baixar o custo.`,true];
+ if(!c.vendas&&c.gasto>=eq)return["Pode sair","bad",`Gastou ${brl(c.gasto)} sem nenhuma venda (limite: ${brl(eq)}). Pela régua, só sai anúncio assim.`];
+ if(c.vendas&&c.cpa>eq)return["Observar","warn",`${c.vendas} ${c.vendas===1?"venda":"vendas"} a ${brl(c.cpa)}, acima de ${brl(eq)}. Já vendeu, então fica no time: quem decide é o custo da campanha.`];
  return["Seguir","",c.vendas?`${c.vendas} venda a ${brl(c.cpa)}. Falta ${nv-c.vendas} para validar.`:`Gastou ${brl(c.gasto)} de ${brl(eq)} sem vender.`]}
 const validados=()=>copias().filter(c=>decide(c)[3]);
 
@@ -288,14 +303,16 @@ function leva(){const o=OF(),L=LEI(),cs=copias(),V=validados().sort((a,b)=>b.ven
  const cand=Object.values(L).filter(x=>{const e=(x.encaixe||{})[S.of];return e&&e.nivel!=="nao"&&!usados.has(x.ref)})
   .sort((a,b)=>((a.encaixe[S.of].nivel==="direto"?0:1)-(b.encaixe[S.of].nivel==="direto"?0:1))||((rank[(dias[a.ref]||{}).status]??2)-(rank[(dias[b.ref]||{}).status]??2))||(((dias[b.ref]||{}).dias||0)-((dias[a.ref]||{}).dias||0)));
  cand.forEach(x=>{const e=x.encaixe[S.of],b=dias[x.ref]||{};out.t.push({id:"t"+x.ref,tipo:"t",oferta:S.of,ref:x.ref,estilo:o.formato_teste||"CIN",qtd:3,t:`Ângulo novo: ${x.argumento}`,h:`${b.dias?`No ar há ${b.dias} dias no concorrente. `:""}3 aberturas, no formato que já funciona (${STY[o.formato_teste]||o.formato_teste||"CIN"}), até validar a mensagem.`,tags:[x.ref,ENC[e.nivel]],partes:[P("Ângulo",(x.angulo||{}).tipo||"",x.argumento),P("Encaixe",ENC[e.nivel],e.motivo)]})});
- const nO=Math.min(out.o.length,Math.round(S.cap*.6));return{o:out.o.slice(0,nO),t:out.t.slice(0,S.cap-nO)}}
+ const nO=Math.min(out.o.length,Math.round(S.cap*.6));return autoPick({o:out.o.slice(0,nO),t:out.t.slice(0,S.cap-nO)},V)}
+
 
 /* ---------- casca ---------- */
-const PAGES={semana:["Semana",I.sem],aberturas:["Aberturas",I.ab],avaliar:["Avaliar",I.av],resultados:["Resultados",I.res],referencias:["Referências",I.ref]};
+const PAGES={semana:["Semana",I.sem],aberturas:["Aberturas",I.ab],avaliar:["Avaliar",I.av],catalogo:["Catálogo",I.cat],resultados:["Resultados",I.res],referencias:["Referências",I.ref]};
 const route=()=>(location.hash.slice(1)||"semana").split("/")[0];
 const pend=()=>(S.st?S.st.pedidos:[]).flatMap(p=>p.status==="rascunho"?[]:p.itens.filter(i=>!i.decisao&&i.video).map(i=>({p,i})));
 function nav(){const r=route(),n={avaliar:pend().length};const h=Object.entries(PAGES).map(([k,[t,ic]])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${ic}<span>${t}</span>${n[k]?`<span class="n">${n[k]}</span>`:""}</a>`).join("");
- $("#nav").innerHTML=h;$("#tabbar").innerHTML=h;const o=OF();$("#ofname").textContent=`${o.codigo||""} · ${o.nome||""} · ${IDI[o.idioma]||o.idioma||""}`;
+ $("#nav").innerHTML=h;$("#tabbar").innerHTML=h;const o=OF(),ofs=Object.values(S.v2.ofertas||{});$("#ofname").innerHTML=ofs.length>1?`<select class="ofsel" id="ofsel">${ofs.map(x=>`<option value="${esc(x.codigo)}" ${x.codigo===S.of?"selected":""}>${esc(x.codigo)} · ${esc(x.nome||"")}</option>`).join("")}</select>`:esc(`${o.codigo||""} · ${o.nome||""} · ${IDI[o.idioma]||o.idioma||""}`);
+ const os_=$("#ofsel");if(os_)os_.onchange=()=>{S.of=os_.value;localStorage["v2.of"]=S.of;render();syncCat()};
  $("#who").innerHTML=[["MT","Matheus"],["TM","Tiago"]].map(([k,n])=>`<button data-who="${k}" aria-pressed="${S.role===k}">${n}</button>`).join("");
  const mn=Math.round((Date.now()-S.at)/60000);$("#sync").innerHTML=`Atualizado ${mn<1?"agora":`há ${mn} min`} · <button id="resync">Atualizar</button>`}
 function render(){if(!S.st)return;nav();const r=route();$("#main").innerHTML=`<div class="page">${(R[r]||R.semana)()}</div>`;(A[r]||(()=>{}))()}
@@ -313,12 +330,12 @@ function pedidosHtml(){const ps=(S.st.pedidos||[]).filter(p=>!p.erro),at=ps.filt
  <div class="card">${list.map(row).join("")||`<p class="empty">Nenhum pedido em andamento.</p>`}${fim.length?`<button class="linkbtn" id="pedAll">${S.pedAll?"Esconder finalizados":`Mostrar os ${fim.length} finalizados`}</button>`:""}</div>`}
 R.semana=()=>{const sl=leva(),all=[...sl.o,...sl.t],on=all.filter(s=>!S.off[s.id]&&!s.ab).length,c=copias().sort((a,b)=>b.gasto-a.gasto),o=OF();
  const row=s=>`<div class="slot ${S.off[s.id]?"off":""} ${S.open[s.id]?"open":""}" data-s="${s.id}"><div class="sh">${s.ab?`<span class="ck" style="background:var(--a);border-color:var(--a);color:#1a1918">${I.ab}</span>`:`<span class="ck" data-ck="${s.id}">${I.ck}</span>`}<div><div class="st">${esc(s.t)}</div><div class="sp">${esc(s.h)}</div><div class="tags"><span class="tag t ${s.tipo==="o"?"o":"x"}">${s.tipo==="o"?"Otimização":"Teste"}</span>${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${s.ab?`<a class="btn sm pri" href="#aberturas" style="margin-left:auto">Abrir aberturas</a>`:""}</div></div><span class="chev">${I.chev}</span></div>
-  <div class="sd">${s.partes.map(p=>`<div class="part"><span class="pk">${esc(p.k)}</span><span>${esc(p.t)}</span>${p.s?`<small>${esc(p.s)}</small>`:""}</div>`).join("")}</div></div>`;
+  <div class="sd">${s.partes.map(p=>`<div class="part"><span class="pk">${esc(p.k)}</span><span>${esc(p.t)}${p.sau?` <button class="btn sm" data-sau="${esc(p.sau)}" style="margin-left:6px">${S.sau[p.sau]==="trocar"?"Manter igual ao modelo":"Trocar"}</button>`:""}</span>${p.s?`<small>${esc(p.s)}</small>`:""}</div>`).join("")}</div></div>`;
  return`<div class="ph"><div><h1>Semana</h1><p class="sub">O que fazer hoje e o que produzir</p></div></div>
- <h2>Hoje</h2><p class="h2s">Pelo custo por venda: alvo ${brl(o.cpa_alvo)}, equilíbrio ${brl(o.cpa_equilibrio)}. ${M()?`Dados de ${esc((M().arquivos||{}).meta||"")}`:"Sem arquivo da Meta por anúncio ainda."}</p>
+ <h2>Hoje</h2><p class="h2s">Faixa da oferta: escala até ${brl(o.cpa_escala)}, alvo ${brl(o.cpa_alvo)}, corte ${brl(o.cpa_equilibrio)}. ${M()?`Dados de ${esc((M().arquivos||{}).meta||"")}`:"Sem arquivo da Meta por anúncio ainda."}</p>
  <div class="card"><div class="cardh"><b style="font-weight:600">${c.length} copies no ar</b><button class="btn sm" id="rbtn">Regras</button></div>
   <div class="rules ${S.rOpen?"on":""}" id="rules"><label>CPA alvo <input id="r_alvo" type="number" value="${o.cpa_alvo||""}"></label><label>Equilíbrio <input id="r_eq" type="number" value="${o.cpa_equilibrio||""}"></label><label>Vendas para validar <input id="r_nv" type="number" value="${o.vendas_para_validar||2}"></label><span class="muted" style="font-size:12px">Fica salvo na oferta.</span></div>
-  <div class="today">${c.map(x=>{const[d,cl,w,v]=decide(x);return`<div class="tr"><div><b class="mono" style="font-size:13px">${esc(x.copia)}</b> <span class="nums">· ${brl(x.gasto)} · ${x.vendas} ${x.vendas===1?"venda":"vendas"} · hook ${pct(x.hook)}</span></div><span class="pill ${cl}">${d}</span><p class="why">${esc(w)}</p><div class="vact">${x.ref?`<button class="btn sm" data-ler="${esc(x.ref)}" data-var="${esc(x.copia)}">${I.book}Ler a copy</button>`:""}${v?`<a class="btn sm pri" href="#aberturas/${encodeURIComponent(x.copia)}">${I.ab}Fazer aberturas</a>`:""}</div></div>`}).join("")||`<p class="empty">Envie o CSV da Meta exportado na aba Anúncios para ver as decisões.</p>`}</div></div>
+  ${campHtml(c)}<div class="today">${c.map(x=>{const[d,cl,w,v]=decide(x);return`<div class="tr"><div><b class="mono" style="font-size:13px">${esc(x.copia)}</b> <span class="nums">· ${brl(x.gasto)} · ${x.vendas} ${x.vendas===1?"venda":"vendas"} · hook ${pct(x.hook)}</span></div><span class="pill ${cl}">${d}</span><p class="why">${esc(w)}</p><div class="vact">${x.ref?`<button class="btn sm" data-ler="${esc(x.ref)}" data-var="${esc(x.copia)}">${I.book}Ler a copy</button>`:""}${v?`<a class="btn sm pri" href="#aberturas/${encodeURIComponent(x.copia)}">${I.ab}Fazer aberturas</a>`:""}</div></div>`}).join("")||`<p class="empty">Envie o CSV da Meta exportado na aba Anúncios para ver as decisões.</p>`}</div></div>
  <h2>Leva da semana</h2><p class="h2s">Otimização do que vende e teste de ângulos novos, cada um com uma hipótese.</p>
  <div class="levah"><div class="cap"><button data-cap="-1" aria-label="Menos">−</button><span><b>${S.cap}</b> criativos</span><button data-cap="1" aria-label="Mais">+</button></div><span class="muted" style="font-size:13px">${sl.o.length} de otimização · ${sl.t.length} de teste</span></div>
  ${sl.o.length?`<div class="grp">Otimização · na ordem do Filemon</div>${sl.o.map(row).join("")}`:""}
@@ -326,7 +343,8 @@ R.semana=()=>{const sl=leva(),all=[...sl.o,...sl.t],on=all.filter(s=>!S.off[s.id
  <div class="bar"><p><b>${on}</b> pedidos marcados</p><button class="btn pri" id="aprov">Aprovar leva</button></div>
  ${pedidosHtml()}`};
 A.semana=()=>{
- $("#main").onclick=async e=>{const k=e.target.closest("[data-ck]");if(k){e.stopPropagation();S.off[k.dataset.ck]=!S.off[k.dataset.ck];render();return}
+ $("#main").onclick=async e=>{const su=e.target.closest("[data-sau]");if(su){e.stopPropagation();S.sau[su.dataset.sau]=S.sau[su.dataset.sau]==="trocar"?"":"trocar";render();return}
+  const k=e.target.closest("[data-ck]");if(k){e.stopPropagation();S.off[k.dataset.ck]=!S.off[k.dataset.ck];render();return}
   if(e.target.closest("a"))return;
   const s=e.target.closest(".sh");if(s){const id=s.parentNode.dataset.s;S.open[id]=!S.open[id];s.parentNode.classList.toggle("open");return}
   const c=e.target.closest("[data-cap]");if(c){S.cap=Math.min(30,Math.max(4,S.cap+ +c.dataset.cap));localStorage["v2.cap"]=S.cap;render();return}
@@ -412,6 +430,76 @@ function drawSheet(){const Lr=FULL[S.lcode],m=Lr.mapa||{},e=(Lr.encaixe||{})[S.o
   <div class="ptabs"><div class="seg">${[["resumo","Resumo"],["copy","Copy"],["mapa","Dores e desejos"]].map(([k,n])=>`<button data-lt="${k}" aria-pressed="${LT===k}">${n}</button>`).join("")}</div></div><div class="pbody">${body}</div>`}
 $("#sheet").onclick=e=>{if(e.target.closest("[data-close]")){$("#sheet").classList.remove("on");return}const t=e.target.closest("[data-lt]");if(t){LT=t.dataset.lt;drawSheet();$(".pbody").scrollTop=0;return}const f=e.target.closest("[data-lf]");if(f){S.lf=S.lf===f.dataset.lf?"":f.dataset.lf;drawSheet()}};
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sheet").classList.remove("on");$("#modal").classList.remove("on")}});
+
+/* ---------- CATÁLOGO: histórico por oferta, classificação pela faixa, elementos e loops ---------- */
+const MES={jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
+function periodo(){const n=((M()||{}).arquivos||{}).meta||"",d=[...n.matchAll(/(\d{1,2})-de-([a-zç]{3})[a-zç]*-de-(\d{4})/gi)].map(m=>`${m[3]}-${String(MES[m[2].toLowerCase()]||1).padStart(2,"0")}-${m[1].padStart(2,"0")}`);
+ return{arquivo:n,inicio:d[0]||"",fim:d[d.length-1]||(n.match(/^(\d{4}-\d{2}-\d{2})/)||[])[1]||""}}
+async function syncCat(){const of=S.of,cs=copias(of),p=periodo();
+ try{S.cat[of]=await api("catalogo",of,cs.length&&p.fim?{arquivo:p.arquivo,inicio:p.inicio,fim:p.fim,versoes:cs.map(c=>({copia:c.copia,ref:c.ref,formato:c.formato,argumento:c.argumento,estrutura:c.estrutura,gancho:c.gancho,gasto:c.gasto,vendas:c.vendas,imp:c.imp,ic:c.ic,hook:c.hook,ret75:c.ret75,ctr:c.ctr,play:c.play}))}:null)}catch(e){console.warn("catálogo",e)}
+ if(S.catAll)for(const k of Object.keys(S.v2.ofertas||{}))if(!S.cat[k])try{S.cat[k]=await api("catalogo",k,null)}catch(e){}
+ if(route()==="catalogo")render()}
+function fichaDe(copia,ref){const L=LEI()[ref];if(!L)return null;const vk=(String(copia||"").match(/\b(v\d{1,2}|edt)\b/i)||[])[1],V=L.variantes||{};return((vk&&V[vk.toLowerCase()])||(!vk&&V.v1)||{}).ficha||L.ficha||null}
+function clsDe(v,o){const alvo=o.cpa_alvo||74,eq=o.cpa_equilibrio||128,nv=o.vendas_para_validar||2,cpa=v.vendas?v.gasto/v.vendas:null;
+ if(v.vendas>=nv&&cpa<=alvo)return["bom","Bom"];if(v.vendas&&cpa<=eq)return["med","Mediano"];
+ if((!v.vendas&&v.gasto>=eq)||(v.vendas&&cpa>eq&&v.gasto>=2*eq))return["ruim","Ruim"];return["teste","Em teste"]}
+function catVersoes(of){of=of||S.of;const st=((S.cat[of]||{}).versoes)||{},cur=Object.fromEntries(copias(of).map(c=>[c.copia,c])),keys=new Set([...Object.keys(st),...Object.keys(cur)]);
+ return[...keys].map(k=>{const c=cur[k],v=Object.assign({},st[k]||{},c?{copia:c.copia,ref:c.ref,formato:c.formato,argumento:c.argumento,estrutura:c.estrutura,gancho:c.gancho,gasto:c.gasto,vendas:c.vendas,imp:c.imp,ic:c.ic,hook:c.hook,ret75:c.ret75,ctr:c.ctr,noAr:true}:{});
+  v.of=of;v.ficha=fichaDe(v.copia,v.ref);v.cpa=v.vendas?v.gasto/v.vendas:null;v.k=clsDe(v,S.v2.ofertas[of]||{});return v})}
+const loopDe=(id,of)=>((S.v2.ofertas[of||S.of]||{}).loops||[]).find(l=>l.id===id);
+const FECHA={"aberto":"Aberto (a VSL fecha)","fechado no anúncio":"Fechado no próprio anúncio"};
+const DIMS=[["angulo","Ângulo",f=>f.angulo],["loop","Loop que o anúncio abre",f=>f.loop,(x,of)=>{const l=loopDe(x,of);return l?`${x} · ${l.nome}`:x}],["estado","Loop aberto ou fechado",f=>FECHA[f.loop_estado]||f.loop_estado],
+ ["cta","CTA",f=>f.cta===true?"Com CTA":f.cta===false?"Sem CTA":null],["ctatipo","Para onde o CTA leva",f=>f.cta?({video:"Para o vídeo",produto:"Para o produto"}[f.cta_tipo]||null):null],
+ ["saude","Promessa de saúde",f=>f.saude?"Fala de glicemia":"Não fala de glicemia"],["nivel","Nível de consciência",f=>f.nivel],["formato","Formato",(f,v)=>STY[v.formato]||v.formato,null,true],
+ ["estrutura","Estrutura",(f,v)=>v.estrutura,null,true],["prova","Prova usada",f=>f.prova],["sazonal","Época",f=>f.sazonal||"Sem data"]];
+function elStats(vs){const out={};DIMS.forEach(([k,,fn,,semFicha])=>{const m={};vs.forEach(v=>{if(!v.gasto)return;if(!v.ficha&&!semFicha)return;let val=fn(v.ficha||{},v);if(val==null||val==="")return;(Array.isArray(val)?val:[val]).forEach(x=>{const a=m[x]||(m[x]={n:0,gasto:0,vendas:0,imp:0,p3:0,ic:0});a.n++;a.gasto+=v.gasto||0;a.vendas+=v.vendas||0;a.imp+=v.imp||0;a.p3+=(v.hook||0)*(v.imp||0);a.ic+=v.ic||0})});
+ Object.values(m).forEach(a=>{a.cpa=a.vendas?a.gasto/a.vendas:null;a.hook=a.imp?a.p3/a.imp:null});out[k]=m});return out}
+function autoPick(sl,V){const o=OF(),LP=o.loops||[],vs=catVersoes(),st=elStats(vs),ls=st.loop||{},ct=st.cta||{},vf=V?fichaDe(V.copia,V.ref):null,P=(k,t,s,x)=>Object.assign({k,t,s},x||{});
+ const tested=id=>(ls[id]||{}).gasto>0,score=l=>(l.antes_pitch===false?4:0)+(l.lead?0:2)+(tested(l.id)?1:0);
+ const fila=LP.slice().sort((a,b)=>score(a)-score(b)||(((ls[a.id]||{}).cpa??1e9)-((ls[b.id]||{}).cpa??1e9)));
+ const com=ct["Com CTA"]||{},sem=ct["Sem CTA"]||{},temOsDois=com.gasto>0&&sem.gasto>0;let pCom=.5,whyC="Metade da leva com CTA e metade sem, até os números mostrarem qual vende mais.";
+ if(temOsDois&&(com.vendas||sem.vendas)){const bc=com.vendas&&(!sem.vendas||com.cpa<=sem.cpa);pCom=bc?.7:.3;whyC=`${bc?"Com":"Sem"} CTA está vendendo mais barato: fica com 70% da leva.`}
+ let qi=0,k=0;[...sl.o,...sl.t].forEach(it=>{if(it.ab)return;
+  const doV=V&&it.ref===V.ref;let l=null,why="";if(LP.length){if(doV&&vf&&vf.loop){l=loopDe(vf.loop);why=`Mesmo loop do ${V.copia}: é modelagem do que vende.`}
+   if(!l){l=fila[qi%fila.length];qi++;why=tested(l.id)?`Loop que já rodou com o melhor custo.`:(l.lead?"Liga na lead da VSL e ainda não foi testado.":"Ainda não foi testado.")}}
+  const cta=Math.floor((k+1)*pCom)>Math.floor(k*pCom);k++;
+  const base=doV&&vf?vf:((LEI()[it.ref]||{}).ficha||null),mp=(LEI()[it.ref]||{}).mapa||{},falaSaude=base?!!base.saude:/glic|glucos|insulin/i.test([...(mp.promessas||[]),...(mp.dores||[])].join(" "));
+  if(l){it.partes.push(P("Loop",`${l.id} · ${l.abre}`,`Fecha na VSL em ${l.fecha}${l.lead?" · liga na lead":""}. ${why}`));it.tags.push(l.id)}
+  it.partes.push(P("CTA",cta?"Com CTA para o vídeo (“toque e veja o vídeo”), apontando para o loop":"Sem CTA: termina com o loop aberto",whyC));it.tags.push(cta?"com CTA":"sem CTA");
+  if(falaSaude){const tr=S.sau[it.id]==="trocar";const qm=doV?`o ${V.copia}`:"a referência";it.partes.push(P("Saúde",tr?"Trocar a promessa de glicemia por textura e sabor do bolo":`Igual ao modelo: fala de glicemia como ${qm}`,tr?"Você pediu para trocar.":`${doV?"O escalado":"A referência"} fala de glicemia. A Meta pode reprovar; decida.`,{sau:it.id}))}
+  it.loop=l&&l.id;it.cta=cta});
+ return sl}
+function campHtml(c){if(!c.length)return"";const o=OF(),g=c.reduce((s,x)=>s+x.gasto,0),v=c.reduce((s,x)=>s+x.vendas,0),cpa=v?g/v:null,eq=o.cpa_equilibrio||128,alvo=o.cpa_alvo||74,es=o.cpa_escala||0;
+ const[t,cl]=!v?(g>=eq?["Sem venda e já passou do corte","bad"]:["Sem venda ainda",""]):es&&cpa<=es?["Pode escalar","ok"]:cpa<=alvo?["Dentro do alvo","ok"]:cpa<=eq?["Tolerância","warn"]:["Acima do corte","bad"];
+ return`<div class="camp"><b style="font-weight:600">Campanha</b><span class="nums">todos os anúncios da oferta no arquivo · ${brl(g)} · ${v} ${v===1?"venda":"vendas"} · custo por venda ${brl(cpa)}</span><span class="pill ${cl}">${t}</span></div>`}
+const dm=d=>d?String(d).slice(8,10)+"/"+String(d).slice(5,7):"";
+R.catalogo=()=>{const o=OF(),ofs=S.catAll?Object.keys(S.v2.ofertas||{}):[S.of],vs=ofs.flatMap(k=>catVersoes(k)),cnt={bom:0,med:0,ruim:0,teste:0};vs.forEach(v=>cnt[v.k[0]]++);
+ const ord={bom:0,med:1,teste:2,ruim:3},list=vs.filter(v=>S.cf==="todas"||v.k[0]===S.cf).sort((a,b)=>ord[a.k[0]]-ord[b.k[0]]||(b.vendas-a.vendas)||(b.gasto-a.gasto));
+ const eq=o.cpa_equilibrio||128,st=elStats(vs),semFicha=vs.filter(v=>!v.ficha&&v.gasto);
+ const ftag=f=>f?[f.angulo,f.loop,f.cta===true?(f.cta_tipo==="video"?"CTA para o vídeo":"CTA para o produto"):f.cta===false?"sem CTA":"",f.saude?"fala de glicemia":"",f.sazonal].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join(""):`<span class="tag" style="opacity:.6">sem ficha ainda</span>`;
+ const vrow=v=>`<div class="vrow"><div class="vt"><b class="mono" style="font-size:13px">${esc(v.copia)}</b><span class="cls ${v.k[0]}">${v.k[1]}</span>${S.catAll?`<span class="tag">${esc(v.of)}</span>`:""}${v.noAr?`<span class="pill acc">no arquivo atual</span>`:""}<span class="nums">${v.primeiro?`${dm(v.primeiro)} a ${dm(v.fim)}`:""}</span></div>
+  <div>${v.ref?`<button class="btn sm" data-ler="${esc(v.ref)}" data-var="${esc(v.copia)}">${I.book}Ler</button>`:""}</div>${v.gancho?`<div class="vg">“${esc(v.gancho)}”</div>`:""}
+  <div class="mx"><span>Gasto<b>${brl(v.gasto)}</b></span><span>Vendas<b>${v.vendas||0}</b></span><span>Custo/venda<b>${brl(v.cpa)}</b></span><span>Hook<b>${pct(v.hook)}</b></span><span>Ret. 75%<b>${pct(v.ret75)}</b></span><span>Custo/checkout<b>${v.ic?brl(v.gasto/v.ic):"—"}</b></span></div>
+  <div class="tags">${esc(STY[v.formato]||v.formato||"")?`<span class="tag">${esc(STY[v.formato]||v.formato)}</span>`:""}${ftag(v.ficha)}</div></div>`;
+ const dimHtml=([k,t,,lab])=>{const m=st[k]||{},rows=Object.entries(m).sort((a,b)=>(b[1].vendas-a[1].vendas)||((a[1].cpa??1e9)-(b[1].cpa??1e9))||(b[1].gasto-a[1].gasto));if(!rows.length)return"";
+  const tot=rows.reduce((s,[,a])=>s+a.gasto,0),note=rows.length===1?`Todas as versões usam “${esc(lab?lab(rows[0][0],S.of):rows[0][0])}”: ainda não dá para comparar. A leva automática passa a variar isso.`:tot<2*eq?`Poucos dados (${brl(tot)} no total). Serve de pista, não de regra.`:"";
+  return`<div class="dim"><h4>${esc(t)}</h4>${note?`<p class="note">${note}</p>`:""}<div class="el hd"><span>Elemento</span><span class="n">Versões</span><span class="n">Gasto</span><span class="n h">Custo/venda</span><span class="n h">Hook</span></div>
+   ${rows.map(([x,a])=>{const kk=clsDe(a,o);return`<div class="el"><span>${esc(lab?lab(x,S.of):x)} <span class="cls ${kk[0]}" style="margin-left:4px">${kk[1]}</span></span><span class="n">${a.n}</span><span class="n">${brl(a.gasto)}</span><span class="n h">${a.vendas?brl(a.cpa):"0 vendas"}</span><span class="n h">${pct(a.hook)}</span></div>`}).join("")}</div>`};
+ const LP=o.loops||[],ls=st.loop||{};
+ return`<div class="ph"><div><h1>Catálogo</h1><p class="sub">Cada versão que já rodou, com o último número que teve, classificada pela faixa da oferta (alvo ${brl(o.cpa_alvo)}, corte ${brl(eq)}). O painel preenche sozinho a cada CSV novo.</p></div>${Object.keys(S.v2.ofertas||{}).length>1?`<button class="btn sm" id="catAll">${S.catAll?"Só esta oferta":"Todas as ofertas"}</button>`:""}</div>
+ <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[["bom","Bom"],["med","Mediano"],["ruim","Ruim"],["teste","Em teste"]].map(([k,n])=>`<div class="card kpi"><small><span class="cls ${k}">${n}</span></small><b>${cnt[k]}</b></div>`).join("")}</div>
+ <h2>Versões</h2><p class="h2s">Bom: ${o.vendas_para_validar||2}+ vendas dentro do alvo. Mediano: vendeu dentro do corte. Ruim: gastou ${brl(eq)} sem venda, ou ficou acima do corte. O resto está em teste.</p>
+ <div class="seg" style="margin-bottom:10px">${[["todas","Todas"],["bom","Bom"],["med","Mediano"],["ruim","Ruim"],["teste","Em teste"]].map(([k,n])=>`<button data-cf="${k}" aria-pressed="${S.cf===k}">${n}</button>`).join("")}</div>
+ <div class="card">${list.map(vrow).join("")||`<p class="empty">Nada nesta classe ainda.</p>`}</div>
+ <h2>O que os números dizem</h2><p class="h2s">Cada elemento somando todas as versões que o usam. É daqui que a leva automática tira o que repetir e o que testar.</p>
+ <div class="card">${DIMS.map(dimHtml).join("")}</div>
+ ${semFicha.length?`<p class="warnbox" style="color:var(--warn);background:var(--warnS)">${semFicha.length} ${semFicha.length===1?"versão está":"versões estão"} sem ficha (${semFicha.map(v=>esc(v.copia)).join(", ")}). O Codex preenche na próxima leitura.</p>`:""}
+ ${LP.length?`<h2>Loops da VSL</h2><p class="h2s">O que o anúncio pode abrir e onde a VSL fecha. A leva prefere os que ligam na lead e ainda não foram testados. ${o.vsl&&o.vsl.doc?`<a href="${esc(o.vsl.doc)}" target="_blank" rel="noopener" style="color:var(--a)">Abrir o roteiro da VSL</a>`:""}</p>
+ <div class="card">${LP.map(l=>{const a=ls[l.id],kk=a?clsDe(a,o):null;return`<div class="lp"><span class="id">${esc(l.id)}</span><div><p>${esc(l.abre)}</p><small>Fecha em ${esc(l.fecha)}${l.lead?" · liga na lead":""}${l.antes_pitch===false?" · só depois do pitch":""}${l.saude?" · fala de glicemia":""}</small></div><div>${a?`<span class="cls ${kk[0]}">${kk[1]}</span><div class="nums" style="margin-top:4px;text-align:right">${a.n} ${a.n===1?"versão":"versões"} · ${brl(a.gasto)}</div>`:`<span class="cls teste">Não testado</span>`}</div></div>`}).join("")}</div>
+ <p class="h2s" style="margin-top:8px">Para o futuro: microlead casada com o criativo campeão (o loop do anúncio fecha logo no começo da VSL).</p>`:""}`};
+A.catalogo=()=>{$("#main").onclick=e=>{const f=e.target.closest("[data-cf]");if(f){S.cf=f.dataset.cf;render();return}const l=e.target.closest("[data-ler]");if(l){ler(l.dataset.ler,l.dataset.var);return}
+ if(e.target.closest("#catAll")){S.catAll=!S.catAll;render();syncCat()}}};
+
 
 /* ---------- RESULTADOS ---------- */
 R.resultados=()=>{const m=M();if(!m)return`<div class="ph"><div><h1>Resultados</h1><p class="sub">${S.met&&S.met.erro==="nivel-campanha"?"O arquivo da Meta está por campanha: exporte na aba Anúncios.":"Envie o CSV da Meta (aba Anúncios) no painel atual, aba Métricas."}</p></div></div>`;
