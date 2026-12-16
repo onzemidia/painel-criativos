@@ -259,6 +259,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .don{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.don span{font-size:11px;color:var(--d);background:var(--s1);border-radius:5px;padding:1px 6px}
 .dsw{display:inline-block;width:28px;height:14px;border-radius:5px;background:var(--c)}
 @media(max-width:760px){.dv{grid-template-columns:1fr}.dtop{top:0}}
+.auto{color:var(--ok)}.auto.bad{color:var(--bad)}
 .mini{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}.mini>div{display:flex;align-items:center;gap:10px}.mini .mono{font-size:13px}.mini .nums{flex:1}.mini .btn{padding:4px 7px}.mini .btn svg{width:15px;height:15px;margin:0}
 .hip{color:var(--m);font-size:13.5px;line-height:1.5;padding:10px 0 4px}
 @media(max-width:760px){.acch{padding:14px}.acch .at{font-size:17px}.accb .bar{bottom:calc(78px + env(safe-area-inset-bottom))}}
@@ -315,6 +316,8 @@ async function load(){S.busy=true;if(S.st)nav();try{const [st,met,v2]=await Prom
 const OF=()=>S.v2.ofertas[S.of]||{};
 const LEI=()=>S.v2.leituras||{};
 const M=()=>S.met&&!S.met.erro?S.met:null;
+function syncTxt(){const y=(M()||{}).sync||{},on=(y.meta&&!y.meta.off)||(y.kiwify&&!y.kiwify.off);if(!on)return"";const mn=y.at?Math.round((Date.now()-new Date(y.at))/6e4):null,err=[y.meta&&y.meta.ok===false?"Meta: "+y.meta.erro:"",y.kiwify&&y.kiwify.ok===false?"Kiwify: "+y.kiwify.erro:""].filter(Boolean);
+ return`<span class="auto ${err.length?"bad":""}" title="${esc(err.join(" | "))}">${err.length?"Automático com erro: "+esc(err[0].slice(0,80)):`Automático · Meta e vendas buscados ${mn==null?"":mn<1?"agora":mn<120?`há ${mn} min`:`há ${Math.round(mn/60)} h`}`}${(y.excluidas||[]).length?` · fora da conta: ${y.excluidas.map(j=>j.de===j.ate?dm(j.de):dm(j.de)+"–"+dm(j.ate)).join(", ")}`:""}</span>`}
 function upBtns(){const t=[...new Set(((S.st||{}).uploads||[]).map(u=>u.tipo).filter(x=>x!=="meta"))];if(!t.length)t.push("kiwify");
  return`<span class="upb"><label class="btn sm pri">${I.up||""}CSV da Meta<input type="file" accept=".csv,text/csv" data-up="meta" hidden></label>${t.map(x=>`<label class="btn sm">Vendas ${esc(x)}<input type="file" accept=".csv,text/csv" data-up="${esc(x)}" hidden></label>`).join("")}</span>`}
 document.addEventListener("change",async e=>{const i=e.target.closest&&e.target.closest("input[data-up]");if(!i||!i.files[0])return;const f=i.files[0],tipo=i.dataset.up;i.value="";
@@ -323,7 +326,7 @@ document.addEventListener("change",async e=>{const i=e.target.closest&&e.target.
  try{await api("enviarMetrica",tipo,{name:f.name,data:b64});toast(tipo==="meta"?"CSV da Meta enviado. Atualizando os números…":"Vendas enviadas. Atualizando…");load()}catch(err){toast("Não enviou: "+err.message,true)}});
 const temAtivos=of=>{const m=M();return!!(m&&m.temVeic&&(m.linhas||[]).some(l=>l.ativo&&(!l.oferta||l.oferta===(of||S.of))))};
 const fresco=()=>{const m=M(),p=m&&m.periodo;if(!p||!p.ate)return null;const hoje=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"})),a=new Date(p.ate+"T12:00:00"),d=Math.round((hoje-a)/864e5);return{de:p.de,ate:p.ate,dias:Math.max(0,d)}};
-function campanhas(of){const m=M();if(!m)return[];const g={};(m.linhas||[]).forEach(l=>{if(l.oferta&&l.oferta!==(of||S.of))return;const k=l.campanha||(m.temVeic?(l.ativo?"Anúncios no ar":"Anúncios desligados"):"Todos os anúncios");const x=g[k]||(g[k]={nome:k,ativo:false,gasto:0,vendas:0,ic:0,n:0});x.gasto+=l.gasto;x.vendas+=l.vendas;x.ic+=l.ic||0;x.n++;if(l.ativo)x.ativo=true});
+function campanhas(of){const m=M();if(!m)return[];const g={},nc=new Set((m.linhas||[]).map(l=>l.conta||"")).size;(m.linhas||[]).forEach(l=>{if(l.oferta&&l.oferta!==(of||S.of))return;const k=(nc>1&&l.conta?l.conta+" · ":"")+(l.campanha||(m.temVeic?(l.ativo?"Anúncios no ar":"Anúncios desligados"):"Todos os anúncios"));const x=g[k]||(g[k]={nome:k,ativo:false,gasto:0,vendas:0,ic:0,n:0});x.gasto+=l.gasto;x.vendas+=l.vendas;x.ic+=l.ic||0;x.n++;if(l.ativo)x.ativo=true});
  return Object.values(g).sort((a,b)=>(b.ativo-a.ativo)||(b.gasto-a.gasto))}
 
 /* copies no ar: soma os anúncios de cada versão de copy */
@@ -369,7 +372,7 @@ function nav(){const r=route(),n={avaliar:pend().length};const h=Object.entries(
  const mn=Math.round((Date.now()-S.at)/60000);const sh=S.busy?`<span class="spin"></span>Atualizando com o Drive…`:`Atualizado ${mn<1?"agora":mn<120?`há ${mn} min`:`há ${Math.round(mn/60)} h`} · <button class="resync">Atualizar</button>`;$("#sync").innerHTML=sh;$("#sync2").innerHTML=sh}
 function render(){if(!S.st)return;nav();const r=route();$("#main").innerHTML=`<div class="page">${(R[r]||R.semana)()}</div>`;(A[r]||(()=>{}))();guiaPos(r)}
 addEventListener("hashchange",()=>{render();$("#main").scrollTop=0});
-document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.contains("resync"))load()});
+document.addEventListener("click",async e=>{if(e.target.classList&&e.target.classList.contains("resync")){const y=(M()||{}).sync||{};if((y.meta&&!y.meta.off)||(y.kiwify&&!y.kiwify.off)){S.busy=true;nav();try{await api("sincronizar","painel")}catch(_){}}load()}});
 const R={},A={};
 
 /* ---------- SEMANA ---------- */
@@ -388,7 +391,7 @@ R.semana=()=>{const sl=leva(),all=[...sl.o,...sl.t],on=all.filter(s=>!S.off[s.id
   <div class="sd"><p class="hip">${esc(s.h)}</p>${s.partes.map(p=>`<div class="part"><span class="pk">${esc(p.k)}</span><span>${esc(p.t)}${p.sau?` <button class="btn sm" data-sau="${esc(p.sau)}" style="margin-left:6px">${S.sau[p.sau]==="trocar"?"Manter igual ao modelo":"Trocar"}</button>`:""}</span>${p.s?`<small>${esc(p.s)}</small>`:""}</div>`).join("")}</div></div>`;
  const acc=(k,t,meta,body,def)=>{const op=k in S.acc?S.acc[k]:def;return`<section class="acc ${op?"on":""}" data-acc="${k}"><button class="acch" data-acch="${k}" id="acc_${k}"><span class="at">${t}</span><span class="am">${meta}</span><span class="chev">${I.chev}</span></button><div class="accb">${body}</div></section>`};
  const hoje=`${fr&&fr.dias>=2?`<div class="stale">${I.help}<div><b>Os números vão só até ${dm(fr.ate)}</b> (há ${fr.dias} dias). Envie o CSV novo da Meta antes de decidir.<div style="margin-top:8px">${upBtns()}</div></div></div>`:""}
-  <div class="faixa"><span>${fr?`Dados de ${dm(fr.de)} a ${dm(fr.ate)} · `:""}faixa: escala ${brl(o.cpa_escala)} · alvo ${brl(o.cpa_alvo)} · corte ${brl(o.cpa_equilibrio)}</span><span class="upb">${upBtns()}<button class="btn sm" id="rbtn">Regras</button></span></div>
+  <div class="faixa"><span>${syncTxt()?syncTxt()+"<br>":""}${fr?`Dados de ${dm(fr.de)} a ${dm(fr.ate)} · `:""}faixa: escala ${brl(o.cpa_escala)} · alvo ${brl(o.cpa_alvo)} · corte ${brl(o.cpa_equilibrio)}</span><span class="upb">${upBtns()}<button class="btn sm" id="rbtn">Regras</button></span></div>
   <div class="rules ${S.rOpen?"on":""}" id="rules"><label>CPA alvo <input id="r_alvo" type="number" value="${o.cpa_alvo||""}"></label><label>Escala <input id="r_es" type="number" value="${o.cpa_escala||""}"></label><label>Corte <input id="r_eq" type="number" value="${o.cpa_equilibrio||""}"></label><label>Vendas para validar <input id="r_nv" type="number" value="${o.vendas_para_validar||2}"></label><span class="muted" style="font-size:12px">Fica salvo na oferta.</span></div>
   ${campHtml()}
   ${soAt?`<p class="tip" style="border-top:1px solid var(--line)">Abaixo, só os anúncios ligados. O histórico de todos fica no Catálogo.</p>`:""}
