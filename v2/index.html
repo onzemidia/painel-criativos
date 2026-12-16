@@ -250,6 +250,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .accb .bar{margin:12px;bottom:16px}.sm2{color:var(--d);font-size:12.5px;margin-top:3px}.camps .camp{border-bottom:0;border-top:1px solid var(--line);justify-content:space-between}.camps .camp:first-child{border-top:0}.camp.off{opacity:.6}.camp .cn{display:flex;flex-direction:column;gap:2px;min-width:0}.tip{font-size:12px;color:var(--d);padding:8px 16px 10px;line-height:1.45}.tip b{color:var(--m);font-weight:600}.accb .camps{border-bottom:1px solid var(--line)}
 .stale{display:flex;gap:10px;align-items:flex-start;margin:12px 12px 0;padding:12px 14px;border-radius:12px;background:var(--warnS);color:var(--t);font-size:13.5px;line-height:1.45}.stale svg{width:18px;height:18px;color:var(--warn);flex:none;margin-top:1px}
 .upb{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}.upb label{cursor:pointer}.spin{display:inline-block;width:10px;height:10px;border:2px solid var(--line2);border-top-color:var(--a);border-radius:50%;animation:sp 1s linear infinite;margin-right:6px;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}
+.msync{display:none}@media(max-width:760px){.msync{display:block;padding:10px 16px 0;margin:0;font-size:12px}}
 .mini{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}.mini>div{display:flex;align-items:center;gap:10px}.mini .mono{font-size:13px}.mini .nums{flex:1}.mini .btn{padding:4px 7px}.mini .btn svg{width:15px;height:15px;margin:0}
 .hip{color:var(--m);font-size:13.5px;line-height:1.5;padding:10px 0 4px}
 @media(max-width:760px){.acch{padding:14px}.acch .at{font-size:17px}.accb .bar{bottom:calc(78px + env(safe-area-inset-bottom))}}
@@ -264,6 +265,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
   <div class="sync" id="sync"></div>
  </div>
 </aside>
+<div class="sync msync" id="sync2"></div>
 <main id="main"><div class="page"><div class="loading"><h3>Carregando o painel…</h3><p>Lendo pedidos, métricas e referências no Drive. Da próxima vez abre na hora.</p></div></div></main>
 </div>
 <nav class="tabbar" id="tabbar"></nav>
@@ -349,10 +351,10 @@ function nav(){const r=route(),n={avaliar:pend().length};const h=Object.entries(
  $("#nav").innerHTML=h;$("#tabbar").innerHTML=h;const o=OF(),ofs=Object.values(S.v2.ofertas||{});$("#ofname").innerHTML=ofs.length>1?`<select class="ofsel" id="ofsel">${ofs.map(x=>`<option value="${esc(x.codigo)}" ${x.codigo===S.of?"selected":""}>${esc(x.codigo)} · ${esc(x.nome||"")}</option>`).join("")}</select>`:esc(`${o.codigo||""} · ${o.nome||""} · ${IDI[o.idioma]||o.idioma||""}`);
  const os_=$("#ofsel");if(os_)os_.onchange=()=>{S.of=os_.value;localStorage["v2.of"]=S.of;render();syncCat()};
  
- const mn=Math.round((Date.now()-S.at)/60000);$("#sync").innerHTML=S.busy?`<span class="spin"></span>Atualizando com o Drive…`:`Atualizado ${mn<1?"agora":mn<120?`há ${mn} min`:`há ${Math.round(mn/60)} h`} · <button id="resync">Atualizar</button>`}
+ const mn=Math.round((Date.now()-S.at)/60000);const sh=S.busy?`<span class="spin"></span>Atualizando com o Drive…`:`Atualizado ${mn<1?"agora":mn<120?`há ${mn} min`:`há ${Math.round(mn/60)} h`} · <button class="resync">Atualizar</button>`;$("#sync").innerHTML=sh;$("#sync2").innerHTML=sh}
 function render(){if(!S.st)return;nav();const r=route();$("#main").innerHTML=`<div class="page">${(R[r]||R.semana)()}</div>`;(A[r]||(()=>{}))();guiaPos(r)}
 addEventListener("hashchange",()=>{render();$("#main").scrollTop=0});
-document.addEventListener("click",e=>{if(e.target.id==="resync"){$("#sync").textContent="Atualizando…";load()}});
+document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.contains("resync"))load()});
 const R={},A={};
 
 /* ---------- SEMANA ---------- */
@@ -372,7 +374,7 @@ R.semana=()=>{const sl=leva(),all=[...sl.o,...sl.t],on=all.filter(s=>!S.off[s.id
  const acc=(k,t,meta,body,def)=>{const op=k in S.acc?S.acc[k]:def;return`<section class="acc ${op?"on":""}" data-acc="${k}"><button class="acch" data-acch="${k}" id="acc_${k}"><span class="at">${t}</span><span class="am">${meta}</span><span class="chev">${I.chev}</span></button><div class="accb">${body}</div></section>`};
  const hoje=`${fr&&fr.dias>=2?`<div class="stale">${I.help}<div><b>Os números vão só até ${dm(fr.ate)}</b> (há ${fr.dias} dias). Envie o CSV novo da Meta antes de decidir.<div style="margin-top:8px">${upBtns()}</div></div></div>`:""}
   <div class="faixa"><span>${fr?`Dados de ${dm(fr.de)} a ${dm(fr.ate)} · `:""}faixa: escala ${brl(o.cpa_escala)} · alvo ${brl(o.cpa_alvo)} · corte ${brl(o.cpa_equilibrio)}</span><span class="upb">${upBtns()}<button class="btn sm" id="rbtn">Regras</button></span></div>
-  <div class="rules ${S.rOpen?"on":""}" id="rules"><label>CPA alvo <input id="r_alvo" type="number" value="${o.cpa_alvo||""}"></label><label>Equilíbrio <input id="r_eq" type="number" value="${o.cpa_equilibrio||""}"></label><label>Vendas para validar <input id="r_nv" type="number" value="${o.vendas_para_validar||2}"></label><span class="muted" style="font-size:12px">Fica salvo na oferta.</span></div>
+  <div class="rules ${S.rOpen?"on":""}" id="rules"><label>CPA alvo <input id="r_alvo" type="number" value="${o.cpa_alvo||""}"></label><label>Escala <input id="r_es" type="number" value="${o.cpa_escala||""}"></label><label>Corte <input id="r_eq" type="number" value="${o.cpa_equilibrio||""}"></label><label>Vendas para validar <input id="r_nv" type="number" value="${o.vendas_para_validar||2}"></label><span class="muted" style="font-size:12px">Fica salvo na oferta.</span></div>
   ${campHtml()}
   ${soAt?`<p class="tip" style="border-top:1px solid var(--line)">Abaixo, só os anúncios ligados. O histórico de todos fica no Catálogo.</p>`:""}
   ${!c.length?`<p class="empty">Envie o CSV da Meta exportado na aba Anúncios para ver as decisões.</p>`:`<div class="today">${(()=>{const sai=act.filter(z=>z.d[0]==="Pode sair"),out=act.filter(z=>z.d[0]!=="Pode sair");return(sai.length>1?`<div class="tr"><div><b>Pausar ${sai.length} anúncios</b></div><span class="pill ${sai[0].d[1]}">Pode sair</span><p class="why">Cada um gastou ${brl(o.cpa_equilibrio)} ou mais sem nenhuma venda. Pela régua, só sai anúncio assim.</p><div class="mini">${sai.map(({x})=>`<div><b class="mono">${esc(x.copia)}</b><span class="nums">${brl(x.gasto)} · hook ${pct(x.hook)}</span>${x.ref?`<button class="btn sm" data-ler="${esc(x.ref)}" data-var="${esc(x.copia)}" aria-label="Ler a copy do ${esc(x.copia)}">${I.book}</button>`:""}</div>`).join("")}</div></div>`:sai.map(ad).join(""))+out.map(ad).join("")})()||`<p class="empty" style="padding:16px">Nenhum anúncio pede ação agora.</p>`}</div>
@@ -404,7 +406,7 @@ A.semana=()=>{
    if(!await confirmar(`Criar ${its.length} pedidos?`,`O Codex vai receber ${its.length} pedidos na esteira, cada um com a hipótese e as partes. As aberturas você aprova separado, na aba Aberturas.`,"Criar pedidos"))return;
    const b=$("#aprov");b.disabled=true;b.textContent="Criando…";
    try{const ids=await api("criarLeva",its.map(x=>({oferta:x.oferta||S.of,ref:x.ref,estilo:x.estilo,qtd:x.qtd||1,titulo:x.t,hipotese:x.h,tipo:x.tipo,partes:x.partes})),"Painel");toast(`${ids.length} pedidos criados. No Codex: “processa a fila”.`);load()}catch(err){toast("Não deu certo: "+err.message,true);b.disabled=false;b.textContent="Aprovar leva"}}};
- [["#r_alvo","cpa_alvo"],["#r_eq","cpa_equilibrio"],["#r_nv","vendas_para_validar"]].forEach(([q,k])=>{const el=$(q);if(el)el.onchange=async ev=>{const v=+ev.target.value;if(!v)return;S.v2.ofertas[S.of][k]=v;S.rOpen=true;render();try{await api("salvarOferta",S.of,{[k]:v});toast("Regra salva na oferta")}catch(err){toast("Não salvou: "+err.message,true)}}})};
+ [["#r_es","cpa_escala"],["#r_alvo","cpa_alvo"],["#r_eq","cpa_equilibrio"],["#r_nv","vendas_para_validar"]].forEach(([q,k])=>{const el=$(q);if(el)el.onchange=async ev=>{const v=+ev.target.value;if(!v)return;S.v2.ofertas[S.of][k]=v;S.rOpen=true;render();try{await api("salvarOferta",S.of,{[k]:v});toast("Regra salva na oferta")}catch(err){toast("Não salvou: "+err.message,true)}}})};
 
 /* ---------- ABERTURAS ---------- */
 let abLoading=false;
@@ -544,7 +546,7 @@ R.catalogo=()=>{const o=OF(),ofs=S.catAll?Object.keys(S.v2.ofertas||{}):[S.of],v
   <div class="mx"><span>Gasto<b>${brl(v.gasto)}</b></span><span>Vendas<b>${v.vendas||0}</b></span><span>Custo/venda<b>${brl(v.cpa)}</b></span><span>Hook<b>${pct(v.hook)}</b></span><span>Ret. 75%<b>${pct(v.ret75)}</b></span><span>Custo/checkout<b>${v.ic?brl(v.gasto/v.ic):"—"}</b></span></div>
   <div class="tags">${esc(STY[v.formato]||v.formato||"")?`<span class="tag">${esc(STY[v.formato]||v.formato)}</span>`:""}${ftag(v.ficha)}</div></div>`;
  const dimHtml=([k,t,,lab])=>{const m=st[k]||{},rows=Object.entries(m).sort((a,b)=>(b[1].vendas-a[1].vendas)||((a[1].cpa??1e9)-(b[1].cpa??1e9))||(b[1].gasto-a[1].gasto));if(!rows.length)return"";
-  const tot=rows.reduce((s,[,a])=>s+a.gasto,0),note=rows.length===1?`Todas as versões usam “${esc(lab?lab(rows[0][0],S.of):rows[0][0])}”: ainda não dá para comparar. A leva automática passa a variar isso.`:tot<2*eq?`Poucos dados (${brl(tot)} no total). Serve de pista, não de regra.`:"";
+  const tot=rows.reduce((s,[,a])=>s+a.gasto,0),note=rows.length===1?`Todas as versões usam “${esc(lab?lab(rows[0][0],S.of):rows[0][0])}”: ainda não dá para comparar. ${k==="cta"?"O A/B do CTA na leva responde isso.":"A leva automática passa a variar isso."}`:tot<2*eq?`Poucos dados (${brl(tot)} no total). Serve de pista, não de regra.`:"";
   return`<div class="dim"><h4>${esc(t)}</h4>${note?`<p class="note">${note}</p>`:""}<div class="el hd"><span>Elemento</span><span class="n">Versões</span><span class="n">Gasto</span><span class="n h">Custo/venda</span><span class="n h">Hook</span></div>
    ${rows.map(([x,a])=>{const kk=clsDe(a,o);return`<div class="el"><span>${esc(lab?lab(x,S.of):x)} <span class="cls ${kk[0]}" style="margin-left:4px">${kk[1]}</span></span><span class="n">${a.n}</span><span class="n">${brl(a.gasto)}</span><span class="n h">${a.vendas?brl(a.cpa):"0 vendas"}</span><span class="n h">${pct(a.hook)}</span></div>`}).join("")}</div>`};
  const LP=o.loops||[],ls=st.loop||{};
@@ -623,13 +625,13 @@ A.dicionario=()=>{const q=$("#dicq");if(q)q.oninput=()=>{const v=q.value.trim().
 const GUIA={
  semana:[
   {t:"Bem-vindo ao painel",p:"Este guia mostra cada parte da aba. Use <b>Próximo</b> ou as setas do teclado. Dá para abrir de novo quando quiser, no botão <b>Guia desta aba</b>, no topo."},
-  {el:"#nav",t:"As abas",p:"<b>Semana</b> é o dia a dia. <b>Aberturas</b> cria começos novos para quem vende. <b>Avaliar</b> é onde os vídeos prontos esperam o sim. <b>Catálogo</b> guarda tudo o que já rodou. <b>Resultados</b> e <b>Referências</b> são consulta."},
-  {el:"#sync",t:"Atualizar",p:"Hora da última leitura do Drive. <b>Atualizar</b> busca tudo de novo (o painel também atualiza sozinho a cada 3 minutos)."},
+  {el:"#nav,#tabbar",t:"As abas",p:"<b>Semana</b> é o dia a dia. <b>Aberturas</b> cria começos novos para quem vende. <b>Avaliar</b> é onde os vídeos prontos esperam o sim. <b>Catálogo</b> guarda tudo o que já rodou. <b>Resultados</b> e <b>Referências</b> são consulta."},
+  {el:"#sync,#sync2",t:"Atualizar",p:"Hora da última leitura do Drive. <b>Atualizar</b> busca tudo de novo (o painel também atualiza sozinho a cada 3 minutos)."},
   {el:"#acc_hoje",t:"Três blocos",p:"A aba tem três blocos que abrem e fecham com um toque: <b>Anúncios no ar</b>, <b>Leva da semana</b> e <b>Pedidos na esteira</b>. O título de cada um já mostra o resumo (quantos pedem ação, quantos marcados, quantos em andamento). O painel lembra quais você deixou abertos."},
   {el:".camp",t:"A campanha",p:"Custo por venda de todos os anúncios juntos, comparado com a faixa da oferta. É a campanha que decide (régua de 16/12): <b>Tolerância</b> quer dizer seguir rodando e observar."},
   {el:".today",t:"Cada anúncio",p:"Aparecem primeiro só os que pedem ação; os que seguem rodando ficam num link embaixo. O rótulo diz o que fazer: <b>Escalar</b>, <b>Bom</b>, <b>Validou: variar</b>, <b>Observar</b> (já vendeu, fica no time) e <b>Pode sair</b> (gastou o corte sem nenhuma venda). <b>Ler a copy</b> mostra o texto; <b>Fazer aberturas</b> leva para a aba Aberturas."},
   {el:".faixa .upb",t:"Enviar os CSVs",p:"Toda vez que for decidir: exporte na Meta a aba <b>Anúncios</b> (com as datas do período) e solte aqui em <b>CSV da Meta</b>. O de vendas vai no botão da plataforma. O painel avisa quando os números estão velhos."},
-  {el:"#rbtn",t:"Regras",p:"Abre a faixa da oferta: alvo, corte (equilíbrio) e quantas vendas validam. Mudou aqui, fica salvo para todo mundo."},
+  {el:"#rbtn",t:"Regras",p:"Abre a faixa da oferta: escala, alvo, corte e quantas vendas validam. Mudou aqui, fica salvo para todo mundo."},
   {el:".levah",t:"Leva da semana",p:"Escolha quantos criativos quer no <b>− / +</b>. O painel monta a lista sozinho: <b>Otimização</b> modela o que já vende. <b>Teste</b> alterna ângulos novos das referências com <b>ideias tiradas da própria VSL</b> (bônus, garantia, objeções, provas)."},
   {el:".slot",t:"Cada criativo da leva",p:"A linha cinza resume o tipo, o loop e o CTA. Toque para abrir: aparece a hipótese, o <b>loop</b> que ele abre, se vai <b>com ou sem CTA</b> (o painel escolhe) e, quando o modelo tem um <b>ponto sensível</b> (algo que pode não se encaixar na oferta ou nas regras da Meta), o botão <b>Trocar</b>. O tique da esquerda tira o item da leva."},
   {el:"#aprov",t:"Aprovar leva",p:"Cria um pedido para cada item marcado. Depois, no Codex, é só dizer <b>“processa a fila”</b>."},
@@ -672,10 +674,11 @@ function guiaPos(r){const ph=document.querySelector("#main .ph");if(ph&&!ph.quer
  if(ph&&!ph.querySelector("#dicBtn")&&r!=="dicionario"){const g=ph.querySelector("#guiaBtn");g?g.insertAdjacentHTML("beforebegin",`<span class="phb" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"></span>`):ph.insertAdjacentHTML("beforeend",`<span class="phb"></span>`);const w=ph.querySelector(".phb");if(g)w.appendChild(g);w.insertAdjacentHTML("beforeend",`<a class="btn sm" id="dicBtn" href="#dicionario">Dicionário</a>`)}
  if(TG){if(TG.r!==r)guiaFim();else guiaDraw();return}
  if(GUIA[r]&&!localStorage["v2.guia."+r]&&!document.querySelector("#main .loading")){localStorage["v2.guia."+r]=1;setTimeout(()=>{if(route()===r&&!TG)guia(r)},500)}}
-function guia(r){if(r==="semana")document.querySelectorAll(".acc").forEach(a=>a.classList.add("on"));const st=(GUIA[r]||[]).filter(s=>!s.el||s.sempre||document.querySelector(s.el));if(!st.length)return;TG={r,i:0,st};localStorage["v2.guia."+r]=1;const b=$("#guiaBtn");if(b)b.classList.remove("novo");guiaDraw()}
+const vis=q=>{const l=[...document.querySelectorAll(q)];return l.find(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0})||null};
+function guia(r){if(r==="semana")document.querySelectorAll(".acc").forEach(a=>a.classList.add("on"));const st=(GUIA[r]||[]).filter(s=>!s.el||s.sempre||vis(s.el));if(!st.length)return;TG={r,i:0,st};localStorage["v2.guia."+r]=1;const b=$("#guiaBtn");if(b)b.classList.remove("novo");guiaDraw()}
 function guiaFim(){TG=null;const t=$("#tour");if(t)t.innerHTML=""}
 function guiaVai(d){if(!TG)return;const n=TG.i+d;if(n<0)return;if(n>=TG.st.length){guiaFim();return}TG.i=n;guiaDraw()}
-function guiaDraw(sc){if(!TG)return;const s=TG.st[TG.i],el=s.el&&document.querySelector(s.el),last=TG.i===TG.st.length-1;
+function guiaDraw(sc){if(!TG)return;const s=TG.st[TG.i],el=s.el&&vis(s.el),last=TG.i===TG.st.length-1;
  if(el&&sc!==false)el.scrollIntoView({block:innerWidth<=760?"start":"center",behavior:"instant"});
  const rc=el?el.getBoundingClientRect():null,pad=6;
  $("#tour").innerHTML=`${rc?`<div class="tour-ring" style="top:${rc.top-pad}px;left:${rc.left-pad}px;width:${rc.width+2*pad}px;height:${rc.height+2*pad}px"></div>`:`<div class="tour-dim" data-tg="x"></div>`}
@@ -693,8 +696,8 @@ R.resultados=()=>{const m=M();if(!m)return`<div class="ph"><div><h1>Resultados</
  const rk=lv?{g:lv.ganchos.map(g=>({t:`“${g.texto}”`,s:g.copia,v:g.hook,l:pct(g.hook)})),c:lv.corpos.map(c=>({t:c.argumento,s:`${c.copia} · ${c.vendas} ${c.vendas===1?"venda":"vendas"}`,v:c.ret75,l:pct(c.ret75)})),e:lv.estruturas.map(e=>({t:e.estrutura,s:e.copias.join(", "),v:e.ret75,l:pct(e.ret75)}))}[S.rk]:[];const mm=mx(rk.map(x=>x.v));
  const args=[...new Set(cs.map(c=>c.argumento))],fmts=["CIN","UGC","ATO","POD","REC"];
  const cell=(a,f)=>{const xs=cs.filter(c=>c.argumento===a&&c.formato===f);if(!xs.length)return`<span class="c e">·</span>`;const v=xs.reduce((s,c)=>s+c.vendas,0),g=xs.reduce((s,c)=>s+c.gasto,0);return v?`<span class="c v">vendeu ${v}</span>`:g>=(o.cpa_equilibrio||116)?`<span class="c n">não vendeu</span>`:`<span class="c t">testando</span>`};
- return`<div class="ph"><div><h1>Resultados</h1><p class="sub">${esc((m.arquivos||{}).meta||"")} · vendas: ${esc(m.fonteVendas)}</p></div>${upBtns()}</div>
- <div class="kpis"><div class="card kpi"><small>Gasto</small><b>${brl(T.gasto)}</b></div><div class="card kpi"><small>Vendas</small><b>${T.vendas}</b><span>ticket ${brl(o.ticket)}</span></div><div class="card kpi"><small>Custo por venda</small><b>${brl(T.cpa)}</b><span>alvo ${brl(o.cpa_alvo)} · equilíbrio ${brl(o.cpa_equilibrio)}</span></div></div>
+ return`<div class="ph"><div><h1>Resultados</h1><p class="sub">${(()=>{const f=fresco();return f?`De ${dm(f.de)} a ${dm(f.ate)}, todas as campanhas (ligadas e desligadas)`:esc((m.arquivos||{}).meta||"")})()} · vendas: ${esc(m.fonteVendas)}</p></div>${upBtns()}</div>
+ <div class="kpis"><div class="card kpi"><small>Gasto</small><b>${brl(T.gasto)}</b></div><div class="card kpi"><small>Vendas</small><b>${T.vendas}</b><span>ticket ${brl(o.ticket)}</span></div><div class="card kpi"><small>Custo por venda</small><b>${brl(T.cpa)}</b><span>alvo ${brl(o.cpa_alvo)} · corte ${brl(o.cpa_equilibrio)}</span></div></div>
  ${(lv&&lv.avisos||[]).map(a=>`<p class="warnbox" style="color:var(--warn);background:var(--warnS)">${esc(a)}</p>`).join("")}
  <h2>O que mais segura</h2><p class="h2s">Somando os anúncios de cada copy.</p>
  <div class="seg">${[["g","Ganchos"],["c","Corpos"],["e","Estruturas"]].map(([k,n])=>`<button data-rk="${k}" aria-pressed="${S.rk===k}">${n}</button>`).join("")}</div>
@@ -714,7 +717,7 @@ R.referencias=()=>{const o=OF(),L=LEI(),bc=((S.v2.banco||{})[S.of.slice(0,2)]||[
  return`<div class="ph"><div><h1>Referências</h1><p class="sub">Garimpo lido e comparado com o mecanismo da oferta</p></div></div>
  <div class="card ofcard"><h3>${esc(o.codigo)} · ${esc(o.nome)}</h3><p class="mec"><b>Mecanismo:</b> ${esc(ms.descricao||"—")}${ms.apelido?` <b>(${esc(ms.apelido)})</b>`:""}<br><b>One belief:</b> ${esc(ms.one_belief||"—")}</p>
   <div class="ofgrid"><label>Idioma dos anúncios<select id="o_idioma">${Object.entries(IDI).map(([k,n])=>`<option value="${k}" ${o.idioma===k?"selected":""}>${n}</option>`).join("")}</select></label>
-  <label>Ticket (R$)<input id="o_ticket" type="number" value="${o.ticket||""}"></label><label>CPA alvo (R$)<input id="o_cpa_alvo" type="number" value="${o.cpa_alvo||""}"></label><label>Equilíbrio (R$)<input id="o_cpa_equilibrio" type="number" value="${o.cpa_equilibrio||""}"></label></div>
+  <label>Ticket (R$)<input id="o_ticket" type="number" value="${o.ticket||""}"></label><label>CPA alvo (R$)<input id="o_cpa_alvo" type="number" value="${o.cpa_alvo||""}"></label><label>Corte (R$)<input id="o_cpa_equilibrio" type="number" value="${o.cpa_equilibrio||""}"></label><label>Escala (R$)<input id="o_cpa_escala" type="number" value="${o.cpa_escala||""}"></label></div>
   <div style="margin-top:12px;font-size:12.5px;color:var(--d)">Tipos de promessa que esta oferta aceita (o Codex usa isso ao julgar o encaixe):</div>
   <div class="chips" style="margin-top:6px">${Object.entries(TIPOS).map(([k,n])=>`<button class="chip" data-ac="${k}" aria-pressed="${(o.aceita||[]).includes(k)}">${n}</button>`).join("")}</div></div>
  <div class="filters"><input class="search" id="q" placeholder="Buscar código, argumento ou mecanismo" value="${esc(S.q)}"><div class="seg">${[["cabem","Cabem"],["ar","No ar"],["nao","Não cabem"],["todas","Todas"]].map(([k,n])=>`<button data-rf="${k}" aria-pressed="${f===k}">${n}</button>`).join("")}</div></div>
@@ -722,7 +725,7 @@ R.referencias=()=>{const o=OF(),L=LEI(),bc=((S.v2.banco||{})[S.of.slice(0,2)]||[
 A.referencias=()=>{$("#main").onclick=async e=>{const b=e.target.closest("[data-rf],[data-ler],[data-ac]");if(!b)return;if(b.dataset.rf){S.ref=b.dataset.rf;render()}else if(b.dataset.ler)ler(b.dataset.ler);
   else if(b.dataset.ac){const o=OF(),s=new Set(o.aceita||[]);s.has(b.dataset.ac)?s.delete(b.dataset.ac):s.add(b.dataset.ac);o.aceita=[...s];render();try{await api("salvarOferta",S.of,{aceita:o.aceita});toast("Salvo. O Codex usa isso nas próximas leituras.")}catch(err){toast("Não salvou: "+err.message,true)}}};
  const q=$("#q");q.oninput=()=>{S.q=q.value;const p=q.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
- ["idioma","ticket","cpa_alvo","cpa_equilibrio"].forEach(k=>{const el=$("#o_"+k);if(el)el.onchange=async()=>{const v=k==="idioma"?el.value:+el.value;S.v2.ofertas[S.of][k]=v;try{await api("salvarOferta",S.of,{[k]:v});toast("Oferta salva");render()}catch(err){toast("Não salvou: "+err.message,true)}}})};
+ ["idioma","ticket","cpa_alvo","cpa_equilibrio","cpa_escala"].forEach(k=>{const el=$("#o_"+k);if(el)el.onchange=async()=>{const v=k==="idioma"?el.value:+el.value;S.v2.ofertas[S.of][k]=v;try{await api("salvarOferta",S.of,{[k]:v});toast("Oferta salva");render()}catch(err){toast("Não salvou: "+err.message,true)}}})};
 
 (()=>{try{const c=JSON.parse(localStorage["v2.cache"]||"null");if(c&&c.st&&c.v2){S.st=c.st;S.met=c.met;S.v2=c.v2;S.at=c.at;S.cached=true;if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];render()}}catch(_){}})();
 load();setInterval(()=>{if(document.visibilityState==="visible"&&S.at&&Date.now()-S.at>180000&&route()!=="aberturas")load()},60000);
