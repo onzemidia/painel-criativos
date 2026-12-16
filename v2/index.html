@@ -182,7 +182,14 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .sync{font-size:12px;color:var(--d);margin-top:8px}.sync button{color:var(--a);text-decoration:underline}
 .loading{padding:60px 0;text-align:center;color:var(--d)}.loading h3{font:500 22px var(--serif);color:var(--t);margin-bottom:6px}
 .empty{padding:28px;text-align:center;color:var(--m)}
-.vact{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}
+.vact{grid-column:1/-1;display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.ped{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.ped .pt{line-height:1.4}.ped .pm{color:var(--d);font-size:12.5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:3px}
+.ped .pa{display:flex;gap:6px;align-items:center}
+.bin{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line2);background:transparent;color:var(--d);cursor:pointer}
+.bin:hover{color:var(--bad);border-color:var(--bad);background:var(--badS)}.bin svg{width:17px;height:17px}
+.verbox{background:var(--aS);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:14px;line-height:1.5}.verbox small{color:var(--a);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;display:block;margin-bottom:4px}
+.linkbtn{background:none;border:0;color:var(--a);cursor:pointer;font:inherit;font-size:13px;padding:10px 16px;border-top:1px solid var(--line);width:100%;text-align:left}
 .abl{display:flex;flex-direction:column;gap:10px}
 .ab{border:1px solid var(--line);border-radius:14px;background:var(--side);padding:12px 14px 12px 12px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 12px}
 .ab.off{opacity:.5}.ab .ck svg{opacity:1;width:13px;height:13px}a.btn,a.chip{text-decoration:none}
@@ -234,12 +241,14 @@ const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>(
 const pct=x=>x==null?"—":(x*100).toFixed(x<.1?1:0).replace(".",",")+"%",brl=x=>x==null?"—":"R$ "+Math.round(x).toLocaleString("pt-BR");
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const I={sem:sv('<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>'),ab:sv('<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/>'),av:sv('<path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/>'),res:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),ref:sv('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'),
- ck:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),chev:sv('<path d="M6 9l6 6 6-6"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),play:sv('<path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/>'),book:sv('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
+ ck:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),chev:sv('<path d="M6 9l6 6 6-6"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),play:sv('<path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/>'),book:sv('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),trash:sv('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
 const KC={dor:"Dor",desejo:"Desejo",mecanismo:"Mecanismo",publico:"Público",solucao:"Solução que falhou",promessa:"Promessa",prova:"Prova"};
 const STY={CIN:"Cinemático",UGC:"UGC",ATO:"Ator na Tela",POD:"Podcast",REC:"Receita Estranha",REA:"React",FOF:"Fofoca",CXP:"Caixinha de Perguntas",ENT:"Entrevista",NOT:"Notícia",TEL:"Tela Dividida",TIK:"TikTok",REE:"Reels",IMG:"Imagem IA",VIA:"Vídeo IA",VET:"Vídeo Vetor",HAC:"Hack do Corpo"};
 const ENC={direto:"Cabe direto",adaptavel:"Adaptável",nao:"Não cabe"};
 const IDI={it:"italiano",fr:"francês",es:"espanhol",en:"inglês",de:"alemão",pt:"português"};
 function toast(m,err){const t=$("#toast");t.textContent=m;t.style.background=err?"#5a2a22":"";t.style.color=err?"#fff":"";t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),err?6000:3200)}
+function toastUndo(m,id){const t=$("#toast");t.innerHTML=`${esc(m)} <button id="undo" style="margin-left:10px;background:none;border:0;color:var(--a);font:inherit;font-weight:600;cursor:pointer">Desfazer</button>`;t.style.background="";t.style.color="";t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),8000);
+ $("#undo").onclick=async()=>{t.textContent="Recuperando…";try{await api("restaurarPedido",id);toast(`${id} voltou.`);load()}catch(err){toast("Não recuperou: "+err.message,true)}}}
 function confirmar(t,p,ok){$("#mbox").innerHTML=`<h3>${esc(t)}</h3><p>${p}</p><div class="row"><button class="btn" data-m="0">Cancelar</button><button class="btn pri" data-m="1">${esc(ok||"Confirmar")}</button></div>`;$("#modal").classList.add("on");
  return new Promise(res=>{$("#modal").onclick=e=>{const b=e.target.closest("[data-m]");if(!b&&e.target.id!=="modal")return;$("#modal").classList.remove("on");res(b&&b.dataset.m==="1")}})}
 
@@ -295,6 +304,13 @@ document.addEventListener("click",e=>{const w=e.target.closest("[data-who]");if(
 const R={},A={};
 
 /* ---------- SEMANA ---------- */
+const STL={rascunho:["Na fila, Codex não começou",""],"em-producao":["Em produção","warn"],producao:["Em produção","warn"],"para-avaliar":["Para avaliar","acc"],ajustar:["Ajustar","warn"],aprovado:["Aprovado","ok"],"no-ar":["No ar","ok"],descartado:["Descartado","bad"]};
+const FIM=new Set(["aprovado","no-ar","descartado"]);
+function pedidosHtml(){const ps=(S.st.pedidos||[]).filter(p=>!p.erro),at=ps.filter(p=>!FIM.has(p.status)),fim=ps.filter(p=>FIM.has(p.status)),list=(S.pedAll?ps:at).slice().sort((a,b)=>String(b.criado).localeCompare(String(a.criado))||b.id.localeCompare(a.id,undefined,{numeric:true}));
+ const row=p=>{const[st,cl]=STL[p.status]||[p.status,""],t=String(p.pedido||"").split("\n")[0];return`<div class="ped"><div><div class="pt">${esc(t.length>110?t.slice(0,108)+"…":t)||esc(p.id)}</div><div class="pm"><span class="mono">${esc(p.id)}</span><span class="pill ${cl}">${esc(st)}</span>${p.ref.garimpo?`<span>· ref ${esc(p.ref.garimpo)}</span>`:""}<span>· por ${esc(p.por)}</span></div></div>
+  <div class="pa">${p.ref.garimpo?`<button class="btn sm" data-ler="${esc(p.ref.garimpo)}">Ler</button>`:""}${S.role==="TM"?`<button class="bin" data-del="${esc(p.id)}" aria-label="Excluir ${esc(p.id)}" title="Excluir pedido">${I.trash}</button>`:""}</div></div>`};
+ return`<h2>Pedidos na esteira</h2><p class="h2s">${at.length} em andamento${fim.length?` · ${fim.length} finalizados`:""}.${S.role==="TM"?" A lixeira guarda o pedido numa pasta à parte, dá para recuperar.":""}</p>
+ <div class="card">${list.map(row).join("")||`<p class="empty">Nenhum pedido em andamento.</p>`}${fim.length?`<button class="linkbtn" id="pedAll">${S.pedAll?"Esconder finalizados":`Mostrar os ${fim.length} finalizados`}</button>`:""}</div>`}
 R.semana=()=>{const sl=leva(),all=[...sl.o,...sl.t],on=all.filter(s=>!S.off[s.id]&&!s.ab).length,c=copias().sort((a,b)=>b.gasto-a.gasto),o=OF();
  const row=s=>`<div class="slot ${S.off[s.id]?"off":""} ${S.open[s.id]?"open":""}" data-s="${s.id}"><div class="sh">${s.ab?`<span class="ck" style="background:var(--a);border-color:var(--a);color:#1a1918">${I.ab}</span>`:`<span class="ck" data-ck="${s.id}">${I.ck}</span>`}<div><div class="st">${esc(s.t)}</div><div class="sp">${esc(s.h)}</div><div class="tags"><span class="tag t ${s.tipo==="o"?"o":"x"}">${s.tipo==="o"?"Otimização":"Teste"}</span>${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${s.ab?`<a class="btn sm pri" href="#aberturas" style="margin-left:auto">Abrir aberturas</a>`:""}</div></div><span class="chev">${I.chev}</span></div>
   <div class="sd">${s.partes.map(p=>`<div class="part"><span class="pk">${esc(p.k)}</span><span>${esc(p.t)}</span>${p.s?`<small>${esc(p.s)}</small>`:""}</div>`).join("")}</div></div>`;
@@ -302,18 +318,24 @@ R.semana=()=>{const sl=leva(),all=[...sl.o,...sl.t],on=all.filter(s=>!S.off[s.id
  <h2>Hoje</h2><p class="h2s">Pelo custo por venda: alvo ${brl(o.cpa_alvo)}, equilíbrio ${brl(o.cpa_equilibrio)}. ${M()?`Dados de ${esc((M().arquivos||{}).meta||"")}`:"Sem arquivo da Meta por anúncio ainda."}</p>
  <div class="card"><div class="cardh"><b style="font-weight:600">${c.length} copies no ar</b><button class="btn sm" id="rbtn">Regras</button></div>
   <div class="rules ${S.rOpen?"on":""}" id="rules"><label>CPA alvo <input id="r_alvo" type="number" value="${o.cpa_alvo||""}"></label><label>Equilíbrio <input id="r_eq" type="number" value="${o.cpa_equilibrio||""}"></label><label>Vendas para validar <input id="r_nv" type="number" value="${o.vendas_para_validar||2}"></label><span class="muted" style="font-size:12px">Fica salvo na oferta.</span></div>
-  <div class="today">${c.map(x=>{const[d,cl,w,v]=decide(x);return`<div class="tr"><div><b class="mono" style="font-size:13px">${esc(x.copia)}</b> <span class="nums">· ${brl(x.gasto)} · ${x.vendas} ${x.vendas===1?"venda":"vendas"} · hook ${pct(x.hook)}</span></div><span class="pill ${cl}">${d}</span><p class="why">${esc(w)}</p>${v?`<div class="vact"><a class="btn sm pri" href="#aberturas/${encodeURIComponent(x.copia)}">${I.ab}Fazer aberturas</a></div>`:""}</div>`}).join("")||`<p class="empty">Envie o CSV da Meta exportado na aba Anúncios para ver as decisões.</p>`}</div></div>
+  <div class="today">${c.map(x=>{const[d,cl,w,v]=decide(x);return`<div class="tr"><div><b class="mono" style="font-size:13px">${esc(x.copia)}</b> <span class="nums">· ${brl(x.gasto)} · ${x.vendas} ${x.vendas===1?"venda":"vendas"} · hook ${pct(x.hook)}</span></div><span class="pill ${cl}">${d}</span><p class="why">${esc(w)}</p><div class="vact">${x.ref?`<button class="btn sm" data-ler="${esc(x.ref)}" data-var="${esc(x.copia)}">${I.book}Ler a copy</button>`:""}${v?`<a class="btn sm pri" href="#aberturas/${encodeURIComponent(x.copia)}">${I.ab}Fazer aberturas</a>`:""}</div></div>`}).join("")||`<p class="empty">Envie o CSV da Meta exportado na aba Anúncios para ver as decisões.</p>`}</div></div>
  <h2>Leva da semana</h2><p class="h2s">Otimização do que vende e teste de ângulos novos, cada um com uma hipótese.</p>
  <div class="levah"><div class="cap"><button data-cap="-1" aria-label="Menos">−</button><span><b>${S.cap}</b> criativos</span><button data-cap="1" aria-label="Mais">+</button></div><span class="muted" style="font-size:13px">${sl.o.length} de otimização · ${sl.t.length} de teste</span></div>
  ${sl.o.length?`<div class="grp">Otimização · na ordem do Filemon</div>${sl.o.map(row).join("")}`:""}
  <div class="grp">Teste · ângulos novos que cabem na oferta</div>${sl.t.map(row).join("")||`<p class="empty">Sem referências novas que cabem na oferta.</p>`}
- <div class="bar"><p><b>${on}</b> pedidos marcados</p><button class="btn pri" id="aprov">Aprovar leva</button></div>`};
+ <div class="bar"><p><b>${on}</b> pedidos marcados</p><button class="btn pri" id="aprov">Aprovar leva</button></div>
+ ${pedidosHtml()}`};
 A.semana=()=>{
  $("#main").onclick=async e=>{const k=e.target.closest("[data-ck]");if(k){e.stopPropagation();S.off[k.dataset.ck]=!S.off[k.dataset.ck];render();return}
   if(e.target.closest("a"))return;
   const s=e.target.closest(".sh");if(s){const id=s.parentNode.dataset.s;S.open[id]=!S.open[id];s.parentNode.classList.toggle("open");return}
   const c=e.target.closest("[data-cap]");if(c){S.cap=Math.min(30,Math.max(4,S.cap+ +c.dataset.cap));localStorage["v2.cap"]=S.cap;render();return}
   if(e.target.closest("#rbtn")){S.rOpen=!S.rOpen;$("#rules").classList.toggle("on");return}
+  const lr=e.target.closest("[data-ler]");if(lr){ler(lr.dataset.ler,lr.dataset.var);return}
+  if(e.target.closest("#pedAll")){S.pedAll=!S.pedAll;render();return}
+  const dl=e.target.closest("[data-del]");if(dl){const id=dl.dataset.del,p=S.st.pedidos.find(x=>x.id===id)||{},prod=p.status&&p.status!=="rascunho";
+   if(!await confirmar(`Excluir ${id}?`,`${prod?`<b style="color:var(--warn)">Atenção: este pedido já saiu da fila (${esc((STL[p.status]||[p.status])[0])}). Os vídeos que já existem continuam na pasta da oferta.</b><br><br>`:""}O pedido sai do painel e da fila do Codex. Ele vai para a pasta <b>pedidos › _excluidos</b> no Drive e dá para recuperar.`,"Excluir"))return;
+   dl.disabled=true;try{await api("excluirPedido",id,S.role==="TM"?"Tiago":"Matheus");S.st.pedidos=S.st.pedidos.filter(x=>x.id!==id);render();toastUndo(`${id} excluído.`,id)}catch(err){toast("Não excluiu: "+err.message,true);dl.disabled=false}return}
   if(e.target.closest("#aprov")){const sl=leva(),its=[...sl.o,...sl.t].filter(s=>!S.off[s.id]&&!s.ab);if(!its.length)return;
    if(!await confirmar(`Criar ${its.length} pedidos?`,`O Codex vai receber ${its.length} pedidos na esteira, cada um com a hipótese e as partes. As aberturas você aprova separado, na aba Aberturas.`,"Criar pedidos"))return;
    const b=$("#aprov");b.disabled=true;b.textContent="Criando…";
@@ -370,10 +392,11 @@ A.avaliar=()=>{$("#main").onclick=async e=>{const b=e.target.closest("#play,[dat
 
 /* ---------- LEITURA (folha) ---------- */
 let LT="resumo";const FULL={};
-async function ler(code){S.lcode=code;LT="resumo";S.lf="";$("#sheet").classList.add("on");$("#panel").innerHTML=`<p class="loading">Carregando a leitura de ${esc(code)}…</p>`;
+async function ler(code,copia){S.lcode=code;S.lvar=copia||"";LT="resumo";S.lf="";$("#sheet").classList.add("on");$("#panel").innerHTML=`<p class="loading">Carregando a leitura de ${esc(code)}…</p>`;
  try{if(!FULL[code])FULL[code]=await api("getLeitura",code);if(!FULL[code]){$("#panel").innerHTML=`<p class="loading">${esc(code)} ainda não foi lida.</p>`;return}drawSheet()}catch(e){$("#panel").innerHTML=`<p class="loading">Erro: ${esc(e.message)}</p>`}}
 function drawSheet(){const Lr=FULL[S.lcode],m=Lr.mapa||{},e=(Lr.encaixe||{})[S.of],ms=Lr.mecanismo_solucao||{};let body="";
- if(LT==="resumo")body=`<p class="big">${esc(Lr.big_idea||Lr.argumento)}</p>${e?`<p style="margin:-6px 0 14px"><span class="enc ${e.nivel}">${ENC[e.nivel]} na ${esc(S.of)}</span> <span class="muted" style="font-size:13px">${esc(e.motivo)}</span></p>`:""}<div class="rs">
+ const vk=(S.lvar.match(/\b(v\d{1,2}|edt)\b/i)||[])[1],vv=vk&&(Lr.variantes||{})[vk.toLowerCase()];
+ if(LT==="resumo")body=`${vv?`<div class="verbox"><small>Esta versão · ${esc(S.lvar)}</small>${vv.gancho?`<b>Gancho:</b> “${esc(vv.gancho)}”<br>`:""}${vv.argumento?`<b>Argumento:</b> ${esc(vv.argumento)}<br>`:""}${vv.estrutura?`<b>Estrutura:</b> ${esc(vv.estrutura)}`:""}</div>`:""}<p class="big">${esc(Lr.big_idea||Lr.argumento)}</p>${e?`<p style="margin:-6px 0 14px"><span class="enc ${e.nivel}">${ENC[e.nivel]} na ${esc(S.of)}</span> <span class="muted" style="font-size:13px">${esc(e.motivo)}</span></p>`:""}<div class="rs">
    <div><small>Ângulo</small>${esc((Lr.angulo||{}).tipo||"—")}</div>
    <div><small>Mecanismo do problema</small>${esc(Lr.mecanismo_problema||"—")}</div>
    <div><small>Mecanismo da solução</small>${esc(ms.descricao||m.mecanismo||"—")}${ms.apelido?` · <b>${esc(ms.apelido)}</b>`:""}</div>
