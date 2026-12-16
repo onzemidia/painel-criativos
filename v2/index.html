@@ -214,6 +214,16 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:#0009;padding:20px}
 .modal.on{display:flex}.mbox{background:var(--bg);border:1px solid var(--line2);border-radius:16px;max-width:460px;width:100%;padding:20px}
 .mbox h3{font-size:17px;font-weight:600;margin-bottom:6px}.mbox p{color:var(--m);font-size:14px;line-height:1.5}.mbox .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+/* guia */
+.guia{position:relative}.guia svg{width:15px;height:15px}.guia.novo::after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--a);box-shadow:0 0 0 2px var(--bg)}
+.tour-ring{position:fixed;z-index:80;border-radius:12px;box-shadow:0 0 0 3px var(--a),0 0 0 9999px #000000a6;pointer-events:none;transition:top .18s,left .18s,width .18s,height .18s}
+.tour-dim{position:fixed;inset:0;z-index:80;background:#000000a6}
+.tour-pop{position:fixed;z-index:81;width:340px;max-width:calc(100vw - 24px);background:var(--bg);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;box-shadow:0 12px 36px #0009}
+.tour-pop small{color:var(--a);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.tour-pop h4{font-size:16px;font-weight:600;margin:4px 0 6px}.tour-pop p{color:var(--m);font-size:14px;line-height:1.5}.tour-pop p b{color:var(--t);font-weight:600}
+.tour-pop .row{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}.tour-pop .row div{display:flex;gap:8px}
+.tour-pop .skip{background:none;border:0;color:var(--d);font:inherit;font-size:13px;cursor:pointer;padding:6px 0}
+@media (max-width:760px){.tour-pop{left:12px!important;right:12px;width:auto;top:auto!important;bottom:calc(74px + env(safe-area-inset-bottom))}}
 /* catálogo */
 .cls{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
 .cls.bom{background:var(--okS);color:var(--ok)}.cls.med{background:var(--warnS);color:var(--warn)}.cls.ruim{background:var(--badS);color:var(--bad)}.cls.teste{background:var(--s1);color:var(--m)}
@@ -247,6 +257,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 <div class="sheet" id="sheet"><div class="scrim" data-close></div><div class="panel" id="panel"></div></div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
+<div id="tour"></div>
 <script>
 const EXEC="https://script.google.com/macros/s/AKfycbx6jnz6vu7bhgZUHI8zonJyVAtH86K1o9goxvQSapG4jlSuomYG8KSnubD_RQSHlXl5/exec";
 const api=(fn,...a)=>fetch(EXEC,{method:"POST",body:JSON.stringify({fn:fn,args:a}),credentials:"omit",redirect:"follow"})
@@ -255,7 +266,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>(
 const pct=x=>x==null?"—":(x*100).toFixed(x<.1?1:0).replace(".",",")+"%",brl=x=>x==null?"—":"R$ "+Math.round(x).toLocaleString("pt-BR");
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const I={sem:sv('<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>'),ab:sv('<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/>'),av:sv('<path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/>'),res:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),ref:sv('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'),
- ck:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),chev:sv('<path d="M6 9l6 6 6-6"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),play:sv('<path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/>'),book:sv('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),trash:sv('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),cat:sv('<path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><circle cx="18" cy="18" r="3"/><path d="M20.2 20.2 22 22"/>'),globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
+ ck:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),chev:sv('<path d="M6 9l6 6 6-6"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),play:sv('<path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/>'),book:sv('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),trash:sv('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),help:sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9"/><path d="M12 17.2v.3"/>'),cat:sv('<path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><circle cx="18" cy="18" r="3"/><path d="M20.2 20.2 22 22"/>'),globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
 const KC={dor:"Dor",desejo:"Desejo",mecanismo:"Mecanismo",publico:"Público",solucao:"Solução que falhou",promessa:"Promessa",prova:"Prova"};
 const STY={CIN:"Cinemático",UGC:"UGC",ATO:"Ator na Tela",POD:"Podcast",REC:"Receita Estranha",REA:"React",FOF:"Fofoca",CXP:"Caixinha de Perguntas",ENT:"Entrevista",NOT:"Notícia",TEL:"Tela Dividida",TIK:"TikTok",REE:"Reels",IMG:"Imagem IA",VIA:"Vídeo IA",VET:"Vídeo Vetor",HAC:"Hack do Corpo"};
 const ENC={direto:"Cabe direto",adaptavel:"Adaptável",nao:"Não cabe"};
@@ -315,7 +326,7 @@ function nav(){const r=route(),n={avaliar:pend().length};const h=Object.entries(
  const os_=$("#ofsel");if(os_)os_.onchange=()=>{S.of=os_.value;localStorage["v2.of"]=S.of;render();syncCat()};
  $("#who").innerHTML=[["MT","Matheus"],["TM","Tiago"]].map(([k,n])=>`<button data-who="${k}" aria-pressed="${S.role===k}">${n}</button>`).join("");
  const mn=Math.round((Date.now()-S.at)/60000);$("#sync").innerHTML=`Atualizado ${mn<1?"agora":`há ${mn} min`} · <button id="resync">Atualizar</button>`}
-function render(){if(!S.st)return;nav();const r=route();$("#main").innerHTML=`<div class="page">${(R[r]||R.semana)()}</div>`;(A[r]||(()=>{}))()}
+function render(){if(!S.st)return;nav();const r=route();$("#main").innerHTML=`<div class="page">${(R[r]||R.semana)()}</div>`;(A[r]||(()=>{}))();guiaPos(r)}
 addEventListener("hashchange",()=>{render();$("#main").scrollTop=0});
 document.addEventListener("click",e=>{const w=e.target.closest("[data-who]");if(w){S.role=w.dataset.who;localStorage["v2.role"]=S.role;render()}if(e.target.id==="resync"){$("#sync").textContent="Atualizando…";load()}});
 const R={},A={};
@@ -326,7 +337,7 @@ const FIM=new Set(["aprovado","no-ar","descartado"]);
 function pedidosHtml(){const ps=(S.st.pedidos||[]).filter(p=>!p.erro),at=ps.filter(p=>!FIM.has(p.status)),fim=ps.filter(p=>FIM.has(p.status)),list=(S.pedAll?ps:at).slice().sort((a,b)=>String(b.criado).localeCompare(String(a.criado))||b.id.localeCompare(a.id,undefined,{numeric:true}));
  const row=p=>{const[st,cl]=STL[p.status]||[p.status,""],t=String(p.pedido||"").split("\n")[0];return`<div class="ped"><div><div class="pt">${esc(t.length>110?t.slice(0,108)+"…":t)||esc(p.id)}</div><div class="pm"><span class="mono">${esc(p.id)}</span><span class="pill ${cl}">${esc(st)}</span>${p.ref.garimpo?`<span>· ref ${esc(p.ref.garimpo)}</span>`:""}<span>· por ${esc(p.por)}</span></div></div>
   <div class="pa">${p.ref.garimpo?`<button class="btn sm" data-ler="${esc(p.ref.garimpo)}">Ler</button>`:""}${S.role==="TM"?`<button class="bin" data-del="${esc(p.id)}" aria-label="Excluir ${esc(p.id)}" title="Excluir pedido">${I.trash}</button>`:""}</div></div>`};
- return`<h2>Pedidos na esteira</h2><p class="h2s">${at.length} em andamento${fim.length?` · ${fim.length} finalizados`:""}.${S.role==="TM"?" A lixeira guarda o pedido numa pasta à parte, dá para recuperar.":""}</p>
+ return`<h2 id="pedidosH">Pedidos na esteira</h2><p class="h2s">${at.length} em andamento${fim.length?` · ${fim.length} finalizados`:""}.${S.role==="TM"?" A lixeira guarda o pedido numa pasta à parte, dá para recuperar.":""}</p>
  <div class="card">${list.map(row).join("")||`<p class="empty">Nenhum pedido em andamento.</p>`}${fim.length?`<button class="linkbtn" id="pedAll">${S.pedAll?"Esconder finalizados":`Mostrar os ${fim.length} finalizados`}</button>`:""}</div>`}
 R.semana=()=>{const sl=leva(),all=[...sl.o,...sl.t],on=all.filter(s=>!S.off[s.id]&&!s.ab).length,c=copias().sort((a,b)=>b.gasto-a.gasto),o=OF();
  const row=s=>`<div class="slot ${S.off[s.id]?"off":""} ${S.open[s.id]?"open":""}" data-s="${s.id}"><div class="sh">${s.ab?`<span class="ck" style="background:var(--a);border-color:var(--a);color:#1a1918">${I.ab}</span>`:`<span class="ck" data-ck="${s.id}">${I.ck}</span>`}<div><div class="st">${esc(s.t)}</div><div class="sp">${esc(s.h)}</div><div class="tags"><span class="tag t ${s.tipo==="o"?"o":"x"}">${s.tipo==="o"?"Otimização":"Teste"}</span>${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${s.ab?`<a class="btn sm pri" href="#aberturas" style="margin-left:auto">Abrir aberturas</a>`:""}</div></div><span class="chev">${I.chev}</span></div>
@@ -429,7 +440,7 @@ function drawSheet(){const Lr=FULL[S.lcode],m=Lr.mapa||{},e=(Lr.encaixe||{})[S.o
  $("#panel").innerHTML=`<div class="ph2"><h3><small>${esc(Lr.ref)}</small>Leitura da copy</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div>
   <div class="ptabs"><div class="seg">${[["resumo","Resumo"],["copy","Copy"],["mapa","Dores e desejos"]].map(([k,n])=>`<button data-lt="${k}" aria-pressed="${LT===k}">${n}</button>`).join("")}</div></div><div class="pbody">${body}</div>`}
 $("#sheet").onclick=e=>{if(e.target.closest("[data-close]")){$("#sheet").classList.remove("on");return}const t=e.target.closest("[data-lt]");if(t){LT=t.dataset.lt;drawSheet();$(".pbody").scrollTop=0;return}const f=e.target.closest("[data-lf]");if(f){S.lf=S.lf===f.dataset.lf?"":f.dataset.lf;drawSheet()}};
-addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sheet").classList.remove("on");$("#modal").classList.remove("on")}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sheet").classList.remove("on");$("#modal").classList.remove("on");guiaFim()}if(TG&&e.key==="ArrowRight")guiaVai(1);if(TG&&e.key==="ArrowLeft")guiaVai(-1)});
 
 /* ---------- CATÁLOGO: histórico por oferta, classificação pela faixa, elementos e loops ---------- */
 const MES={jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
@@ -500,6 +511,70 @@ R.catalogo=()=>{const o=OF(),ofs=S.catAll?Object.keys(S.v2.ofertas||{}):[S.of],v
 A.catalogo=()=>{$("#main").onclick=e=>{const f=e.target.closest("[data-cf]");if(f){S.cf=f.dataset.cf;render();return}const l=e.target.closest("[data-ler]");if(l){ler(l.dataset.ler,l.dataset.var);return}
  if(e.target.closest("#catAll")){S.catAll=!S.catAll;render();syncCat()}}};
 
+
+/* ---------- GUIA: passo a passo de cada aba (botão "Guia desta aba"; abre sozinho na 1ª visita) ---------- */
+const GUIA={
+ semana:[
+  {t:"Bem-vindo ao painel",p:"Este guia mostra cada parte da aba. Use <b>Próximo</b> ou as setas do teclado. Dá para abrir de novo quando quiser, no botão <b>Guia desta aba</b>, no topo."},
+  {el:"#nav",t:"As abas",p:"<b>Semana</b> é o dia a dia. <b>Aberturas</b> cria começos novos para quem vende. <b>Avaliar</b> é onde os vídeos prontos esperam o sim. <b>Catálogo</b> guarda tudo o que já rodou. <b>Resultados</b> e <b>Referências</b> são consulta."},
+  {el:"#who",t:"Quem está usando",p:"Escolha <b>Tiago</b> ou <b>Matheus</b>. Só o Tiago aprova vídeos e exclui pedidos. Abaixo fica a hora da última leitura do Drive e o botão <b>Atualizar</b>."},
+  {el:".camp",t:"A campanha",p:"Custo por venda de todos os anúncios juntos, comparado com a faixa da oferta. É a campanha que decide (régua de 16/12): <b>Tolerância</b> quer dizer seguir rodando e observar."},
+  {el:".today",t:"Cada anúncio",p:"O rótulo diz o que fazer: <b>Escalar</b>, <b>Bom</b>, <b>Validou: variar</b>, <b>Observar</b> (já vendeu, fica no time) e <b>Pode sair</b> (gastou o corte sem nenhuma venda). <b>Ler a copy</b> mostra o texto; <b>Fazer aberturas</b> leva para a aba Aberturas."},
+  {el:"#rbtn",t:"Regras",p:"Abre a faixa da oferta: alvo, corte (equilíbrio) e quantas vendas validam. Mudou aqui, fica salvo para todo mundo."},
+  {el:".levah",t:"Leva da semana",p:"Escolha quantos criativos quer no <b>− / +</b>. O painel monta a lista sozinho: <b>Otimização</b> modela o que já vende, <b>Teste</b> traz ângulos novos que cabem na oferta."},
+  {el:".slot",t:"Cada criativo da leva",p:"Toque para abrir: aparece a hipótese, o <b>loop</b> que ele abre, se vai <b>com ou sem CTA</b> (o painel escolhe) e, quando o modelo fala de glicemia, o botão <b>Trocar</b>. O tique da esquerda tira o item da leva."},
+  {el:"#aprov",t:"Aprovar leva",p:"Cria um pedido para cada item marcado. Depois, no Codex, é só dizer <b>“processa a fila”</b>."},
+  {el:"#pedidosH",t:"Pedidos na esteira",p:"Tudo o que foi pedido e em que pé está. <b>Ler</b> abre a copy da referência. A <b>lixeira</b> (só no modo Tiago) tira o pedido da fila, e dá para desfazer."}],
+ aberturas:[
+  {el:".ph",t:"Aberturas",p:"Quando um criativo valida, a mensagem já vende: aqui você cria começos novos para o mesmo corpo. Se a aba estiver vazia, é porque nada validou ainda (2 vendas).",sempre:true},
+  {el:".chips",t:"Qual criativo",p:"Escolha o criativo validado. Cada um tem a sua lista de aberturas."},
+  {el:".corpo",t:"Como o corpo começa",p:"Esta parte é igual em todas as versões. A abertura precisa <b>emendar</b> nela sem tropeço."},
+  {el:".ab",t:"Cada abertura",p:"Escreva ou corrija em <b>português</b> direto no texto. O quadradinho marca ou desmarca. As etiquetas mostram o nível de consciência e o público."},
+  {el:"#abadd",t:"Nova abertura",p:"Acrescenta uma linha em branco para você escrever a sua."},
+  {el:"#abtr",t:"Ver no idioma",p:"Mostra uma prévia automática no idioma da oferta e a volta para o português, só para conferir o sentido. A versão final o Codex escreve."},
+  {el:"#abgo",t:"Mandar produzir",p:"Vira um pedido de aberturas: o Codex escreve no idioma, grava as vozes e monta os vídeos com o mesmo corpo."}],
+ avaliar:[
+  {el:".ph",t:"Avaliar",p:"Os vídeos que o Codex entregou esperam aqui. Se estiver vazio, não tem nada pronto agora.",sempre:true},
+  {el:".player",t:"Assistir",p:"Toque para ver o vídeo direto do Drive."},
+  {el:".dec",t:"Decidir",p:"<b>Aprovar</b> manda para a pasta de aprovados. <b>Ajustar</b> pede uma frase do que mudar. <b>Descartar</b> tira da fila. Só no modo Tiago."},
+  {el:".refbox",t:"De onde veio",p:"A referência que ele modelou. <b>Ler a copy</b> mostra o texto pintado por cor (dor, desejo, prova…)."},
+  {el:".qlist",t:"Fila",p:"Todos os vídeos esperando. Toque em um para pular direto para ele."}],
+ catalogo:[
+  {el:".kpis",t:"Catálogo",p:"Cada versão que já rodou fica aqui, mesmo depois de sair do ar, com o último número que teve. Ele se atualiza sozinho a cada CSV novo."},
+  {el:".seg:has([data-cf])",t:"Filtrar pela classe",p:"<b>Bom</b>: 2+ vendas dentro do alvo. <b>Mediano</b>: vendeu dentro do corte. <b>Ruim</b>: gastou o corte sem vender, ou ficou acima. O resto está <b>em teste</b>."},
+  {el:".vrow",t:"Cada versão",p:"Gancho, números (gasto, vendas, custo por venda, hook, retenção, custo por checkout) e a <b>ficha</b>: ângulo, loop, CTA, saúde, época. <b>Ler</b> abre a copy daquela versão."},
+  {el:".dim",t:"O que os números dizem",p:"Cada elemento somado em todas as versões que o usam. Quando todas usam a mesma coisa, ele avisa que ainda não dá para comparar. É daqui que a leva automática decide o que repetir e o que testar."},
+  {el:".lp",t:"Loops da VSL",p:"O que o anúncio pode abrir e em que trecho a VSL fecha. A leva prefere os que <b>ligam na lead</b> e ainda não foram testados."},
+  {el:"#catAll",t:"Outras ofertas",p:"Quando houver mais de uma oferta, junta o catálogo de todas."}],
+ resultados:[
+  {el:".ph",t:"Resultados",p:"Números do último CSV da Meta (aba Anúncios), com as vendas da plataforma. O CSV ainda se envia no painel antigo, aba Métricas.",sempre:true},
+  {el:".kpis",t:"Resumo",p:"Gasto, vendas e custo por venda de tudo, comparado com o alvo e o equilíbrio da oferta."},
+  {el:".seg:has([data-rk])",t:"O que mais segura",p:"Troque entre <b>Ganchos</b> (quem segura os 3 primeiros segundos), <b>Corpos</b> e <b>Estruturas</b> (quem segura até 75% do vídeo)."},
+  {el:".rk",t:"Ranking",p:"Do melhor para o pior. A barra compara com o primeiro da lista."},
+  {el:".grid",t:"Mapa do que já foi testado",p:"Cada argumento em cada formato: <b>vendeu</b>, <b>não vendeu</b> ou <b>testando</b>. O ponto vazio é combinação que ninguém testou."}],
+ referencias:[
+  {el:".ofcard",t:"A oferta",p:"Mecanismo, idioma, ticket e a faixa de custo. Os <b>tipos de promessa</b> marcados dizem ao Codex o que a oferta pode prometer."},
+  {el:".filters",t:"Buscar e filtrar",p:"<b>Cabem</b>: referências que servem para esta oferta. <b>No ar</b>: as que já viraram anúncio. A busca acha por código, argumento ou mecanismo."},
+  {el:".ref",t:"Cada referência",p:"O selo diz se cabe direto, se é adaptável ou se não cabe. Aparece também há quantos dias está no ar no concorrente. <b>Ler</b> mostra a copy pintada por cor."}]
+};
+let TG=null;
+function guiaPos(r){const ph=document.querySelector("#main .ph");if(ph&&!ph.querySelector("#guiaBtn")&&GUIA[r]){const novo=!localStorage["v2.guia."+r];ph.insertAdjacentHTML("beforeend",`<button class="btn sm guia ${novo?"novo":""}" id="guiaBtn">${I.help}Guia desta aba</button>`);$("#guiaBtn").onclick=e=>{e.stopPropagation();guia(r)}}
+ if(TG){if(TG.r!==r)guiaFim();else guiaDraw();return}
+ if(GUIA[r]&&!localStorage["v2.guia."+r]&&!document.querySelector("#main .loading")){localStorage["v2.guia."+r]=1;setTimeout(()=>{if(route()===r&&!TG)guia(r)},500)}}
+function guia(r){const st=(GUIA[r]||[]).filter(s=>!s.el||s.sempre||document.querySelector(s.el));if(!st.length)return;TG={r,i:0,st};localStorage["v2.guia."+r]=1;const b=$("#guiaBtn");if(b)b.classList.remove("novo");guiaDraw()}
+function guiaFim(){TG=null;const t=$("#tour");if(t)t.innerHTML=""}
+function guiaVai(d){if(!TG)return;const n=TG.i+d;if(n<0)return;if(n>=TG.st.length){guiaFim();return}TG.i=n;guiaDraw()}
+function guiaDraw(sc){if(!TG)return;const s=TG.st[TG.i],el=s.el&&document.querySelector(s.el),last=TG.i===TG.st.length-1;
+ if(el&&sc!==false)el.scrollIntoView({block:innerWidth<=760?"start":"center",behavior:"instant"});
+ const rc=el?el.getBoundingClientRect():null,pad=6;
+ $("#tour").innerHTML=`${rc?`<div class="tour-ring" style="top:${rc.top-pad}px;left:${rc.left-pad}px;width:${rc.width+2*pad}px;height:${rc.height+2*pad}px"></div>`:`<div class="tour-dim" data-tg="x"></div>`}
+  <div class="tour-pop" role="dialog" aria-label="${esc(s.t)}"><small>Passo ${TG.i+1} de ${TG.st.length}</small><h4>${esc(s.t)}</h4><p>${s.p}</p>
+  <div class="row"><button class="skip" data-tg="x">${last?"Fechar":"Pular guia"}</button><div>${TG.i?`<button class="btn sm" data-tg="-1">Voltar</button>`:""}<button class="btn sm pri" data-tg="1">${last?"Concluir":"Próximo"}</button></div></div></div>`;
+ const pop=$("#tour .tour-pop");if(innerWidth>760){const h=pop.offsetHeight,w=pop.offsetWidth;let top,left;
+  if(!rc){top=(innerHeight-h)/2;left=(innerWidth-w)/2}else{const below=rc.bottom+pad+12,above=rc.top-pad-12-h;left=Math.min(Math.max(12,rc.left),innerWidth-w-12);if(below+h<=innerHeight-12)top=below;else if(above>=12)top=above;else{top=innerHeight-h-16;left=innerWidth-w-16}}
+  pop.style.top=top+"px";pop.style.left=left+"px"}
+ $("#tour").onclick=e=>{const b=e.target.closest("[data-tg]");if(!b)return;b.dataset.tg==="x"?guiaFim():guiaVai(+b.dataset.tg)}}
+addEventListener("resize",()=>{if(TG)guiaDraw(false)});addEventListener("scroll",()=>{if(TG)guiaDraw(false)},{capture:true,passive:true});
 
 /* ---------- RESULTADOS ---------- */
 R.resultados=()=>{const m=M();if(!m)return`<div class="ph"><div><h1>Resultados</h1><p class="sub">${S.met&&S.met.erro==="nivel-campanha"?"O arquivo da Meta está por campanha: exporte na aba Anúncios.":"Envie o CSV da Meta (aba Anúncios) no painel atual, aba Métricas."}</p></div></div>`;
