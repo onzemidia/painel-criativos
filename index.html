@@ -304,8 +304,19 @@ mark[class^=k-]{background:color-mix(in srgb,var(--k) 26%,transparent);box-shado
 .mt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.mt th,.mt td{padding:10px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}.mt thead th{border-top:0;color:var(--d);font-weight:500;font-size:11.5px;position:sticky;top:0;background:var(--side)}
 .mt th:first-child{text-align:left;white-space:normal;min-width:200px}.mt tbody th{font-weight:400}.mt .mn{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mt .mn .mono{font-size:12px}.mt small{display:block;color:var(--d);font-size:11.5px;margin-top:2px}.mt td.lo{color:var(--bad)}
 .sga{display:flex;gap:8px;flex:none}.mt small .marg{display:block;color:var(--m);white-space:normal}.mt small .marg::before{content:"Argumento: ";color:var(--d)}
+.venc{display:flex;gap:18px;align-items:center;background:var(--side);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}.vh{flex:1;min-width:0}.venc h4{font-size:14.5px;font-weight:600;margin:2px 0 3px}.venc h4 .mono{color:var(--a);font-size:13px}.venc p{color:var(--m);font-size:13px}
+.vs{display:flex;gap:16px}.vs span{display:flex;flex-direction:column;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.vs small{font-size:10.5px;color:var(--d);font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.aviso{margin-top:8px;font-size:13px;color:var(--warn);background:var(--warnS);border-radius:10px;padding:9px 12px;line-height:1.45}
+.pts{display:flex;flex-direction:column;gap:5px;margin:8px 0 9px}.pt2{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:12px;row-gap:1px;align-items:baseline;font-size:13.5px;padding:7px 0;border-top:1px solid var(--line)}.pt2:first-child{border-top:0}
+.ptk{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;text-align:center;background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--k)}.k-g{--k:#d97757}.k-c{--k:#8cc092}.k-e{--k:#a995e6}.k-f{--k:#6cb6e8}
+.ptx{color:var(--t);line-height:1.4}.ptm{grid-column:2;color:var(--d);font-size:11.5px}
+.sg:has(.pts){flex-direction:column;align-items:stretch}.sg:has(.pts) .sga{justify-content:flex-end}.sg .pts{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.rks{margin-top:16px;background:var(--side);border:1px solid var(--line);border-radius:14px}.rks summary{cursor:pointer;padding:12px 16px;font-size:13.5px;color:var(--m);list-style:none}.rks summary::before{content:"▸ ";color:var(--a)}.rks[open] summary::before{content:"▾ "}
+.rkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}.rk{padding:14px 16px;border-left:1px solid var(--line)}.rk:first-child{border-left:0}.rk h5{font-size:13px;font-weight:600}.rk .sub2{margin-bottom:8px;font-size:11.5px}
+.rr{padding:8px 0;border-top:1px solid var(--line)}.rr>div{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}.rr>div span{color:var(--m);font-size:12px}.rr p{font-size:12.5px;color:var(--t);margin:4px 0 2px;line-height:1.4}.rr small{color:var(--d);font-size:11px}
+.bar{flex:1;height:5px;border-radius:9px;background:var(--s1);overflow:hidden;display:block;min-width:40px}.bar b{display:block;height:100%;background:var(--a);border-radius:9px}
 .mfoot{color:var(--d);font-size:11.5px;margin-top:10px;line-height:1.5}
-@media (max-width:760px){.sga{justify-content:flex-end}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sg{flex-direction:column;align-items:stretch}.mt th:first-child{min-width:190px}}
+@media (max-width:760px){.venc{flex-direction:column;align-items:stretch}.vs{justify-content:space-between}.rkg{grid-template-columns:1fr}.rk{border-left:0;border-top:1px solid var(--line)}.pt2{grid-template-columns:72px minmax(0,1fr)}.sga{justify-content:flex-end}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sg{flex-direction:column;align-items:stretch}.mt th:first-child{min-width:190px}}
 .libframe{width:100%;height:calc(100dvh - 160px);min-height:420px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
 
 dialog{margin:auto;background:var(--side);color:var(--t);border:1px solid var(--line2);border-radius:18px;padding:0;width:min(780px,94vw);max-height:92dvh;overflow:hidden}
@@ -728,6 +739,20 @@ function metTabela(){const L=MET.limiares||{},t=r=>r.taxas;
   const g=(MET.grupos||{})[metVer]||[];
   if(!g.length)return`<p class="hint" style="padding:14px 0">${metVer==="gancho"||metVer==="corpo"||metVer==="cta"||metVer==="copia"||metVer==="argumento"||metVer==="estrutura"?"Ainda sem copy lida para esses anúncios. Peça ao Codex: “lê as referências que estão no ar”.":"Nada para mostrar ainda."}</p>`;
   return`<table class="mt"><thead>${head}</thead><tbody>${g.map(r=>`<tr><th><div class="mn"><span>${esc(r.chave)}</span></div><small>${r.criativos} ${r.criativos>1?"criativos":"criativo"}</small></th>${nums(r)}</tr>`).join("")}</tbody></table>`}
+let rkOpen=localStorage["painel.rk"]==="1";
+function levaTopo(){const V=MET.leva&&MET.leva.vencedora;if(!V)return"";const st=(n,v)=>`<span><small>${n}</small>${v}</span>`;
+  return`<div class="venc"><div class="vh"><span class="sgk">Copy que está vendendo</span><h4><span class="mono">${esc(V.copia)}</span> · ${esc(V.argumento||"")}</h4>${V.gancho?`<p>Gancho: “${esc(V.gancho)}”</p>`:""}</div>
+  <div class="vs">${st("Vendas",V.vendas)}${st("Hook",pct(V.hook))}${st("Ret. 75%",pct(V.ret75))}${st("Conv. body",pct(V.convBody))}</div><button class="btn sm" data-kler="${esc(V.ref)}">Ler copy</button></div>
+  ${(MET.leva.avisos||[]).map(a=>`<p class="aviso">${esc(a)}</p>`).join("")}`}
+function bar(v,max){const w=v==null||!max?0:Math.max(4,Math.round(v/max*100));return`<i class="bar"><b style="width:${w}%"></b></i>`}
+function levaRanking(){const Lv=MET.leva;if(!Lv)return"";
+  const mg=Math.max(...Lv.ganchos.map(g=>g.hook||0)),mr=Math.max(...Lv.corpos.map(c=>c.ret75||0)),me=Math.max(...Lv.estruturas.map(e=>e.ret75||0));
+  const col=(t,sub,rows)=>`<div class="rk"><h5>${t}</h5><p class="sub2">${sub}</p>${rows}</div>`;
+  return`<details class="rks" ${rkOpen?"open":""}><summary>Ver ranking de ganchos, corpos e estruturas</summary><div class="rkg">
+  ${col("Ganchos","% que passa dos 3 s (hook)",Lv.ganchos.map(g=>`<div class="rr"><div><b>${pct(g.hook)}</b>${bar(g.hook,mg)}</div><p>“${esc(g.texto)}”</p><small>${esc(g.copia)}${g.pouco?" · pouco dado":""}</small></div>`).join(""))}
+  ${col("Corpos","Vendas e % que chega a 75%",Lv.corpos.map(c=>`<div class="rr"><div><b>${c.vendas} ${c.vendas===1?"venda":"vendas"}</b><span>ret. ${pct(c.ret75)}</span>${bar(c.ret75,mr)}</div><p>${esc(c.argumento||"")}</p><small>${esc(c.copia)} · conv. body ${pct(c.convBody)}${c.pouco?" · pouco dado":""}</small></div>`).join(""))}
+  ${col("Estruturas","% que chega a 75%",Lv.estruturas.map(e=>`<div class="rr"><div><b>${pct(e.ret75)}</b>${bar(e.ret75,me)}</div><p>${esc(e.estrutura)}</p><small>${esc(e.copias.join(", "))}${e.vendas?` · ${e.vendas} vendas`:""}</small></div>`).join(""))}
+  </div></details>`}
 function metResultados(){
   if(!MET||MET.loading)return`<div class="mres"><p class="hint">Calculando as métricas do último arquivo…</p></div>`;
   if(MET.erro==="sem-meta")return`<div class="mres empty-m"><h3>Ainda sem números</h3><p>Envie o arquivo da Meta aqui embaixo. Em seguida aparecem os vencedores, o que travou cada criativo e a próxima leva sugerida.</p></div>`;
@@ -735,11 +760,15 @@ function metResultados(){
   if(MET.erro)return`<div class="mres warn-m"><h3>Não consegui ler o arquivo</h3><p>${esc(MET.msg||"Confira se é o .csv exportado do Gerenciador de Anúncios, na aba Anúncios.")}</p></div>`;
   const T=MET.totais,v=MET.linhas.filter(l=>l.veredito==="vencedor").length;
   const kpi=(n,val,sub)=>`<div class="kpi"><small>${n}</small><b>${val}</b>${sub?`<span>${sub}</span>`:""}</div>`;
-  const sug=(MET.sugestoes||[]).map((s,i)=>`<div class="sg"><div class="sgt"><span class="sgk">${{frankenstein:"Frankenstein",argumento:"Argumento validado",gancho:"Reciclar"}[s.tipo]}</span><h4>${esc(s.titulo)}</h4><p>${esc(s.porque)}</p></div><div class="sga">${s.ref?`<button class="btn sm" data-kler="${esc(s.ref)}">Ler copy</button>`:""}<button class="btn primary sm" data-sug="${i}">${I.plus}Pedir assim</button></div></div>`).join("");
+  const PK={Gancho:"g",Corpo:"c",Argumento:"c",Estrutura:"e",Formato:"f",Dor:"dor",Desejo:"desejo",Prova:"prova"};
+  const partes=s=>s.partes?`<div class="pts">${s.partes.map(p=>`<div class="pt2"><span class="ptk k-${PK[p.tipo]||"g"}">${esc(p.tipo)}</span><span class="ptx">${esc(p.texto)}</span><span class="ptm">${p.de?`${esc(p.de)} · `:""}${esc(p.metrica||"")}</span></div>`).join("")}</div>`:"";
+  const sug=(MET.sugestoes||[]).map((s,i)=>`<div class="sg"><div class="sgt"><span class="sgk">${{frankenstein:"Frankenstein",argumento:"Argumento validado",gancho:"Reciclar",ganchos:"Ganchos novos",estrutura:"Trocar a estrutura"}[s.tipo]||""}</span><h4>${esc(s.titulo)}</h4>${partes(s)}<p>${esc(s.porque)}</p></div><div class="sga">${s.ref?`<button class="btn sm" data-kler="${esc(s.ref)}">Ler copy</button>`:""}<button class="btn primary sm" data-sug="${i}">${I.plus}Pedir assim</button></div></div>`).join("");
   return`<div class="mres">
     <div class="kpis">${kpi("Gasto",brl(T.gasto))}${kpi("Vendas",T.vendas,esc(MET.fonteVendas))}${kpi("Custo por venda",brl(T.cpa))}${kpi("Criativos",MET.linhas.length,v?`${v} ${v>1?"vencedores":"vencedor"}`:"nenhum vencedor ainda")}</div>
+    ${levaTopo()}
     <div class="h3" style="margin-top:22px">Próxima leva</div>
     ${sug?`<div class="sgs">${sug}</div>`:`<p class="sub2">Sem sugestão ainda: precisa de criativos no nome padrão com pelo menos 500 impressões.</p>`}
+    ${levaRanking()}
     <div class="mhead"><div class="h3">Por que vendeu</div><div class="seg">${VERS.map(([k,n])=>`<button data-ver="${k}" aria-pressed="${metVer===k}">${n}</button>`).join("")}</div></div>
     <div class="mtw">${metTabela()}</div>
     <p class="mfoot">Arquivo da Meta: ${esc(MET.arquivos.meta)}${MET.arquivos.vendas.length?` · Vendas: ${MET.arquivos.vendas.map(esc).join(", ")}`:""}. Em vermelho: abaixo do limite (hook ${pct(MET.limiares.hook_rate_min)}, play ${pct(MET.limiares.play_rate_min)}, ret. 75% ${pct(MET.limiares.retencao_75_min)}, conv. body ${pct(MET.limiares.conv_body_min)}). Limites e CPA máximo ficam em metricas/config.json.</p>
@@ -750,6 +779,7 @@ PAGES.metricas=()=>{const h=_pm().replace(/<div class="right"><a class="btn prim
 const _am=AFTER.metricas;
 AFTER.metricas=()=>{_am();loadMet();const old=$("#main").onclick;
   $("#main").onclick=e=>{const k=e.target.closest("[data-kler]");if(k){abrirLeitura(k.dataset.kler);return}const v=e.target.closest("[data-ver]");if(v){metVer=v.dataset.ver;localStorage["painel.metver"]=metVer;render();return}
+    const d=e.target.closest(".rks summary");if(d){setTimeout(()=>{rkOpen=$(".rks").open;localStorage["painel.rk"]=rkOpen?"1":"0"},0)}
     const s=e.target.closest("[data-sug]");if(s){const x=MET.sugestoes[+s.dataset.sug];draft=newDraft();Object.assign(draft,{oferta:x.oferta||draft.oferta,estilo:x.estilo&&x.estilo!=="AUTO"?x.estilo:"AUTO",qtd:3,obs:x.obs,garimpo:x.ref||""});location.hash="#novo";toast("Sugestão aplicada. Confira e envie.");return}
     old&&old(e)}};
 
