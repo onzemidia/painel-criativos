@@ -251,6 +251,14 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .stale{display:flex;gap:10px;align-items:flex-start;margin:12px 12px 0;padding:12px 14px;border-radius:12px;background:var(--warnS);color:var(--t);font-size:13.5px;line-height:1.45}.stale svg{width:18px;height:18px;color:var(--warn);flex:none;margin-top:1px}
 .upb{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}.upb label{cursor:pointer}.spin{display:inline-block;width:10px;height:10px;border:2px solid var(--line2);border-top-color:var(--a);border-radius:50%;animation:sp 1s linear infinite;margin-right:6px;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}
 .msync{display:none}@media(max-width:760px){.msync{display:block;padding:10px 16px 0;margin:0;font-size:12px}}
+.tg{display:inline-block;font-size:11.5px;font-weight:500;line-height:1.5;border-radius:6px;padding:0 7px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}.tk{color:var(--c);font-weight:500}.sm2 .sep{color:var(--d);margin:0 5px}
+.dtop{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px;margin-bottom:4px}.dtop .inp{width:100%}
+.djump{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}.djump a{flex:none;font-size:12.5px;color:var(--m);border:1px solid var(--line2);border-radius:99px;padding:4px 11px;text-decoration:none}.djump a:hover{color:var(--t);border-color:var(--a)}
+.dsec{scroll-margin-top:110px}.dv{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 14px;padding:12px 16px;border-top:1px solid var(--line);align-items:start}.dv:first-child{border-top:0}
+.dk{padding-top:1px;min-width:0;overflow-wrap:anywhere}.dplain{font:600 12.5px var(--mono,monospace);color:var(--t)}.dt{font-weight:600;line-height:1.4}.dp{color:var(--m);font-size:13px;line-height:1.5;margin-top:2px}.dp:empty{display:none}
+.don{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.don span{font-size:11px;color:var(--d);background:var(--s1);border-radius:5px;padding:1px 6px}
+.dsw{display:inline-block;width:28px;height:14px;border-radius:5px;background:var(--c)}
+@media(max-width:760px){.dv{grid-template-columns:1fr}.dtop{top:0}}
 .mini{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}.mini>div{display:flex;align-items:center;gap:10px}.mini .mono{font-size:13px}.mini .nums{flex:1}.mini .btn{padding:4px 7px}.mini .btn svg{width:15px;height:15px;margin:0}
 .hip{color:var(--m);font-size:13.5px;line-height:1.5;padding:10px 0 4px}
 @media(max-width:760px){.acch{padding:14px}.acch .at{font-size:17px}.accb .bar{bottom:calc(78px + env(safe-area-inset-bottom))}}
@@ -285,6 +293,13 @@ const I={sem:sv('<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 
 const KC={dor:"Dor",desejo:"Desejo",mecanismo:"Mecanismo",publico:"Público",solucao:"Solução que falhou",promessa:"Promessa",prova:"Prova"};
 const STY={CIN:"Cinemático",UGC:"UGC",ATO:"Ator na Tela",POD:"Podcast",REC:"Receita Estranha",REA:"React",FOF:"Fofoca",CXP:"Caixinha de Perguntas",ENT:"Entrevista",NOT:"Notícia",TEL:"Tela Dividida",TIK:"TikTok",REE:"Reels",IMG:"Imagem IA",VIA:"Vídeo IA",VET:"Vídeo Vetor",HAC:"Hack do Corpo"};
 const ENC={direto:"Cabe direto",adaptavel:"Adaptável",nao:"Não cabe"};
+/* cores fixas por tipo de etiqueta: a mesma cor em todas as abas e no Dicionário */
+const KINDS={tipoO:["Otimização: mexe no que já vende","#e8875f"],tipoT:["Teste: mensagem nova","#6cb6e8"],cod:["Código (criativo, referência, abertura)","#e6e1d6"],loop:["Loop (L1, L2…)","#a78bfa"],ideia:["Ideia da VSL (V1, V2…) e tipo dela","#2dd4bf"],cta:["CTA","#f472b6"],ab:["Teste A/B","#facc15"],mud:["Como é feito (formato, voz, edição)","#94a3b8"],ang:["Mensagem (ângulo, público, época)","#a3e635"],encD:["Cabe direto na oferta","#5fcf8f"],encA:["Adaptável à oferta","#e0a84f"],sens:["Ponto sensível / não cabe","#f87171"]};
+const kindOf=t=>{t=String(t||"");if(t==="Otimização")return"tipoO";if(t==="Teste")return"tipoT";if(/^A\/B/.test(t))return"ab";if(/CTA/.test(t))return"cta";if(/^L\d+\b/.test(t))return"loop";if(/^V\d+\b|^VSL$|^(bônus|garantia|objeção|prova|história|oferta)$/.test(t))return"ideia";
+ if(/^[A-Z]{2}-?\d{4}|^a\d{2}$/.test(t))return"cod";if(t===ENC.direto)return"encD";if(t===ENC.adaptavel)return"encA";if(t===ENC.nao||/glicemia|sensível|cura/i.test(t))return"sens";
+ if(Object.values(STY).includes(t)||/^(voz|duração|montador|Frankenstein|ângulo primo|edição|formato)$/i.test(t)||/^Visual/.test(t))return"mud";return"ang"};
+const tg=(t,k)=>`<span class="tg" style="--c:${KINDS[k||kindOf(t)][1]}">${esc(t)}</span>`;
+const tk=(t,k)=>`<span class="tk" style="--c:${KINDS[k||kindOf(t)][1]}">${esc(t)}</span>`;
 const IDI={it:"italiano",fr:"francês",es:"espanhol",en:"inglês",de:"alemão",pt:"português"};
 function toast(m,err){const t=$("#toast");t.textContent=m;t.style.background=err?"#5a2a22":"";t.style.color=err?"#fff":"";t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),err?6000:3200)}
 function toastUndo(m,id){const t=$("#toast");t.innerHTML=`${esc(m)} <button id="undo" style="margin-left:10px;background:none;border:0;color:var(--a);font:inherit;font-weight:600;cursor:pointer">Desfazer</button>`;t.style.background="";t.style.color="";t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),8000);
@@ -369,7 +384,7 @@ R.semana=()=>{const sl=leva(),all=[...sl.o,...sl.t],on=all.filter(s=>!S.off[s.id
  const ORD={"Pode sair":0,"Escalar":1,"Validou: variar":2,"Bom":3},ds=c.map(x=>({x,d:decide(x)})),act=ds.filter(z=>z.d[0] in ORD).sort((a,b)=>ORD[a.d[0]]-ORD[b.d[0]]||b.x.gasto-a.x.gasto),resto=ds.filter(z=>!(z.d[0] in ORD)),cs=campSt(cpA.length?cpA:cp);
  const ps=(S.st.pedidos||[]).filter(p=>!p.erro),nAt=ps.filter(p=>!FIM.has(p.status)).length;
  const ad=({x,d:[d,cl,w,v]})=>`<div class="tr"><div><b class="mono" style="font-size:13px">${esc(x.copia)}</b> <span class="nums">· ${brl(x.gasto)} · ${x.vendas} ${x.vendas===1?"venda":"vendas"} · hook ${pct(x.hook)}</span></div><span class="pill ${cl}">${d}</span><p class="why">${esc(w)}</p><div class="vact">${x.ref?`<button class="btn sm" data-ler="${esc(x.ref)}" data-var="${esc(x.copia)}">${I.book}Ler a copy</button>`:""}${v?`<a class="btn sm pri" href="#aberturas/${encodeURIComponent(x.copia)}">${I.ab}Fazer aberturas</a>`:""}</div></div>`;
- const row=s=>`<div class="slot ${S.off[s.id]?"off":""} ${S.open[s.id]?"open":""}" data-s="${s.id}"><div class="sh">${s.ab?`<span class="ck" style="background:var(--a);border-color:var(--a);color:#1a1918">${I.ab}</span>`:`<span class="ck" data-ck="${s.id}">${I.ck}</span>`}<div><div class="st">${esc(s.t)}</div><div class="sm2">${[s.tipo==="o"?"Otimização":"Teste",...s.tags].map(esc).join(" · ")}</div>${s.ab?`<a class="btn sm pri" href="#aberturas" style="margin-top:8px">Abrir aberturas</a>`:""}</div><span class="chev">${I.chev}</span></div>
+ const row=s=>`<div class="slot ${S.off[s.id]?"off":""} ${S.open[s.id]?"open":""}" data-s="${s.id}"><div class="sh">${s.ab?`<span class="ck" style="background:var(--a);border-color:var(--a);color:#1a1918">${I.ab}</span>`:`<span class="ck" data-ck="${s.id}">${I.ck}</span>`}<div><div class="st">${esc(s.t)}</div><div class="sm2">${[s.tipo==="o"?"Otimização":"Teste",...s.tags].map(t=>tk(t)).join('<span class="sep">·</span>')}</div>${s.ab?`<a class="btn sm pri" href="#aberturas" style="margin-top:8px">Abrir aberturas</a>`:""}</div><span class="chev">${I.chev}</span></div>
   <div class="sd"><p class="hip">${esc(s.h)}</p>${s.partes.map(p=>`<div class="part"><span class="pk">${esc(p.k)}</span><span>${esc(p.t)}${p.sau?` <button class="btn sm" data-sau="${esc(p.sau)}" style="margin-left:6px">${S.sau[p.sau]==="trocar"?"Manter igual ao modelo":"Trocar"}</button>`:""}</span>${p.s?`<small>${esc(p.s)}</small>`:""}</div>`).join("")}</div></div>`;
  const acc=(k,t,meta,body,def)=>{const op=k in S.acc?S.acc[k]:def;return`<section class="acc ${op?"on":""}" data-acc="${k}"><button class="acch" data-acch="${k}" id="acc_${k}"><span class="at">${t}</span><span class="am">${meta}</span><span class="chev">${I.chev}</span></button><div class="accb">${body}</div></section>`};
  const hoje=`${fr&&fr.dias>=2?`<div class="stale">${I.help}<div><b>Os números vão só até ${dm(fr.ate)}</b> (há ${fr.dias} dias). Envie o CSV novo da Meta antes de decidir.<div style="margin-top:8px">${upBtns()}</div></div></div>`:""}
@@ -424,7 +439,7 @@ R.aberturas=()=>{const {lista,sel}=abCopia();S.abSel=sel;const o=OF();
  <div class="corpo"><small>Como o corpo começa (igual em todas)</small><p>${esc(comeco)||"<span class='muted'>O Codex preenche o começo do corpo em português quando montar este criativo.</span>"}</p>${(d.corpo||{}).gancho_original_pt?`<p style="margin-top:8px;font-size:13px"><span class="muted">Gancho original:</span> “${esc(d.corpo.gancho_original_pt)}”</p>`:""}${d.gerado?`<p style="margin-top:8px;font-size:12.5px;color:var(--warn)">Sugestões tiradas das dores e desejos da leitura. Reescreva como gancho.</p>`:""}</div>
  <div class="abl">${d.sugestoes.map((a,i)=>{const t=S.tr[a.pt];return`<div class="ab ${a.on?"":"off"}"><span class="ck" data-abon="${i}" style="${a.on?"background:var(--a);border-color:var(--a);color:#1a1918":""}">${a.on?I.ck:""}</span>
   <textarea data-abt="${i}" rows="1" placeholder="Escreva a abertura em português">${esc(a.pt)}</textarea>
-  <div class="meta"><span class="tag">${esc(a.id)}</span><span class="tag">${NV[a.nivel]||"Nível "+(a.nivel||"?")}</span>${a.publico?`<span class="tag">${esc(a.publico)}</span>`:""}${a.visual?`<span class="tag">Visual: ${esc(a.visual)}</span>`:""}${a.nota?`<span class="muted" style="font-size:12px">${esc(a.nota)}</span>`:""}</div>
+  <div class="meta">${tg(a.id,"cod")}${tg(NV[a.nivel]||"Nível "+(a.nivel||"?"),"ang")}${a.publico?tg(a.publico,"ang"):""}${a.visual?tg("Visual: "+a.visual,"mud"):""}${a.nota?`<span class="muted" style="font-size:12px">${esc(a.nota)}</span>`:""}</div>
   ${primeira?`<p class="emenda"><b>Emenda:</b> “${esc(a.pt)}” → “${esc(primeira)}”</p>`:""}
   ${t?`<div class="trd"><small>${esc(IDI[d.idioma||o.idioma]||"")} (prévia literal: a versão final é adaptada a ${esc(OF().pais||"o país")})</small><div class="al">${esc(t.alvo)}</div><div class="vo">De volta: ${esc(t.volta)}</div></div>`:""}</div>`}).join("")}</div>
  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" id="abadd">${I.plus}Nova abertura</button><button class="btn sm" id="abtr">${I.globe}Ver em ${IDI[d.idioma||o.idioma]||"idioma"}</button></div>
@@ -540,11 +555,11 @@ const dm=d=>d?String(d).slice(8,10)+"/"+String(d).slice(5,7):"";
 R.catalogo=()=>{const o=OF(),ofs=S.catAll?Object.keys(S.v2.ofertas||{}):[S.of],vs=ofs.flatMap(k=>catVersoes(k)),cnt={bom:0,med:0,ruim:0,teste:0};vs.forEach(v=>cnt[v.k[0]]++);
  const ord={bom:0,med:1,teste:2,ruim:3},list=vs.filter(v=>S.cf==="todas"||v.k[0]===S.cf).sort((a,b)=>ord[a.k[0]]-ord[b.k[0]]||(b.vendas-a.vendas)||(b.gasto-a.gasto));
  const eq=o.cpa_equilibrio||128,st=elStats(vs),semFicha=vs.filter(v=>!v.ficha&&v.gasto);
- const ftag=f=>f?[f.angulo,f.loop,f.cta===true?(f.cta_tipo==="video"?"CTA para o vídeo":"CTA para o produto"):f.cta===false?"sem CTA":"",...sensDe(f),f.sazonal].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join(""):`<span class="tag" style="opacity:.6">sem ficha ainda</span>`;
+ const ftag=f=>f?[f.angulo,f.loop,f.cta===true?(f.cta_tipo==="video"?"CTA para o vídeo":"CTA para o produto"):f.cta===false?"sem CTA":"",...sensDe(f),f.sazonal].filter(Boolean).map((t,i)=>tg(t,i===0?"ang":null)).join(""):`<span class="tag" style="opacity:.6">sem ficha ainda</span>`;
  const vrow=v=>`<div class="vrow"><div class="vt"><b class="mono" style="font-size:13px">${esc(v.copia)}</b><span class="cls ${v.k[0]}">${v.k[1]}</span>${S.catAll?`<span class="tag">${esc(v.of)}</span>`:""}${v.noAr?`<span class="pill acc">no arquivo atual</span>`:""}<span class="nums">${v.primeiro?`${dm(v.primeiro)} a ${dm(v.fim)}`:""}</span></div>
   <div>${v.ref?`<button class="btn sm" data-ler="${esc(v.ref)}" data-var="${esc(v.copia)}">${I.book}Ler</button>`:""}</div>${v.gancho?`<div class="vg">“${esc(v.gancho)}”</div>`:""}
   <div class="mx"><span>Gasto<b>${brl(v.gasto)}</b></span><span>Vendas<b>${v.vendas||0}</b></span><span>Custo/venda<b>${brl(v.cpa)}</b></span><span>Hook<b>${pct(v.hook)}</b></span><span>Ret. 75%<b>${pct(v.ret75)}</b></span><span>Custo/checkout<b>${v.ic?brl(v.gasto/v.ic):"—"}</b></span></div>
-  <div class="tags">${esc(STY[v.formato]||v.formato||"")?`<span class="tag">${esc(STY[v.formato]||v.formato)}</span>`:""}${ftag(v.ficha)}</div></div>`;
+  <div class="tags">${esc(STY[v.formato]||v.formato||"")?tg(STY[v.formato]||v.formato,"mud"):""}${ftag(v.ficha)}</div></div>`;
  const dimHtml=([k,t,,lab])=>{const m=st[k]||{},rows=Object.entries(m).sort((a,b)=>(b[1].vendas-a[1].vendas)||((a[1].cpa??1e9)-(b[1].cpa??1e9))||(b[1].gasto-a[1].gasto));if(!rows.length)return"";
   const tot=rows.reduce((s,[,a])=>s+a.gasto,0),note=rows.length===1?`Todas as versões usam “${esc(lab?lab(rows[0][0],S.of):rows[0][0])}”: ainda não dá para comparar. ${k==="cta"?"O A/B do CTA na leva responde isso.":"A leva automática passa a variar isso."}`:tot<2*eq?`Poucos dados (${brl(tot)} no total). Serve de pista, não de regra.`:"";
   return`<div class="dim"><h4>${esc(t)}</h4>${note?`<p class="note">${note}</p>`:""}<div class="el hd"><span>Elemento</span><span class="n">Versões</span><span class="n">Gasto</span><span class="n h">Custo/venda</span><span class="n h">Hook</span></div>
@@ -559,69 +574,78 @@ R.catalogo=()=>{const o=OF(),ofs=S.catAll?Object.keys(S.v2.ofertas||{}):[S.of],v
  <div class="card">${DIMS.map(dimHtml).join("")}</div>
  ${semFicha.length?`<p class="warnbox" style="color:var(--warn);background:var(--warnS)">${semFicha.length} ${semFicha.length===1?"versão está":"versões estão"} sem ficha (${semFicha.map(v=>esc(v.copia)).join(", ")}). O Codex preenche na próxima leitura.</p>`:""}
  ${LP.length?`<h2>Loops da VSL</h2><p class="h2s">O que o anúncio pode abrir e onde a VSL fecha. A leva prefere os que ligam na lead e ainda não foram testados. ${o.vsl&&o.vsl.doc?`<a href="${esc(o.vsl.doc)}" target="_blank" rel="noopener" style="color:var(--a)">Abrir o roteiro da VSL</a>`:""}</p>
- <div class="card">${LP.map(l=>{const a=ls[l.id],kk=a?clsDe(a,o):null;return`<div class="lp"><span class="id">${esc(l.id)}</span><div><p>${esc(l.abre)}</p><small>Fecha em ${esc(l.fecha)}${l.lead?" · liga na lead":""}${l.antes_pitch===false?" · só depois do pitch":""}${l.saude?" · fala de glicemia":""}</small></div><div>${a?`<span class="cls ${kk[0]}">${kk[1]}</span><div class="nums" style="margin-top:4px;text-align:right">${a.n} ${a.n===1?"versão":"versões"} · ${brl(a.gasto)}</div>`:`<span class="cls teste">Não testado</span>`}</div></div>`}).join("")}</div>
+ <div class="card">${LP.map(l=>{const a=ls[l.id],kk=a?clsDe(a,o):null;return`<div class="lp"><span class="id" style="color:${KINDS.loop[1]}">${esc(l.id)}</span><div><p>${esc(l.abre)}</p><small>Fecha em ${esc(l.fecha)}${l.lead?" · liga na lead":""}${l.antes_pitch===false?" · só depois do pitch":""}${l.saude?" · fala de glicemia":""}</small></div><div>${a?`<span class="cls ${kk[0]}">${kk[1]}</span><div class="nums" style="margin-top:4px;text-align:right">${a.n} ${a.n===1?"versão":"versões"} · ${brl(a.gasto)}</div>`:`<span class="cls teste">Não testado</span>`}</div></div>`}).join("")}</div>
  <p class="h2s" style="margin-top:8px">Para o futuro: microlead casada com o criativo campeão (o loop do anúncio fecha logo no começo da VSL).</p>`:""}
  ${(o.ideias_vsl||[]).length?(()=>{const iv=st.ideia||{},pi=pedIdeias(),nx=new Set(leva().t.map(x=>(x.t.match(/^Da VSL \((V\d+)\)/)||[])[1]).filter(Boolean));return`<h2 id="ideiasH">Ideias da VSL</h2><p class="h2s">Pedaços da própria VSL que viram anúncio: bônus, garantia, objeções, provas e histórias. A leva puxa as que ainda não foram testadas, alternando com as referências.</p>
- <div class="card">${o.ideias_vsl.map(x=>{const a=iv[x.id],kk=a?clsDe(a,o):null;return`<div class="lp"><span class="id">${esc(x.id)}</span><div><p><b style="font-weight:600">${esc(x.nome)}</b> · <span class="muted">${esc(x.tipo)}</span></p><small>“${esc(x.gancho)}”</small><small>Trecho ${esc(x.trecho)}${x.loop?` · abre ${esc(x.loop)}`:""}</small></div><div>${a?`<span class="cls ${kk[0]}">${kk[1]}</span><div class="nums" style="margin-top:4px;text-align:right">${a.n} ${a.n===1?"versão":"versões"} · ${brl(a.gasto)}</div>`:pi.has(x.id)?`<span class="pill warn">Em pedido</span>`:nx.has(x.id)?`<span class="pill acc">Na leva</span>`:`<span class="cls teste">Não testada</span>`}</div></div>`}).join("")}</div>`})():""}`};
+ <div class="card">${o.ideias_vsl.map(x=>{const a=iv[x.id],kk=a?clsDe(a,o):null;return`<div class="lp"><span class="id" style="color:${KINDS.ideia[1]}">${esc(x.id)}</span><div><p><b style="font-weight:600">${esc(x.nome)}</b> · <span class="muted">${esc(x.tipo)}</span></p><small>“${esc(x.gancho)}”</small><small>Trecho ${esc(x.trecho)}${x.loop?` · abre ${esc(x.loop)}`:""}</small></div><div>${a?`<span class="cls ${kk[0]}">${kk[1]}</span><div class="nums" style="margin-top:4px;text-align:right">${a.n} ${a.n===1?"versão":"versões"} · ${brl(a.gasto)}</div>`:pi.has(x.id)?`<span class="pill warn">Em pedido</span>`:nx.has(x.id)?`<span class="pill acc">Na leva</span>`:`<span class="cls teste">Não testada</span>`}</div></div>`}).join("")}</div>`})():""}`};
 A.catalogo=()=>{$("#main").onclick=e=>{const f=e.target.closest("[data-cf]");if(f){S.cf=f.dataset.cf;render();return}const l=e.target.closest("[data-ler]");if(l){ler(l.dataset.ler,l.dataset.var);return}
  if(e.target.closest("#catAll")){S.catAll=!S.catAll;render();syncCat()}}};
 
 
-/* ---------- DICIONÁRIO: o que quer dizer cada código e palavra do painel (puxa loops e ideias da oferta) ---------- */
+/* ---------- DICIONÁRIO: vale para o painel todo; cada verbete diz em que aba aparece e usa a mesma cor das etiquetas ---------- */
 R.dicionario=()=>{const o=OF(),alvo=o.cpa_alvo||74,eq=o.cpa_equilibrio||128,esc_=o.cpa_escala||55,nv=o.vendas_para_validar||2,ni=(o.codigo||"DB01").slice(0,2),vr=(o.vsl||{}).ref||`${ni}-0901`;
- const T=(id,t,p)=>`<div class="lp dic" data-q="${esc((id+" "+t+" "+p.replace(/<[^>]+>/g,"")).toLowerCase())}"><span class="id">${id}</span><div><p><b style="font-weight:600">${t}</b></p><small>${p}</small></div><div></div></div>`;
- const sec=(h,s,rows)=>`<h2>${h}</h2>${s?`<p class="h2s">${s}</p>`:""}<div class="card">${rows.join("")}</div>`;
- return`<div class="ph"><div><h1>Dicionário</h1><p class="sub">O que quer dizer cada código e cada palavra do painel. Loops e ideias vêm da oferta ${esc(o.codigo||"")}.</p></div><a class="btn sm" href="javascript:history.back()">Voltar</a></div>
- <input class="inp" id="dicq" placeholder="Procurar (ex.: L3, edt, hook, frankenstein)" style="width:100%;margin:0 0 6px">
- ${sec("Como o trabalho se divide","",[
-  T("1","O painel decide pelos números","Lê o CSV da Meta, aplica a régua, monta a leva e escolhe loop e CTA sozinho. São regras fixas, sem inteligência artificial."),
-  T("2","O Codex escreve","Lê os pedidos aprovados no Drive e faz as copies, os frankensteins e as aberturas, seguindo o LEIA-ME da esteira."),
-  T("3","Vocês aprovam","Tiago e Matheus aprovam a leva e avaliam os vídeos. É a única parte manual."),
-  T("4","O Claude mexe na ferramenta","Só quando for preciso mudar o painel ou as regras. Para o dia a dia, ele não precisa estar ligado.")])}
- ${sec("Códigos dos criativos","",[
-  T(esc(o.codigo||"DB01"),"Oferta",`Duas letras do nicho (${ni} = diabetes) e o número da oferta nesse nicho.`),
-  T(`${ni}-0037`,"Referência","Um anúncio de concorrente que foi garimpado, lido e numerado. A pasta dele fica em <i>criativos/</i>. O número nunca é reaproveitado."),
-  T(`${ni}0037 v2`,"Anúncio nosso no ar","A nossa versão modelada da referência DB-0037. v1, v2, v3… são versões com copy diferente."),
-  T("edt","Versão editada","Mesma copy, outra edição (corte, ritmo, imagens). Conta como uma versão à parte no catálogo."),
-  T(esc(vr),"Código reservado da VSL",`Não é concorrente: são os anúncios que nascem da própria VSL. Nome no ar: ${esc(vr.replace("-",""))} v1, v2… Oferta nova usa o próximo ${ni}-09NN livre.`),
-  T("a03","Abertura","Número da abertura dentro de uma entrega (ex.: DB0037 edt a03 = 3ª abertura nova do DB0037 edt)."),
-  T("Nome","Nome padrão completo","<b>DB01_REC_AV02_G07-B03-C02_V1</b> = oferta · estilo · avatar (AV00 = sem) · gancho nº 7 · bloco do meio nº 3 · CTA nº 2 · versão de edição 1. Mudou o texto de uma parte, ela ganha número novo; mudou só a edição, sobe o V.")])}
- ${sec("Loops desta oferta (L)","Loop é uma pergunta que o anúncio abre e a VSL responde. Quem clica quer a resposta, e ela está na VSL. “Lead” = a resposta vem logo no começo da VSL (é a preferência).",(o.loops||[]).map(l=>T(esc(l.id),esc(l.nome),`Abre: “${esc(l.abre||"")}”<br>Fecha na VSL em ${esc(l.fecha||"?")}${l.lead?" · <b>liga na lead</b>":""}${l.antes_pitch===false?" · só depois do pitch":""}`)))}
- ${(o.ideias_vsl||[]).length?sec("Ideias da VSL (V)","Pedaços da própria VSL que viram anúncio. PT = o número da parte no roteiro da VSL.",o.ideias_vsl.map(x=>T(esc(x.id),esc(x.nome),`${esc(x.tipo)} · trecho ${esc(x.trecho)}${x.loop?` · abre ${esc(x.loop)}`:""}<br>${esc(x.resumo||"")}`))):""}
- ${sec("O que o painel diz de cada anúncio","Faixa desta oferta, em custo por venda (CPA).",[
-  T("≤ "+brl(esc_),"Escalar",`${nv}+ vendas com custo até ${brl(esc_)}. Pode subir verba, até 25% por dia.`),
-  T("≤ "+brl(alvo),"Bom",`${nv}+ vendas dentro do alvo. Deixa rodar e faz aberturas novas.`),
-  T("≤ "+brl(eq),"Validou: variar","Vende, mas caro. A mensagem funciona: fazer aberturas novas para baixar o custo."),
-  T("&gt; "+brl(eq),"Observar","Vendeu, mas acima do corte. Não sai sozinho; vale olhar a campanha toda."),
-  T("0 venda","Pode sair",`Gastou ${brl(eq)} ou mais sem nenhuma venda. É o único caso em que um anúncio sai.`),
-  T("…","Seguir","Ainda não gastou o bastante para julgar. Não mexe."),
-  T("Cat.","Bom / Mediano / Ruim / Em teste","As mesmas faixas, usadas no Catálogo para comparar versões, loops, CTA e ideias.")])}
- ${sec("Pedidos da leva","Otimização mexe no que já vende, uma coisa por vez. Teste traz mensagem nova.",[
-  T("O1","Aberturas novas","Mesmo corpo de um anúncio que vende, só muda o começo. Você revisa na aba Aberturas."),
-  T("O2","Frankenstein","Gancho de um anúncio que segurou a atenção mas não vendeu + corpo de um que vende."),
-  T("O3","Outra voz","Mesma copy, outra pessoa falando (homem/mulher, outra idade)."),
-  T("O4","Outro formato","Mesma copy em outro estilo (ex.: Cinemático → UGC)."),
-  T("O5","Ângulo primo","Uma referência vizinha da que vendeu, com o mesmo mecanismo."),
-  T("O6","Versão curta","Mesma mensagem em 30–40 s."),
-  T("T","Ângulo novo / Da VSL","Mensagem nova, em 3 aberturas no formato que já funciona, até validar."),
-  T("Tag","Cabe direto / Adaptável / Não cabe","Se a referência combina com a nossa oferta sem mudar nada, com ajuste, ou não serve."),
-  T("Tag","com CTA / sem CTA","Se o anúncio pede o clique no fim. Toda a leva segue o CTA do campeão, para cada criativo mudar uma coisa só."),
-  T("A/B","Teste A/B","Mesmo vídeo, uma única diferença (hoje: o CTA). Sobe junto com o original. Quando os dois gastarem o corte, o painel adota o que vendeu mais barato e tira o A/B da leva."),
-  T("Tag","Ponto sensível","Parte da referência que não se encaixa na oferta (promessa de saúde, cura etc.). No pedido: igual ao modelo ou trocar.")])}
- ${sec("Estilos (formato do vídeo)","",Object.entries(STY).map(([k,v])=>T(k,esc(v),"")))}
- ${sec("Palavras e números","",[
-  T("CPA","Custo por venda","Quanto custou cada venda (gasto ÷ vendas)."),
-  T("Hook","Retenção nos 3 s","% de quem viu que passou dos 3 primeiros segundos. Mostra se o começo prende."),
-  T("CTR","Taxa de clique","% de quem viu que clicou no link."),
-  T("Ret75","Retenção a 75%","% que assistiu até 3/4 do vídeo."),
-  T("IC","Início de checkout","Gente que chegou ao carrinho. Sinal de venda antes da venda."),
-  T("Gancho","Primeira frase","O que prende nos primeiros segundos."),
-  T("Corpo","Meio do anúncio","O argumento que convence."),
-  T("Leva","Pacote da semana","Os criativos que vão ser produzidos e sobem juntos na sexta."),
-  T("Bidcap","Lance máximo","O máximo que a Meta pode pagar por venda no leilão."),
-  T("Adaptação","Adaptar, não traduzir","Toda copy é escrita como um nativo do país da oferta: nomes, doces e datas locais, moeda, medidas, tom. O português é só a ideia. Guia do país: _ofertas/&lt;oferta&gt;.cultura.md."),
-  T("Microlead","Começo de VSL sob medida","Um início de VSL feito para casar com um criativo campeão (para o futuro).")])}`};
-A.dicionario=()=>{const q=$("#dicq");if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll(".dic").forEach(e=>{e.style.display=!v||e.dataset.q.includes(v)?"":"none"})}};
+ const T=(id,k,t,p,onde)=>`<div class="dv" data-q="${esc((id+" "+t+" "+p.replace(/<[^>]+>/g,"")+" "+(onde||"")).toLowerCase())}"><div class="dk">${k?tg(id,k):`<span class="dplain">${esc(id)}</span>`}</div><div><p class="dt">${t}</p><p class="dp">${p}</p>${onde?`<p class="don">${onde.split(",").map(x=>`<span>${x.trim()}</span>`).join("")}</p>`:""}</div></div>`;
+ const SEC=[["como","Como funciona"],["cores","Cores"],["codigos","Códigos"],["loops","Loops"],["ideias","Ideias da VSL"],["regua","Régua"],["leva","Leva"],["aberturas","Aberturas"],["esteira","Esteira"],["estilos","Estilos"],["metricas","Números"]];
+ const sec=(id,s,rows)=>`<section class="dsec" id="d_${id}"><h2>${(SEC.find(x=>x[0]===id)||[,id])[1]}</h2>${s?`<p class="h2s">${s}</p>`:""}<div class="card">${rows.join("")}</div></section>`;
+ return`<div class="ph"><div><h1>Dicionário</h1><p class="sub">Vale para o painel todo. Cada verbete diz em que aba aparece e tem a mesma cor da etiqueta nas telas. Loops e ideias vêm da oferta ${esc(o.codigo||"")}.</p></div><a class="btn sm" href="javascript:history.back()">Voltar</a></div>
+ <div class="dtop"><input class="inp" id="dicq" placeholder="Procurar (ex.: a01, L3, edt, hook, A/B)"><nav class="djump">${SEC.map(([k,t])=>`<a href="#dicionario" data-jump="d_${k}">${t}</a>`).join("")}</nav></div>
+ ${sec("como","",[
+  T("Painel",null,"Decide pelos números","Lê o CSV da Meta, aplica a régua, monta a leva e escolhe loop e CTA sozinho. Regras fixas, sem inteligência artificial.","todas as abas"),
+  T("Codex",null,"Escreve e produz","Lê os pedidos no Drive e faz as copies, os frankensteins e as aberturas, adaptadas ao país da oferta, seguindo o LEIA-ME da esteira.","Esteira"),
+  T("Vocês",null,"Aprovam","Tiago e Matheus aprovam a leva e avaliam os vídeos. É a única parte manual.","Semana, Avaliar"),
+  T("Claude",null,"Mexe na ferramenta","Só quando for preciso mudar o painel ou as regras. No dia a dia, não precisa estar ligado.","")])}
+ ${sec("cores","Cada tipo de etiqueta tem uma cor fixa. Com o tempo, dá para bater o olho e saber do que se trata.",Object.entries(KINDS).map(([k,[n,c]])=>`<div class="dv" data-q="${esc(n.toLowerCase())} cor"><div class="dk"><span class="dsw" style="--c:${c}"></span></div><div><p class="dt">${esc(n)}</p><p class="dp">${{tipoO:tk("Otimização","tipoO"),tipoT:tk("Teste","tipoT"),cod:tg("DB-0037 edt","cod")+" "+tg("a01","cod"),loop:tg("L3","loop"),ideia:tg("V1","ideia")+" "+tg("bônus","ideia"),cta:tg("com CTA","cta")+" "+tg("sem CTA","cta"),ab:tg("A/B","ab"),mud:tg("Cinemático","mud")+" "+tg("voz","mud")+" "+tg("Frankenstein","mud"),ang:tg("Segredo contraintuitivo","ang")+" "+tg("Natal","ang"),encD:tg("Cabe direto","encD"),encA:tg("Adaptável","encA"),sens:tg("promessa de glicemia","sens")}[k]||""}</p></div></div>`))}
+ ${sec("codigos","",[
+  T(o.codigo||"DB01",null,"Oferta",`Duas letras do nicho (${ni} = diabetes) e o número da oferta nesse nicho.`,"todas as abas"),
+  T(`${ni}-0037`,"cod","Referência","Anúncio de concorrente garimpado, lido e numerado. A pasta dele fica em <i>criativos/</i>. O número nunca é reaproveitado.","Referências, Catálogo, Semana"),
+  T(`${ni}-0037 v2`,"cod","Versão nossa (copy)","A nossa copy modelada da referência DB-0037. v1, v2, v3… são versões com texto diferente. No nome do anúncio aparece sem hífen: DB0037 v2.","Semana, Catálogo, Resultados"),
+  T("edt","cod","Versão editada","Mesma copy, outra edição (corte, ritmo, imagens). Conta como versão à parte.","Semana, Catálogo"),
+  T(vr,"cod","Código reservado da VSL",`Anúncios que nascem da própria VSL, não de concorrente. No ar: ${esc(vr.replace("-",""))} v1, v2… Oferta nova usa o próximo ${ni}-09NN livre.`,"Semana, Catálogo"),
+  T("- BC",null,"Texto depois do hífen no nome do anúncio","Marca que vocês põem no Gerenciador (ex.: campanha com bidcap). O painel ignora esse pedaço para ligar o anúncio à copy: “DB0039 - BC” conta como DB-0039.","Semana, Resultados"),
+  T("a01","cod","Abertura nº 1","Cada começo novo de um criativo que vende ganha um número: a01, a02… Na entrega o vídeo sai como “DB0037 edt a03” (3ª abertura).","Aberturas, Avaliar"),
+  T("P-261216-PN1",null,"Número do pedido","P + data (aa/mm/dd) + quem pediu + sequência. PN = criado pelo painel novo; TM e MT = criados no painel antigo, pelo Tiago ou pelo Matheus.","Semana › Pedidos na esteira"),
+  T("Nome padrão",null,"DB01_REC_AV02_G07-B03-C02_V1","Oferta · estilo · avatar (AV00 = sem) · gancho nº 7 · corpo nº 3 · CTA nº 2 · versão de edição. Mudou o texto de uma parte, ela ganha número novo; mudou só a edição, sobe o V.","Resultados"),
+  T("PT94",null,"Parte da VSL","Número da parte no roteiro da VSL. “Trecho PT94–95” = de onde a ideia saiu; “fecha em PT48” = onde a VSL responde o loop.","Catálogo, Semana, Dicionário")])}
+ ${sec("loops","Pergunta que o anúncio abre e a VSL responde. Quem clica quer a resposta. “Liga na lead” = a resposta vem logo no começo da VSL (é a preferência).",(o.loops||[]).map(l=>T(l.id,"loop",esc(l.nome),`Abre: “${esc(l.abre||"")}”<br>Fecha na VSL em ${esc(l.fecha||"?")}${l.lead?" · <b>liga na lead</b>":""}${l.antes_pitch===false?" · só depois do pitch":""}`,"Semana, Catálogo")))}
+ ${(o.ideias_vsl||[]).length?sec("ideias","Pedaços da própria VSL que viram anúncio. O tipo (bônus, garantia, objeção, prova, história, oferta) vem na mesma cor.",o.ideias_vsl.map(x=>T(x.id,"ideia",esc(x.nome),`${tg(x.tipo,"ideia")} trecho ${esc(x.trecho)}${x.loop?` · abre ${tg(x.loop,"loop")}`:""}<br>${esc(x.resumo||"")}`,"Semana, Catálogo"))):""}
+ ${sec("regua","Faixa desta oferta, em custo por venda.",[
+  T("Escalar",null,`≤ ${brl(esc_)} com ${nv}+ vendas`,"Pode subir a verba, até 25% por dia.","Semana"),
+  T("Bom",null,`≤ ${brl(alvo)} com ${nv}+ vendas`,"Deixa rodar e faz aberturas novas.","Semana, Catálogo"),
+  T("Validou: variar",null,`≤ ${brl(eq)} com ${nv}+ vendas`,"Vende, mas caro. Fazer aberturas novas para baixar o custo.","Semana"),
+  T("Observar",null,`vendeu, mas acima de ${brl(eq)}`,"Não sai sozinho; olhe a campanha toda.","Semana"),
+  T("Pode sair",null,`${brl(eq)} gastos sem venda`,"Único caso em que um anúncio sai.","Semana"),
+  T("Seguir",null,"ainda pouco gasto","Não mexe.","Semana"),
+  T("Mediano · Ruim · Em teste",null,"Classes do Catálogo","As mesmas faixas, para comparar versões, loops, CTA e ideias. “Poucos dados” = serve de pista, não de regra.","Catálogo"),
+  T("Ligados",null,"Anúncios no ar","A Semana julga só os anúncios ligados (coluna Veiculação do CSV). Os desligados ficam no histórico do Catálogo.","Semana")])}
+ ${sec("leva","Cada item muda uma coisa só em relação ao campeão.",[
+  T("Otimização","tipoO","Mexe no que já vende","Aberturas novas, Frankenstein, outra voz, outro formato, ângulo primo, versão curta e o A/B do CTA.","Semana"),
+  T("Teste","tipoT","Mensagem nova","Ângulo novo de uma referência ou ideia da VSL, em 3 aberturas no formato que já funciona.","Semana"),
+  T("Frankenstein","mud","Gancho de um + corpo de outro","Gancho que segurou a atenção mas não vendeu + corpo que vende.","Semana"),
+  T("ângulo primo","mud","Referência vizinha","Uma referência parecida com a que vendeu, com o mesmo mecanismo.","Semana"),
+  T("A/B","ab","Teste A/B","Mesmo vídeo, uma única diferença (hoje: o CTA). Sobe junto com o original. Quando os dois gastarem o corte, o painel adota o vencedor.","Semana, Catálogo"),
+  T("com CTA","cta","CTA","Se o anúncio pede o clique no fim. A leva segue o CTA do campeão; só o A/B troca.","Semana, Catálogo"),
+  T("Cabe direto","encD","Encaixe na oferta","A referência combina com a oferta sem mudar nada. “Adaptável” = com ajuste. “Não cabe” = não serve.","Referências, Semana"),
+  T("Ponto sensível","sens","Parte que pode não caber","Promessa de saúde, cura etc. No pedido: igual ao modelo ou trocar.","Semana, Catálogo"),
+  T("Adaptação",null,"Adaptar, não traduzir","Toda copy é escrita como um nativo do país da oferta (nomes, doces, datas, moeda, medidas, tom). O português é só a ideia. Guia do país: _ofertas/&lt;oferta&gt;.cultura.md.","Aberturas, Esteira")])}
+ ${sec("aberturas","Começos novos para um criativo que já vende (o corpo fica igual).",[
+  T("Expandir o ângulo","ang","Nível 1","Mesmo ângulo, dito de outro jeito.","Aberturas"),
+  T("Novo público","ang","Nível 2","Fala com outra fatia do público (ex.: pré-diabetes).","Aberturas"),
+  T("Crazy","ang","Nível 3","Abertura ousada, fora do padrão, para testar o limite (os 3 níveis são do método do Filemon).","Aberturas"),
+  T("Emenda",null,"Como a abertura cola no corpo","Mostra a nova primeira frase seguida da frase em que o corpo começa, para conferir se a passagem soa natural.","Aberturas"),
+  T("Prévia",null,"Tradução automática literal","Só para referência. A versão final quem escreve é o Codex, adaptada ao país.","Aberturas")])}
+ ${sec("esteira","Situação de cada pedido.",Object.entries(STL).filter(([k])=>k!=="producao").map(([k,[t,c]])=>T(t,null,`<span class="pill ${c}">${t}</span>`,{rascunho:"Pedido criado; o Codex ainda não pegou. No Codex: “processa a fila”.","em-producao":"O Codex está fazendo.","para-avaliar":"Vídeo pronto, esperando vocês na aba Avaliar.",ajustar:"Voltou para o Codex com comentário.",aprovado:"Aprovado; falta subir.","no-ar":"Subiu na Meta.",descartado:"Não vai ao ar."}[k]||"","Semana › Esteira, Avaliar")))}
+ ${sec("estilos","Formato do vídeo. As três letras aparecem no nome padrão.",Object.entries(STY).map(([k,v])=>T(k,null,tg(v,"mud"),"","Referências, Catálogo, Semana")))}
+ ${sec("metricas","",[
+  T("CPA",null,"Custo por venda","Gasto ÷ vendas.","Semana, Catálogo, Resultados"),
+  T("Hook",null,"Retenção nos 3 s","% de quem viu que passou dos 3 primeiros segundos.","Semana, Catálogo, Resultados"),
+  T("Play",null,"Play rate","% das impressões em que o vídeo começou a tocar.","Resultados"),
+  T("Ret. 75%",null,"Retenção do corpo","% de quem passou do gancho e chegou a 3/4 do vídeo.","Catálogo, Resultados"),
+  T("CTR",null,"Taxa de clique","% de quem viu que clicou no link.","Resultados"),
+  T("IC",null,"Início de checkout","Gente que chegou ao carrinho. Sinal de venda antes da venda.","Semana, Catálogo"),
+  T("Bidcap",null,"Lance máximo","O máximo que a Meta pode pagar por venda no leilão.",""),
+  T("Microlead",null,"Começo de VSL sob medida","Um início de VSL feito para casar com um criativo campeão (para o futuro).","")])}`};
+A.dicionario=()=>{const q=$("#dicq");if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll(".dv").forEach(e=>{e.style.display=!v||e.dataset.q.includes(v)?"":"none"});document.querySelectorAll(".dsec").forEach(x=>{x.style.display=!v||[...x.querySelectorAll(".dv")].some(e=>e.style.display!=="none")?"":"none"})};
+ document.querySelectorAll("[data-jump]").forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})})};
 /* ---------- GUIA: passo a passo de cada aba (botão "Guia desta aba"; abre sozinho na 1ª visita) ---------- */
 const GUIA={
  semana:[
@@ -722,7 +746,7 @@ R.referencias=()=>{const o=OF(),L=LEI(),bc=((S.v2.banco||{})[S.of.slice(0,2)]||[
   <div style="margin-top:12px;font-size:12.5px;color:var(--d)">Tipos de promessa que esta oferta aceita (o Codex usa isso ao julgar o encaixe):</div>
   <div class="chips" style="margin-top:6px">${Object.entries(TIPOS).map(([k,n])=>`<button class="chip" data-ac="${k}" aria-pressed="${(o.aceita||[]).includes(k)}">${n}</button>`).join("")}</div></div>
  <div class="filters"><input class="search" id="q" placeholder="Buscar código, argumento ou mecanismo" value="${esc(S.q)}"><div class="seg">${[["cabem","Cabem"],["ar","No ar"],["nao","Não cabem"],["todas","Todas"]].map(([k,n])=>`<button data-rf="${k}" aria-pressed="${f===k}">${n}</button>`).join("")}</div></div>
- <div class="card">${list.map(x=>`<div class="ref"><span class="code">${x.ref}</span><p>${esc(x.argumento)}</p><div class="meta">${x.e?`<span class="enc ${x.e.nivel}" title="${esc(x.e.motivo)}">${ENC[x.e.nivel]}</span>`:""}${x.ar?`<span class="pill acc">no ar</span>`:""}<span class="tag">${esc((x.angulo||{}).tipo||"")}</span><span class="tag">${esc(STY[x.formato]||x.formato||"")}</span>${x.b.dias?`<span class="tag">${x.b.dias} dias no ar</span>`:""}${x.b.status&&!x.ar?`<span class="tag">${esc(x.b.status.replace(/^\d\. /,"").toLowerCase())}</span>`:""}</div><div class="act"><button class="btn sm" data-ler="${x.ref}">Ler</button></div></div>`).join("")||`<p class="empty">Nada com esse filtro.</p>`}</div>`};
+ <div class="card">${list.map(x=>`<div class="ref"><span class="code">${x.ref}</span><p>${esc(x.argumento)}</p><div class="meta">${x.e?`<span class="enc ${x.e.nivel}" title="${esc(x.e.motivo)}">${ENC[x.e.nivel]}</span>`:""}${x.ar?`<span class="pill acc">no ar</span>`:""}<span class="tag">${esc((x.angulo||{}).tipo||"")}</span>${tg(STY[x.formato]||x.formato||"","mud")}${x.b.dias?`<span class="tag">${x.b.dias} dias no ar</span>`:""}${x.b.status&&!x.ar?`<span class="tag">${esc(x.b.status.replace(/^\d\. /,"").toLowerCase())}</span>`:""}</div><div class="act"><button class="btn sm" data-ler="${x.ref}">Ler</button></div></div>`).join("")||`<p class="empty">Nada com esse filtro.</p>`}</div>`};
 A.referencias=()=>{$("#main").onclick=async e=>{const b=e.target.closest("[data-rf],[data-ler],[data-ac]");if(!b)return;if(b.dataset.rf){S.ref=b.dataset.rf;render()}else if(b.dataset.ler)ler(b.dataset.ler);
   else if(b.dataset.ac){const o=OF(),s=new Set(o.aceita||[]);s.has(b.dataset.ac)?s.delete(b.dataset.ac):s.add(b.dataset.ac);o.aceita=[...s];render();try{await api("salvarOferta",S.of,{aceita:o.aceita});toast("Salvo. O Codex usa isso nas próximas leituras.")}catch(err){toast("Não salvou: "+err.message,true)}}};
  const q=$("#q");q.oninput=()=>{S.q=q.value;const p=q.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
