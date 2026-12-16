@@ -405,7 +405,7 @@ A.semana=()=>{
   if(e.target.closest("#aprov")){const sl=leva(),its=[...sl.o,...sl.t].filter(s=>!S.off[s.id]&&!s.ab);if(!its.length)return;
    if(!await confirmar(`Criar ${its.length} pedidos?`,`O Codex vai receber ${its.length} pedidos na esteira, cada um com a hipótese e as partes. As aberturas você aprova separado, na aba Aberturas.`,"Criar pedidos"))return;
    const b=$("#aprov");b.disabled=true;b.textContent="Criando…";
-   try{const ids=await api("criarLeva",its.map(x=>({oferta:x.oferta||S.of,ref:x.ref,estilo:x.estilo,qtd:x.qtd||1,titulo:x.t,hipotese:x.h,tipo:x.tipo,partes:x.partes})),"Painel");toast(`${ids.length} pedidos criados. No Codex: “processa a fila”.`);load()}catch(err){toast("Não deu certo: "+err.message,true);b.disabled=false;b.textContent="Aprovar leva"}}};
+   try{const ids=await api("criarLeva",its.map(x=>({oferta:x.oferta||S.of,idioma:(S.v2.ofertas[x.oferta||S.of]||{}).idioma_nome||(S.v2.ofertas[x.oferta||S.of]||{}).idioma||"",pais:(S.v2.ofertas[x.oferta||S.of]||{}).pais||"",ref:x.ref,estilo:x.estilo,qtd:x.qtd||1,titulo:x.t,hipotese:x.h,tipo:x.tipo,partes:x.partes})),"Painel");toast(`${ids.length} pedidos criados. No Codex: “processa a fila”.`);load()}catch(err){toast("Não deu certo: "+err.message,true);b.disabled=false;b.textContent="Aprovar leva"}}};
  [["#r_es","cpa_escala"],["#r_alvo","cpa_alvo"],["#r_eq","cpa_equilibrio"],["#r_nv","vendas_para_validar"]].forEach(([q,k])=>{const el=$(q);if(el)el.onchange=async ev=>{const v=+ev.target.value;if(!v)return;S.v2.ofertas[S.of][k]=v;S.rOpen=true;render();try{await api("salvarOferta",S.of,{[k]:v});toast("Regra salva na oferta")}catch(err){toast("Não salvou: "+err.message,true)}}})};
 
 /* ---------- ABERTURAS ---------- */
@@ -419,14 +419,14 @@ R.aberturas=()=>{const {lista,sel}=abCopia();S.abSel=sel;const o=OF();
  if(!lista.length)return`<div class="ph"><div><h1>Aberturas</h1><p class="sub">Quando um criativo validar, ele aparece aqui.</p></div></div><p class="empty">Nenhum criativo validado ainda.</p>`;
  const d=S.ab[sel];if(!d){loadAb(sel);return`<div class="ph"><div><h1>Aberturas</h1></div></div><p class="loading">Carregando…</p>`}
  const on=d.sugestoes.filter(a=>a.on).length,NV={1:"Expandir o ângulo",2:"Novo público",3:"Crazy"},comeco=(d.corpo||{}).comeco_pt||"",primeira=comeco.split(/(?<=[.!?…])\s/)[0];
- return`<div class="ph"><div><h1>Aberturas</h1><p class="sub">Você escreve e revisa em português. Vai para produção em ${IDI[d.idioma||o.idioma]||"o idioma da oferta"}.</p></div></div>
+ return`<div class="ph"><div><h1>Aberturas</h1><p class="sub">Você escreve e revisa a ideia em português. O Codex adapta para ${esc(o.pais||"o país da oferta")} (${IDI[d.idioma||o.idioma]||"o idioma da oferta"}), como um nativo escreveria: não é tradução.</p></div></div>
  <div class="chips" style="margin-bottom:16px">${lista.map(x=>`<a class="chip" href="#aberturas/${encodeURIComponent(x)}" aria-pressed="${x===sel}">${esc(x)}</a>`).join("")}</div>
  <div class="corpo"><small>Como o corpo começa (igual em todas)</small><p>${esc(comeco)||"<span class='muted'>O Codex preenche o começo do corpo em português quando montar este criativo.</span>"}</p>${(d.corpo||{}).gancho_original_pt?`<p style="margin-top:8px;font-size:13px"><span class="muted">Gancho original:</span> “${esc(d.corpo.gancho_original_pt)}”</p>`:""}${d.gerado?`<p style="margin-top:8px;font-size:12.5px;color:var(--warn)">Sugestões tiradas das dores e desejos da leitura. Reescreva como gancho.</p>`:""}</div>
  <div class="abl">${d.sugestoes.map((a,i)=>{const t=S.tr[a.pt];return`<div class="ab ${a.on?"":"off"}"><span class="ck" data-abon="${i}" style="${a.on?"background:var(--a);border-color:var(--a);color:#1a1918":""}">${a.on?I.ck:""}</span>
   <textarea data-abt="${i}" rows="1" placeholder="Escreva a abertura em português">${esc(a.pt)}</textarea>
   <div class="meta"><span class="tag">${esc(a.id)}</span><span class="tag">${NV[a.nivel]||"Nível "+(a.nivel||"?")}</span>${a.publico?`<span class="tag">${esc(a.publico)}</span>`:""}${a.visual?`<span class="tag">Visual: ${esc(a.visual)}</span>`:""}${a.nota?`<span class="muted" style="font-size:12px">${esc(a.nota)}</span>`:""}</div>
   ${primeira?`<p class="emenda"><b>Emenda:</b> “${esc(a.pt)}” → “${esc(primeira)}”</p>`:""}
-  ${t?`<div class="trd"><small>${esc(IDI[d.idioma||o.idioma]||"")} (prévia automática)</small><div class="al">${esc(t.alvo)}</div><div class="vo">De volta: ${esc(t.volta)}</div></div>`:""}</div>`}).join("")}</div>
+  ${t?`<div class="trd"><small>${esc(IDI[d.idioma||o.idioma]||"")} (prévia literal: a versão final é adaptada a ${esc(OF().pais||"o país")})</small><div class="al">${esc(t.alvo)}</div><div class="vo">De volta: ${esc(t.volta)}</div></div>`:""}</div>`}).join("")}</div>
  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" id="abadd">${I.plus}Nova abertura</button><button class="btn sm" id="abtr">${I.globe}Ver em ${IDI[d.idioma||o.idioma]||"idioma"}</button></div>
  <div class="bar"><p><b>${on}</b> aberturas marcadas para ${esc(sel)}</p><button class="btn pri" id="abgo">Mandar produzir</button></div>`};
 A.aberturas=()=>{const {sel}=abCopia(),d=S.ab[sel];if(!d)return;
@@ -439,7 +439,7 @@ A.aberturas=()=>{const {sel}=abCopia(),d=S.ab[sel];if(!d)return;
    if(!await confirmar(`Mandar ${xs.length} aberturas para produção?`,`Cria um pedido para o Codex: ele escreve a versão final em ${IDI[d.idioma||OF().idioma]}, gera as vozes com a mesma voz do corpo e monta ${xs.length} vídeos do ${esc(sel)}. Os vídeos chegam em Avaliar.`,"Mandar produzir"))return;
    const b=$("#abgo");b.disabled=true;b.textContent="Enviando…";
    try{let r={};const falta=xs.filter(a=>!S.tr[a.pt]);if(falta.length){const t=await api("traduzirPara",falta.map(a=>a.pt),d.idioma||OF().idioma);falta.forEach((a,i)=>S.tr[a.pt]=t[i])}
-    const id=await api("criarVariacoes",{por:"Painel",oferta:d.oferta||S.of,idioma:d.idioma||OF().idioma,copia:sel,ref:d.ref,corpo:d.corpo,formato:(copias().find(c=>c.copia===sel)||{}).formato||"CIN",
+    const id=await api("criarVariacoes",{por:"Painel",oferta:d.oferta||S.of,idioma:d.idioma||OF().idioma,pais:OF().pais||"",copia:sel,ref:d.ref,corpo:d.corpo,formato:(copias().find(c=>c.copia===sel)||{}).formato||"CIN",
      aberturas:xs.map(a=>({id:a.id,nivel:a.nivel,publico:a.publico||"",pt:a.pt,alvo:(S.tr[a.pt]||{}).alvo||"",visual:a.visual||""}))});
     toast(`Pedido ${id} criado. No Codex: “processa a fila”.`);load()}catch(err){toast("Não deu certo: "+err.message,true);b.disabled=false;b.textContent="Mandar produzir"}}}};
 
@@ -619,6 +619,7 @@ R.dicionario=()=>{const o=OF(),alvo=o.cpa_alvo||74,eq=o.cpa_equilibrio||128,esc_
   T("Corpo","Meio do anúncio","O argumento que convence."),
   T("Leva","Pacote da semana","Os criativos que vão ser produzidos e sobem juntos na sexta."),
   T("Bidcap","Lance máximo","O máximo que a Meta pode pagar por venda no leilão."),
+  T("Adaptação","Adaptar, não traduzir","Toda copy é escrita como um nativo do país da oferta: nomes, doces e datas locais, moeda, medidas, tom. O português é só a ideia. Guia do país: _ofertas/&lt;oferta&gt;.cultura.md."),
   T("Microlead","Começo de VSL sob medida","Um início de VSL feito para casar com um criativo campeão (para o futuro).")])}`};
 A.dicionario=()=>{const q=$("#dicq");if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll(".dic").forEach(e=>{e.style.display=!v||e.dataset.q.includes(v)?"":"none"})}};
 /* ---------- GUIA: passo a passo de cada aba (botão "Guia desta aba"; abre sozinho na 1ª visita) ---------- */
