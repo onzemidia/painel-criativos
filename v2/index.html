@@ -239,6 +239,17 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .ofsel{background:transparent;border:1px solid var(--line2);border-radius:7px;color:var(--m);font:inherit;font-size:12px;padding:2px 4px;margin-top:4px;max-width:100%}
 .camp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
 @media (max-width:760px){.tabbar{grid-template-columns:repeat(6,1fr)}.mx{grid-template-columns:repeat(3,minmax(0,1fr))}.el{grid-template-columns:minmax(0,1fr) 56px 64px}.el .h{display:none}.ofgrid{grid-template-columns:1fr 1fr}.ab textarea{font-size:16px}}
+.acc{background:var(--side);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:visible}
+.acch{width:100%;display:flex;align-items:center;gap:10px;padding:16px 18px;background:none;border:0;color:var(--t);font:inherit;cursor:pointer;text-align:left}
+.acch .at{font:500 19px var(--serif);white-space:nowrap}.acch .am{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--m);font-size:13px;flex-wrap:wrap;justify-content:flex-end}.acch .am b{color:var(--t)}
+.acc.on>.acch .chev{transform:rotate(180deg)}.accb{display:none;border-top:1px solid var(--line)}.acc.on>.accb{display:block}
+.faixa{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;font-size:12.5px;color:var(--d);border-bottom:1px solid var(--line)}
+.accb .camp{border-bottom:1px solid var(--line)}.accb .src{font-size:11.5px;color:var(--d);padding:8px 16px 12px;word-break:break-all}
+.accb .levah{padding:14px 16px 0}.accb .grp{padding:14px 16px 6px}
+.accb .slot{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;background:none}
+.accb .bar{margin:12px;bottom:16px}.sm2{color:var(--d);font-size:12.5px;margin-top:3px}.mini{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}.mini>div{display:flex;align-items:center;gap:10px}.mini .mono{font-size:13px}.mini .nums{flex:1}.mini .btn{padding:4px 7px}.mini .btn svg{width:15px;height:15px;margin:0}
+.hip{color:var(--m);font-size:13.5px;line-height:1.5;padding:10px 0 4px}
+@media(max-width:760px){.acch{padding:14px}.acch .at{font-size:17px}.accb .bar{bottom:calc(78px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -277,7 +288,7 @@ function confirmar(t,p,ok){$("#mbox").innerHTML=`<h3>${esc(t)}</h3><p>${p}</p><d
  return new Promise(res=>{$("#modal").onclick=e=>{const b=e.target.closest("[data-m]");if(!b&&e.target.id!=="modal")return;$("#modal").classList.remove("on");res(b&&b.dataset.m==="1")}})}
 
 /* ---------- estado ---------- */
-const S={role:localStorage["v2.role"]||"TM",of:localStorage["v2.of"]||"DB01",cap:+localStorage["v2.cap"]||10,off:{},open:{},rk:"g",ref:"cabem",q:"",cur:0,playing:false,lf:"",
+const S={acc:(()=>{try{return JSON.parse(localStorage["v2.acc"]||"{}")}catch(e){return{}}})(),resto:false,role:localStorage["v2.role"]||"TM",of:localStorage["v2.of"]||"DB01",cap:+localStorage["v2.cap"]||10,off:{},open:{},rk:"g",ref:"cabem",q:"",cur:0,playing:false,lf:"",
  st:null,met:null,v2:null,at:0,ab:{},abSel:null,tr:{},cat:{},catAll:false,cf:"todas",sau:{}};
 async function load(){try{const [st,met,v2]=await Promise.all([api("getState"),api("getMetricas").catch(e=>({erro:String(e)})),api("getV2")]);S.st=st;S.met=met;S.v2=v2;S.at=Date.now();if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];render();syncCat()}
  catch(e){$("#main").innerHTML=`<div class="page"><div class="loading"><h3>Não consegui ler o Drive</h3><p>${esc(e.message||e)}</p><button class="btn" onclick="load()">Tentar de novo</button></div></div>`}}
@@ -334,27 +345,36 @@ const R={},A={};
 /* ---------- SEMANA ---------- */
 const STL={rascunho:["Na fila, Codex não começou",""],"em-producao":["Em produção","warn"],producao:["Em produção","warn"],"para-avaliar":["Para avaliar","acc"],ajustar:["Ajustar","warn"],aprovado:["Aprovado","ok"],"no-ar":["No ar","ok"],descartado:["Descartado","bad"]};
 const FIM=new Set(["aprovado","no-ar","descartado"]);
-function pedidosHtml(){const ps=(S.st.pedidos||[]).filter(p=>!p.erro),at=ps.filter(p=>!FIM.has(p.status)),fim=ps.filter(p=>FIM.has(p.status)),list=(S.pedAll?ps:at).slice().sort((a,b)=>String(b.criado).localeCompare(String(a.criado))||b.id.localeCompare(a.id,undefined,{numeric:true}));
+function pedidosHtml(bare){const ps=(S.st.pedidos||[]).filter(p=>!p.erro),at=ps.filter(p=>!FIM.has(p.status)),fim=ps.filter(p=>FIM.has(p.status)),list=(S.pedAll?ps:at).slice().sort((a,b)=>String(b.criado).localeCompare(String(a.criado))||b.id.localeCompare(a.id,undefined,{numeric:true}));
  const row=p=>{const[st,cl]=STL[p.status]||[p.status,""],t=String(p.pedido||"").split("\n")[0];return`<div class="ped"><div><div class="pt">${esc(t.length>110?t.slice(0,108)+"…":t)||esc(p.id)}</div><div class="pm"><span class="mono">${esc(p.id)}</span><span class="pill ${cl}">${esc(st)}</span>${p.ref.garimpo?`<span>· ref ${esc(p.ref.garimpo)}</span>`:""}<span>· por ${esc(p.por)}</span></div></div>
   <div class="pa">${p.ref.garimpo?`<button class="btn sm" data-ler="${esc(p.ref.garimpo)}">Ler</button>`:""}<button class="bin" data-del="${esc(p.id)}" aria-label="Excluir ${esc(p.id)}" title="Excluir pedido">${I.trash}</button></div></div>`};
- return`<h2 id="pedidosH">Pedidos na esteira</h2><p class="h2s">${at.length} em andamento${fim.length?` · ${fim.length} finalizados`:""}. A lixeira guarda o pedido numa pasta à parte, dá para recuperar.</p>
- <div class="card">${list.map(row).join("")||`<p class="empty">Nenhum pedido em andamento.</p>`}${fim.length?`<button class="linkbtn" id="pedAll">${S.pedAll?"Esconder finalizados":`Mostrar os ${fim.length} finalizados`}</button>`:""}</div>`}
+ return`${bare?"":`<h2 id="pedidosH">Pedidos na esteira</h2>`}<p class="h2s"${bare?' style="padding:12px 16px 0"':""}>${at.length} em andamento${fim.length?` · ${fim.length} finalizados`:""}. A lixeira guarda o pedido numa pasta à parte, dá para recuperar.</p>
+ <div class="${bare?"":"card"}">${list.map(row).join("")||`<p class="empty">Nenhum pedido em andamento.</p>`}${fim.length?`<button class="linkbtn" id="pedAll">${S.pedAll?"Esconder finalizados":`Mostrar os ${fim.length} finalizados`}</button>`:""}</div>`}
 R.semana=()=>{const sl=leva(),all=[...sl.o,...sl.t],on=all.filter(s=>!S.off[s.id]&&!s.ab).length,c=copias().sort((a,b)=>b.gasto-a.gasto),o=OF();
- const row=s=>`<div class="slot ${S.off[s.id]?"off":""} ${S.open[s.id]?"open":""}" data-s="${s.id}"><div class="sh">${s.ab?`<span class="ck" style="background:var(--a);border-color:var(--a);color:#1a1918">${I.ab}</span>`:`<span class="ck" data-ck="${s.id}">${I.ck}</span>`}<div><div class="st">${esc(s.t)}</div><div class="sp">${esc(s.h)}</div><div class="tags"><span class="tag t ${s.tipo==="o"?"o":"x"}">${s.tipo==="o"?"Otimização":"Teste"}</span>${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${s.ab?`<a class="btn sm pri" href="#aberturas" style="margin-left:auto">Abrir aberturas</a>`:""}</div></div><span class="chev">${I.chev}</span></div>
-  <div class="sd">${s.partes.map(p=>`<div class="part"><span class="pk">${esc(p.k)}</span><span>${esc(p.t)}${p.sau?` <button class="btn sm" data-sau="${esc(p.sau)}" style="margin-left:6px">${S.sau[p.sau]==="trocar"?"Manter igual ao modelo":"Trocar"}</button>`:""}</span>${p.s?`<small>${esc(p.s)}</small>`:""}</div>`).join("")}</div></div>`;
- return`<div class="ph"><div><h1>Semana</h1><p class="sub">O que fazer hoje e o que produzir</p></div></div>
- <h2>Hoje</h2><p class="h2s">Faixa da oferta: escala até ${brl(o.cpa_escala)}, alvo ${brl(o.cpa_alvo)}, corte ${brl(o.cpa_equilibrio)}. ${M()?`Dados de ${esc((M().arquivos||{}).meta||"")}`:"Sem arquivo da Meta por anúncio ainda."}</p>
- <div class="card"><div class="cardh"><b style="font-weight:600">${c.length} copies no ar</b><button class="btn sm" id="rbtn">Regras</button></div>
+ const ORD={"Pode sair":0,"Escalar":1,"Validou: variar":2,"Bom":3},ds=c.map(x=>({x,d:decide(x)})),act=ds.filter(z=>z.d[0] in ORD).sort((a,b)=>ORD[a.d[0]]-ORD[b.d[0]]||b.x.gasto-a.x.gasto),resto=ds.filter(z=>!(z.d[0] in ORD)),cs=campSt(c);
+ const ps=(S.st.pedidos||[]).filter(p=>!p.erro),nAt=ps.filter(p=>!FIM.has(p.status)).length;
+ const ad=({x,d:[d,cl,w,v]})=>`<div class="tr"><div><b class="mono" style="font-size:13px">${esc(x.copia)}</b> <span class="nums">· ${brl(x.gasto)} · ${x.vendas} ${x.vendas===1?"venda":"vendas"} · hook ${pct(x.hook)}</span></div><span class="pill ${cl}">${d}</span><p class="why">${esc(w)}</p><div class="vact">${x.ref?`<button class="btn sm" data-ler="${esc(x.ref)}" data-var="${esc(x.copia)}">${I.book}Ler a copy</button>`:""}${v?`<a class="btn sm pri" href="#aberturas/${encodeURIComponent(x.copia)}">${I.ab}Fazer aberturas</a>`:""}</div></div>`;
+ const row=s=>`<div class="slot ${S.off[s.id]?"off":""} ${S.open[s.id]?"open":""}" data-s="${s.id}"><div class="sh">${s.ab?`<span class="ck" style="background:var(--a);border-color:var(--a);color:#1a1918">${I.ab}</span>`:`<span class="ck" data-ck="${s.id}">${I.ck}</span>`}<div><div class="st">${esc(s.t)}</div><div class="sm2">${[s.tipo==="o"?"Otimização":"Teste",...s.tags].map(esc).join(" · ")}</div>${s.ab?`<a class="btn sm pri" href="#aberturas" style="margin-top:8px">Abrir aberturas</a>`:""}</div><span class="chev">${I.chev}</span></div>
+  <div class="sd"><p class="hip">${esc(s.h)}</p>${s.partes.map(p=>`<div class="part"><span class="pk">${esc(p.k)}</span><span>${esc(p.t)}${p.sau?` <button class="btn sm" data-sau="${esc(p.sau)}" style="margin-left:6px">${S.sau[p.sau]==="trocar"?"Manter igual ao modelo":"Trocar"}</button>`:""}</span>${p.s?`<small>${esc(p.s)}</small>`:""}</div>`).join("")}</div></div>`;
+ const acc=(k,t,meta,body,def)=>{const op=k in S.acc?S.acc[k]:def;return`<section class="acc ${op?"on":""}" data-acc="${k}"><button class="acch" data-acch="${k}" id="acc_${k}"><span class="at">${t}</span><span class="am">${meta}</span><span class="chev">${I.chev}</span></button><div class="accb">${body}</div></section>`};
+ const hoje=`<div class="faixa"><span>Faixa: escala até ${brl(o.cpa_escala)} · alvo ${brl(o.cpa_alvo)} · corte ${brl(o.cpa_equilibrio)}</span><button class="btn sm" id="rbtn">Regras</button></div>
   <div class="rules ${S.rOpen?"on":""}" id="rules"><label>CPA alvo <input id="r_alvo" type="number" value="${o.cpa_alvo||""}"></label><label>Equilíbrio <input id="r_eq" type="number" value="${o.cpa_equilibrio||""}"></label><label>Vendas para validar <input id="r_nv" type="number" value="${o.vendas_para_validar||2}"></label><span class="muted" style="font-size:12px">Fica salvo na oferta.</span></div>
-  ${campHtml(c)}<div class="today">${c.map(x=>{const[d,cl,w,v]=decide(x);return`<div class="tr"><div><b class="mono" style="font-size:13px">${esc(x.copia)}</b> <span class="nums">· ${brl(x.gasto)} · ${x.vendas} ${x.vendas===1?"venda":"vendas"} · hook ${pct(x.hook)}</span></div><span class="pill ${cl}">${d}</span><p class="why">${esc(w)}</p><div class="vact">${x.ref?`<button class="btn sm" data-ler="${esc(x.ref)}" data-var="${esc(x.copia)}">${I.book}Ler a copy</button>`:""}${v?`<a class="btn sm pri" href="#aberturas/${encodeURIComponent(x.copia)}">${I.ab}Fazer aberturas</a>`:""}</div></div>`}).join("")||`<p class="empty">Envie o CSV da Meta exportado na aba Anúncios para ver as decisões.</p>`}</div></div>
- <h2>Leva da semana</h2><p class="h2s">Otimização do que vende e teste de ângulos novos, cada um com uma hipótese.</p>
- <div class="levah"><div class="cap"><button data-cap="-1" aria-label="Menos">−</button><span><b>${S.cap}</b> criativos</span><button data-cap="1" aria-label="Mais">+</button></div><span class="muted" style="font-size:13px">${sl.o.length} de otimização · ${sl.t.length} de teste</span></div>
- ${sl.o.length?`<div class="grp">Otimização · na ordem do Filemon</div>${sl.o.map(row).join("")}`:""}
- <div class="grp">Teste · ângulos novos que cabem na oferta</div>${sl.t.map(row).join("")||`<p class="empty">Sem referências novas que cabem na oferta.</p>`}
- <div class="bar"><p><b>${on}</b> pedidos marcados</p><button class="btn pri" id="aprov">Aprovar leva</button></div>
- ${pedidosHtml()}`};
+  ${campHtml(c)}
+  ${!c.length?`<p class="empty">Envie o CSV da Meta exportado na aba Anúncios para ver as decisões.</p>`:`<div class="today">${(()=>{const sai=act.filter(z=>z.d[0]==="Pode sair"),out=act.filter(z=>z.d[0]!=="Pode sair");return(sai.length>1?`<div class="tr"><div><b>Pausar ${sai.length} anúncios</b></div><span class="pill ${sai[0].d[1]}">Pode sair</span><p class="why">Cada um gastou ${brl(o.cpa_equilibrio)} ou mais sem nenhuma venda. Pela régua, só sai anúncio assim.</p><div class="mini">${sai.map(({x})=>`<div><b class="mono">${esc(x.copia)}</b><span class="nums">${brl(x.gasto)} · hook ${pct(x.hook)}</span>${x.ref?`<button class="btn sm" data-ler="${esc(x.ref)}" data-var="${esc(x.copia)}" aria-label="Ler a copy do ${esc(x.copia)}">${I.book}</button>`:""}</div>`).join("")}</div></div>`:sai.map(ad).join(""))+out.map(ad).join("")})()||`<p class="empty" style="padding:16px">Nenhum anúncio pede ação agora.</p>`}</div>
+  ${resto.length?`<button class="linkbtn" id="restoBtn">${S.resto?"Esconder":"Ver"} ${resto.length===1?"o 1 que segue":`os ${resto.length} que seguem`} rodando sem ação</button>${S.resto?`<div class="today">${resto.map(ad).join("")}</div>`:""}`:""}`}
+  <p class="src">${M()?`Dados: ${esc((M().arquivos||{}).meta||"")}`:""}</p>`;
+ const lv=`<div class="levah"><div class="cap"><button data-cap="-1" aria-label="Menos">−</button><span><b>${S.cap}</b> criativos</span><button data-cap="1" aria-label="Mais">+</button></div><span class="muted" style="font-size:13px">${sl.o.length} de otimização · ${sl.t.length} de teste · toque num item para ver o porquê</span></div>
+  ${sl.o.length?`<div class="grp">Otimização · mexe no que já vende</div>${sl.o.map(row).join("")}`:""}
+  <div class="grp">Teste · mensagem nova</div>${sl.t.map(row).join("")||`<p class="empty">Sem referências novas que cabem na oferta.</p>`}
+  <div class="bar"><p><b>${on}</b> pedidos marcados</p><button class="btn pri" id="aprov">Aprovar leva</button></div>`;
+ return`<div class="ph"><div><h1>Semana</h1><p class="sub">Anúncios no ar, leva para produzir e pedidos em andamento</p></div></div>
+ ${acc("hoje","Anúncios no ar",`${c.length?`<span>${act.length?`<b>${act.length}</b> ${act.length===1?"pede":"pedem"} ação`:"nada a fazer"}</span>`:""}${c.length?`<span class="pill ${cs[1]}">${cs[0]}</span>`:""}`,hoje,true)}
+ ${acc("leva","Leva da semana",`<span><b>${on}</b> de ${all.filter(s=>!s.ab).length} marcados</span>`,lv,!act.length)}
+ ${acc("esteira","Pedidos na esteira",`<span>${nAt?`<b>${nAt}</b> em andamento`:"nenhum em andamento"}</span>`,pedidosHtml(true),false)}`};
 A.semana=()=>{
  $("#main").onclick=async e=>{const su=e.target.closest("[data-sau]");if(su){e.stopPropagation();S.sau[su.dataset.sau]=S.sau[su.dataset.sau]==="trocar"?"":"trocar";render();return}
+  const ah=e.target.closest("[data-acch]");if(ah){const k=ah.dataset.acch,sec=ah.parentNode,op=!sec.classList.contains("on");sec.classList.toggle("on",op);S.acc[k]=op;localStorage["v2.acc"]=JSON.stringify(S.acc);return}
+  if(e.target.closest("#restoBtn")){S.resto=!S.resto;render();return}
   const k=e.target.closest("[data-ck]");if(k){e.stopPropagation();S.off[k.dataset.ck]=!S.off[k.dataset.ck];render();return}
   if(e.target.closest("a"))return;
   const s=e.target.closest(".sh");if(s){const id=s.parentNode.dataset.s;S.open[id]=!S.open[id];s.parentNode.classList.toggle("open");return}
@@ -490,9 +510,10 @@ function autoPick(sl,V){const o=OF(),LP=o.loops||[],vs=catVersoes(),st=elStats(v
   if(sens.length){const tr=S.sau[it.id]==="trocar",lst=sens.join("; ");it.partes.push(P("Ponto sensível",tr?`Trocar (${lst}) por algo que a oferta entrega`:`Igual ao modelo: mantém ${lst}`,tr?"Você pediu para trocar.":`${doV?`O ${V.copia}`:"A referência"} tem algo que pode não se encaixar (na oferta ou nas regras da Meta). Decida.`,{sau:it.id}))}
   it.loop=l&&l.id;it.cta=cta});
  return sl}
-function campHtml(c){if(!c.length)return"";const o=OF(),g=c.reduce((s,x)=>s+x.gasto,0),v=c.reduce((s,x)=>s+x.vendas,0),cpa=v?g/v:null,eq=o.cpa_equilibrio||128,alvo=o.cpa_alvo||74,es=o.cpa_escala||0;
- const[t,cl]=!v?(g>=eq?["Sem venda e já passou do corte","bad"]:["Sem venda ainda",""]):es&&cpa<=es?["Pode escalar","ok"]:cpa<=alvo?["Dentro do alvo","ok"]:cpa<=eq?["Tolerância","warn"]:["Acima do corte","bad"];
- return`<div class="camp"><b style="font-weight:600">Campanha</b><span class="nums">todos os anúncios da oferta no arquivo · ${brl(g)} · ${v} ${v===1?"venda":"vendas"} · custo por venda ${brl(cpa)}</span><span class="pill ${cl}">${t}</span></div>`}
+function campSt(c){const o=OF(),g=c.reduce((s,x)=>s+x.gasto,0),v=c.reduce((s,x)=>s+x.vendas,0),cpa=v?g/v:null,eq=o.cpa_equilibrio||128,alvo=o.cpa_alvo||74,es=o.cpa_escala||0;
+ const[t,cl]=!v?(g>=eq?["Sem venda e já passou do corte","bad"]:["Sem venda ainda",""]):es&&cpa<=es?["Pode escalar","ok"]:cpa<=alvo?["Dentro do alvo","ok"]:cpa<=eq?["Tolerância","warn"]:["Acima do corte","bad"];return[t,cl,g,v,cpa]}
+function campHtml(c){if(!c.length)return"";const[t,cl,g,v,cpa]=campSt(c);
+ return`<div class="camp"><b style="font-weight:600">Campanha</b><span class="nums">${brl(g)} · ${v} ${v===1?"venda":"vendas"} · custo por venda ${brl(cpa)}</span><span class="pill ${cl}">${t}</span></div>`}
 const dm=d=>d?String(d).slice(8,10)+"/"+String(d).slice(5,7):"";
 R.catalogo=()=>{const o=OF(),ofs=S.catAll?Object.keys(S.v2.ofertas||{}):[S.of],vs=ofs.flatMap(k=>catVersoes(k)),cnt={bom:0,med:0,ruim:0,teste:0};vs.forEach(v=>cnt[v.k[0]]++);
  const ord={bom:0,med:1,teste:2,ruim:3},list=vs.filter(v=>S.cf==="todas"||v.k[0]===S.cf).sort((a,b)=>ord[a.k[0]]-ord[b.k[0]]||(b.vendas-a.vendas)||(b.gasto-a.gasto));
@@ -583,13 +604,14 @@ const GUIA={
   {t:"Bem-vindo ao painel",p:"Este guia mostra cada parte da aba. Use <b>Próximo</b> ou as setas do teclado. Dá para abrir de novo quando quiser, no botão <b>Guia desta aba</b>, no topo."},
   {el:"#nav",t:"As abas",p:"<b>Semana</b> é o dia a dia. <b>Aberturas</b> cria começos novos para quem vende. <b>Avaliar</b> é onde os vídeos prontos esperam o sim. <b>Catálogo</b> guarda tudo o que já rodou. <b>Resultados</b> e <b>Referências</b> são consulta."},
   {el:"#sync",t:"Atualizar",p:"Hora da última leitura do Drive. <b>Atualizar</b> busca tudo de novo (o painel também atualiza sozinho a cada 3 minutos)."},
+  {el:"#acc_hoje",t:"Três blocos",p:"A aba tem três blocos que abrem e fecham com um toque: <b>Anúncios no ar</b>, <b>Leva da semana</b> e <b>Pedidos na esteira</b>. O título de cada um já mostra o resumo (quantos pedem ação, quantos marcados, quantos em andamento). O painel lembra quais você deixou abertos."},
   {el:".camp",t:"A campanha",p:"Custo por venda de todos os anúncios juntos, comparado com a faixa da oferta. É a campanha que decide (régua de 16/12): <b>Tolerância</b> quer dizer seguir rodando e observar."},
-  {el:".today",t:"Cada anúncio",p:"O rótulo diz o que fazer: <b>Escalar</b>, <b>Bom</b>, <b>Validou: variar</b>, <b>Observar</b> (já vendeu, fica no time) e <b>Pode sair</b> (gastou o corte sem nenhuma venda). <b>Ler a copy</b> mostra o texto; <b>Fazer aberturas</b> leva para a aba Aberturas."},
+  {el:".today",t:"Cada anúncio",p:"Aparecem primeiro só os que pedem ação; os que seguem rodando ficam num link embaixo. O rótulo diz o que fazer: <b>Escalar</b>, <b>Bom</b>, <b>Validou: variar</b>, <b>Observar</b> (já vendeu, fica no time) e <b>Pode sair</b> (gastou o corte sem nenhuma venda). <b>Ler a copy</b> mostra o texto; <b>Fazer aberturas</b> leva para a aba Aberturas."},
   {el:"#rbtn",t:"Regras",p:"Abre a faixa da oferta: alvo, corte (equilíbrio) e quantas vendas validam. Mudou aqui, fica salvo para todo mundo."},
   {el:".levah",t:"Leva da semana",p:"Escolha quantos criativos quer no <b>− / +</b>. O painel monta a lista sozinho: <b>Otimização</b> modela o que já vende. <b>Teste</b> alterna ângulos novos das referências com <b>ideias tiradas da própria VSL</b> (bônus, garantia, objeções, provas)."},
-  {el:".slot",t:"Cada criativo da leva",p:"Toque para abrir: aparece a hipótese, o <b>loop</b> que ele abre, se vai <b>com ou sem CTA</b> (o painel escolhe) e, quando o modelo tem um <b>ponto sensível</b> (algo que pode não se encaixar na oferta ou nas regras da Meta), o botão <b>Trocar</b>. O tique da esquerda tira o item da leva."},
+  {el:".slot",t:"Cada criativo da leva",p:"A linha cinza resume o tipo, o loop e o CTA. Toque para abrir: aparece a hipótese, o <b>loop</b> que ele abre, se vai <b>com ou sem CTA</b> (o painel escolhe) e, quando o modelo tem um <b>ponto sensível</b> (algo que pode não se encaixar na oferta ou nas regras da Meta), o botão <b>Trocar</b>. O tique da esquerda tira o item da leva."},
   {el:"#aprov",t:"Aprovar leva",p:"Cria um pedido para cada item marcado. Depois, no Codex, é só dizer <b>“processa a fila”</b>."},
-  {el:"#pedidosH",t:"Pedidos na esteira",p:"Tudo o que foi pedido e em que pé está. <b>Ler</b> abre a copy da referência. A <b>lixeira</b> tira o pedido da fila, e dá para desfazer."}],
+  {el:"#acc_esteira",t:"Pedidos na esteira",p:"Tudo o que foi pedido e em que pé está. <b>Ler</b> abre a copy da referência. A <b>lixeira</b> tira o pedido da fila, e dá para desfazer."}],
  aberturas:[
   {el:".ph",t:"Aberturas",p:"Quando um criativo valida, a mensagem já vende: aqui você cria começos novos para o mesmo corpo. Se a aba estiver vazia, é porque nada validou ainda (2 vendas).",sempre:true},
   {el:".chips",t:"Qual criativo",p:"Escolha o criativo validado. Cada um tem a sua lista de aberturas."},
@@ -628,7 +650,7 @@ function guiaPos(r){const ph=document.querySelector("#main .ph");if(ph&&!ph.quer
  if(ph&&!ph.querySelector("#dicBtn")&&r!=="dicionario"){const g=ph.querySelector("#guiaBtn");g?g.insertAdjacentHTML("beforebegin",`<span class="phb" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"></span>`):ph.insertAdjacentHTML("beforeend",`<span class="phb"></span>`);const w=ph.querySelector(".phb");if(g)w.appendChild(g);w.insertAdjacentHTML("beforeend",`<a class="btn sm" id="dicBtn" href="#dicionario">Dicionário</a>`)}
  if(TG){if(TG.r!==r)guiaFim();else guiaDraw();return}
  if(GUIA[r]&&!localStorage["v2.guia."+r]&&!document.querySelector("#main .loading")){localStorage["v2.guia."+r]=1;setTimeout(()=>{if(route()===r&&!TG)guia(r)},500)}}
-function guia(r){const st=(GUIA[r]||[]).filter(s=>!s.el||s.sempre||document.querySelector(s.el));if(!st.length)return;TG={r,i:0,st};localStorage["v2.guia."+r]=1;const b=$("#guiaBtn");if(b)b.classList.remove("novo");guiaDraw()}
+function guia(r){if(r==="semana")document.querySelectorAll(".acc").forEach(a=>a.classList.add("on"));const st=(GUIA[r]||[]).filter(s=>!s.el||s.sempre||document.querySelector(s.el));if(!st.length)return;TG={r,i:0,st};localStorage["v2.guia."+r]=1;const b=$("#guiaBtn");if(b)b.classList.remove("novo");guiaDraw()}
 function guiaFim(){TG=null;const t=$("#tour");if(t)t.innerHTML=""}
 function guiaVai(d){if(!TG)return;const n=TG.i+d;if(n<0)return;if(n>=TG.st.length){guiaFim();return}TG.i=n;guiaDraw()}
 function guiaDraw(sc){if(!TG)return;const s=TG.st[TG.i],el=s.el&&document.querySelector(s.el),last=TG.i===TG.st.length-1;
