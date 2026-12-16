@@ -303,8 +303,9 @@ mark[class^=k-]{background:color-mix(in srgb,var(--k) 26%,transparent);box-shado
 .mtw{background:var(--side);border:1px solid var(--line);border-radius:14px;overflow:auto}
 .mt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.mt th,.mt td{padding:10px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}.mt thead th{border-top:0;color:var(--d);font-weight:500;font-size:11.5px;position:sticky;top:0;background:var(--side)}
 .mt th:first-child{text-align:left;white-space:normal;min-width:200px}.mt tbody th{font-weight:400}.mt .mn{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mt .mn .mono{font-size:12px}.mt small{display:block;color:var(--d);font-size:11.5px;margin-top:2px}.mt td.lo{color:var(--bad)}
+.sga{display:flex;gap:8px;flex:none}.mt small .marg{display:block;color:var(--m);white-space:normal}.mt small .marg::before{content:"Argumento: ";color:var(--d)}
 .mfoot{color:var(--d);font-size:11.5px;margin-top:10px;line-height:1.5}
-@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sg{flex-direction:column;align-items:stretch}.mt th:first-child{min-width:190px}}
+@media (max-width:760px){.sga{justify-content:flex-end}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sg{flex-direction:column;align-items:stretch}.mt th:first-child{min-width:190px}}
 .libframe{width:100%;height:calc(100dvh - 160px);min-height:420px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
 
 dialog{margin:auto;background:var(--side);color:var(--t);border:1px solid var(--line2);border-radius:18px;padding:0;width:min(780px,94vw);max-height:92dvh;overflow:hidden}
@@ -716,16 +717,16 @@ PAGES.biblioteca=()=>`<div class="ph"><div><h2>Biblioteca de estilos</h2><p>Todo
 let MET=null,metAt=0,metUp=-1,metVer=localStorage["painel.metver"]||"criativo";
 const pct=x=>x==null?"—":(x*100).toFixed(x<0.1?1:0)+"%",brl=x=>x==null?"—":"R$ "+Math.round(x).toLocaleString("pt-BR");
 const VER={vencedor:["Vencedor","ok"],cortar:["Cortar","bad"],teste:["Em teste",""]};
-const VERS=[["criativo","Criativo"],["argumento","Argumento"],["estrutura","Estrutura"],["formato","Formato"],["gancho","Gancho"],["corpo","Corpo"],["cta","CTA"]];
+const VERS=[["criativo","Criativo"],["copia","Copy"],["argumento","Argumento"],["estrutura","Estrutura"],["formato","Formato"],["gancho","Gancho"],["corpo","Corpo"],["cta","CTA"]];
 function loadMet(force){if(!force&&MET&&metUp===S.uploads.length)return;metUp=S.uploads.length;MET={loading:true};
   api("getMetricas").then(r=>{MET=r;metAt=Date.now();if(route()==="metricas")render()}).catch(e=>{MET={erro:"falha",msg:String(e)};if(route()==="metricas")render()})}
 function cell(v,min,fmt){const bad=v!=null&&min!=null&&v<min;return`<td class="${bad?"lo":""}">${(fmt||pct)(v)}</td>`}
 function metTabela(){const L=MET.limiares||{},t=r=>r.taxas;
   const head=`<tr><th>${metVer==="criativo"?"Criativo":VERS.find(v=>v[0]===metVer)[1]}</th><th>Vendas</th><th>Custo/venda</th><th title="Vendas ÷ quem chegou a 75%">Conv. body</th><th title="Passam dos 3 s ÷ impressões">Hook</th><th title="Reproduções ÷ impressões">Play</th><th title="Chegam a 75% ÷ passaram do gancho">Ret. 75%</th><th>Gasto</th></tr>`;
   const nums=r=>`<td>${r.vendas||0}</td><td>${brl(t(r).cpa)}</td>${cell(t(r).convBody,L.conv_body_min)}${cell(t(r).hook,L.hook_rate_min)}${cell(t(r).play,L.play_rate_min)}${cell(t(r).ret75,L.retencao_75_min)}<td>${brl(r.gasto)}</td>`;
-  if(metVer==="criativo")return`<table class="mt"><thead>${head}</thead><tbody>${MET.linhas.slice().sort((a,b)=>(b.vendas-a.vendas)||(b.gasto-a.gasto)).map(r=>`<tr><th><div class="mn"><span class="mono">${esc(r.nome)}</span>${VER[r.veredito][0]&&r.veredito!=="teste"?`<span class="pill ${VER[r.veredito][1]}">${VER[r.veredito][0]}</span>`:""}</div><small>${esc(r.gargalo.txt||r.motivo)}${!r.padrao?" · nome fora do padrão":""}</small></th>${nums(r)}</tr>`).join("")}</tbody></table>`;
+  if(metVer==="criativo")return`<table class="mt"><thead>${head}</thead><tbody>${MET.linhas.slice().sort((a,b)=>(b.vendas-a.vendas)||(b.gasto-a.gasto)).map(r=>`<tr><th><div class="mn"><span class="mono">${esc(r.nome)}</span>${VER[r.veredito][0]&&r.veredito!=="teste"?`<span class="pill ${VER[r.veredito][1]}">${VER[r.veredito][0]}</span>`:""}</div><small>${r.argumento?`<span class="marg">${esc(r.argumento)}</span>`:r.ref?"":"Sem referência no nome · "}${esc(r.gargalo.txt||r.motivo)}</small></th>${nums(r)}</tr>`).join("")}</tbody></table>`;
   const g=(MET.grupos||{})[metVer]||[];
-  if(!g.length)return`<p class="hint" style="padding:14px 0">${metVer==="argumento"||metVer==="estrutura"?"Ainda sem argumento/estrutura nos blocos. O Codex passa a anotar isso nos próximos pedidos.":"Sem criativos no nome padrão ainda."}</p>`;
+  if(!g.length)return`<p class="hint" style="padding:14px 0">${metVer==="gancho"||metVer==="corpo"||metVer==="cta"||metVer==="copia"||metVer==="argumento"||metVer==="estrutura"?"Ainda sem copy lida para esses anúncios. Peça ao Codex: “lê as referências que estão no ar”.":"Nada para mostrar ainda."}</p>`;
   return`<table class="mt"><thead>${head}</thead><tbody>${g.map(r=>`<tr><th><div class="mn"><span>${esc(r.chave)}</span></div><small>${r.criativos} ${r.criativos>1?"criativos":"criativo"}</small></th>${nums(r)}</tr>`).join("")}</tbody></table>`}
 function metResultados(){
   if(!MET||MET.loading)return`<div class="mres"><p class="hint">Calculando as métricas do último arquivo…</p></div>`;
@@ -734,7 +735,7 @@ function metResultados(){
   if(MET.erro)return`<div class="mres warn-m"><h3>Não consegui ler o arquivo</h3><p>${esc(MET.msg||"Confira se é o .csv exportado do Gerenciador de Anúncios, na aba Anúncios.")}</p></div>`;
   const T=MET.totais,v=MET.linhas.filter(l=>l.veredito==="vencedor").length;
   const kpi=(n,val,sub)=>`<div class="kpi"><small>${n}</small><b>${val}</b>${sub?`<span>${sub}</span>`:""}</div>`;
-  const sug=(MET.sugestoes||[]).map((s,i)=>`<div class="sg"><div class="sgt"><span class="sgk">${{frankenstein:"Frankenstein",argumento:"Argumento validado",gancho:"Reciclar"}[s.tipo]}</span><h4>${esc(s.titulo)}</h4><p>${esc(s.porque)}</p></div><button class="btn primary sm" data-sug="${i}">${I.plus}Pedir assim</button></div>`).join("");
+  const sug=(MET.sugestoes||[]).map((s,i)=>`<div class="sg"><div class="sgt"><span class="sgk">${{frankenstein:"Frankenstein",argumento:"Argumento validado",gancho:"Reciclar"}[s.tipo]}</span><h4>${esc(s.titulo)}</h4><p>${esc(s.porque)}</p></div><div class="sga">${s.ref?`<button class="btn sm" data-kler="${esc(s.ref)}">Ler copy</button>`:""}<button class="btn primary sm" data-sug="${i}">${I.plus}Pedir assim</button></div></div>`).join("");
   return`<div class="mres">
     <div class="kpis">${kpi("Gasto",brl(T.gasto))}${kpi("Vendas",T.vendas,esc(MET.fonteVendas))}${kpi("Custo por venda",brl(T.cpa))}${kpi("Criativos",MET.linhas.length,v?`${v} ${v>1?"vencedores":"vencedor"}`:"nenhum vencedor ainda")}</div>
     <div class="h3" style="margin-top:22px">Próxima leva</div>
@@ -748,8 +749,8 @@ PAGES.metricas=()=>{const h=_pm().replace(/<div class="right"><a class="btn prim
   return h.slice(0,i)+metResultados()+`<div class="h3" style="margin-top:30px">Enviar os arquivos da semana</div><p class="sub2">Toda sexta: o da Meta (aba Anúncios) e o de vendas. O painel recalcula sozinho.</p>`+h.slice(i,j)};
 const _am=AFTER.metricas;
 AFTER.metricas=()=>{_am();loadMet();const old=$("#main").onclick;
-  $("#main").onclick=e=>{const v=e.target.closest("[data-ver]");if(v){metVer=v.dataset.ver;localStorage["painel.metver"]=metVer;render();return}
-    const s=e.target.closest("[data-sug]");if(s){const x=MET.sugestoes[+s.dataset.sug];draft=newDraft();Object.assign(draft,{oferta:x.oferta||draft.oferta,estilo:x.estilo&&x.estilo!=="AUTO"?x.estilo:"AUTO",qtd:3,obs:x.obs});location.hash="#novo";toast("Sugestão aplicada. Confira e envie.");return}
+  $("#main").onclick=e=>{const k=e.target.closest("[data-kler]");if(k){abrirLeitura(k.dataset.kler);return}const v=e.target.closest("[data-ver]");if(v){metVer=v.dataset.ver;localStorage["painel.metver"]=metVer;render();return}
+    const s=e.target.closest("[data-sug]");if(s){const x=MET.sugestoes[+s.dataset.sug];draft=newDraft();Object.assign(draft,{oferta:x.oferta||draft.oferta,estilo:x.estilo&&x.estilo!=="AUTO"?x.estilo:"AUTO",qtd:3,obs:x.obs,garimpo:x.ref||""});location.hash="#novo";toast("Sugestão aplicada. Confira e envie.");return}
     old&&old(e)}};
 
 load();
