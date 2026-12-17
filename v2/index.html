@@ -265,7 +265,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .leg{font-size:12.5px;color:var(--d)}.del{background:#f8717133;color:#fecaca;border-radius:3px;text-decoration:line-through;text-decoration-color:#f8717199}.ins{background:#4ade8033;color:#bbf7d0;border-radius:3px}
 .cmp{overflow:auto;flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:start}.cmph{padding:10px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}.cmph small{display:block;color:var(--d);font-size:12px;margin-top:2px}
 .cmp.dfx{display:grid;grid-template-columns:42px minmax(0,1fr) 42px minmax(0,1fr);font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding-bottom:12px}
-.dfx .dh{grid-column:span 2;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1;font-family:var(--sans,inherit)}.dfx .dh small{display:block;color:var(--d);font-size:12px;margin-top:2px}
+.dfx .dh,.dfe .dh{grid-column:span 2;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1;font-family:var(--sans,inherit)}.dfx .dh small,.dfe .dh small{display:block;color:var(--d);font-size:12px;margin-top:2px}
 .dcnt{float:right;font-size:12.5px;font-weight:600}.rmc{color:#f87171}.adc{color:#4ade80}
 .dsec{grid-column:1/-1;padding:14px 16px 6px;font:600 11.5px/1.4 inherit;text-transform:uppercase;letter-spacing:.06em;color:var(--a)}
 .dn{color:#6b7280;text-align:right;padding:5px 10px 5px 0;font-size:12px;user-select:none;border-right:1px solid #ffffff14}.dt{padding:5px 14px 5px 12px;word-break:break-word;margin-bottom:2px}
@@ -273,6 +273,11 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .dt.gap,.dn.gap{background:repeating-linear-gradient(135deg,transparent 0 5px,#ffffff0a 5px 10px)}
 .dfx .del{background:#8f2d33;color:#fff;text-decoration:none;border-radius:2px;padding:0 1px}.dfx .ins{background:#1d7a55;color:#fff;border-radius:2px;padding:0 1px}
 @media(max-width:760px){.cmp.dfx{grid-template-columns:30px minmax(0,1fr) 30px minmax(0,1fr);font-size:12px}.dfx .dh{padding:8px}.dcnt{float:none;display:block}}
+.cmp.dfe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:0;padding-bottom:12px;align-content:start}.cmp.dfe .dh{grid-column:span 1}.dfe .dsec{grid-column:auto}
+.dfo{padding:4px 16px 10px;font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-right:1px solid var(--line)}.dfr{padding:4px 16px 10px}
+.dfta{width:100%;min-height:60px;resize:vertical;font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--s1,#1c1c1c);color:var(--t);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;overflow:hidden}.dfta:focus{outline:2px solid var(--a);outline-offset:0}
+.dfe .del,.dfx .del{background:#8f2d33;color:#fff;text-decoration:none;border-radius:2px;padding:0 1px}.dpct{margin-left:8px;font-size:12px;color:var(--d);font-weight:400}
+@media(max-width:760px){.cmp.dfe{grid-template-columns:1fr}.dfo{border-right:0}}
 .cmpr{display:contents}.cmpt{grid-column:1/-1;padding:12px 18px 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--a);font-weight:600}.cmpc{padding:4px 18px 14px;font-size:14px;line-height:1.65;border-bottom:1px solid var(--line)}.cmpc small{display:none}
 @media(max-width:760px){.cmp{grid-template-columns:1fr}.cmph{display:none}.cmpc small{display:block;font-size:10.5px;color:var(--d);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}}
 .avtag{margin-bottom:6px}.avtit{font:500 22px var(--serif);line-height:1.25;margin:0}.avmuda{margin-top:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.avmuda small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--d);margin-right:4px}
@@ -546,7 +551,7 @@ A.copy=()=>{$("#main").onclick=async e=>{
  const k=b.dataset.cpd||b.dataset.cpe||b.dataset.cpx||b.dataset.cps||b.dataset.cmp2||b.dataset.cpit||"",[id,nome,dec]=k.split("|"),p=(S.st.pedidos||[]).find(x=>x.id===id)||{},d=S.rot[id];
  if(b.dataset.cmp2){comparar(id,nome);return}
  if(b.dataset.cpit){S.cpIt=!S.cpIt;render();return}
- if(b.dataset.cpe){S.cpEdit=id+"|"+nome;S.cpIt=false;render();return}
+ if(b.dataset.cpe){comparar(id,nome,true);return}
  if(b.dataset.cpx){S.cpEdit=null;render();return}
  if(b.dataset.cps){const box=b.closest(".cpc"),novo={};box.querySelectorAll("[data-cpf]").forEach(t=>novo[t.dataset.cpf]=t.value);const it0=d.itens.find(x=>x.nome===nome),mud=edMudou(it0,novo,S.cpIt);if(!Object.keys(mud).length){toast("Nada mudou no texto.",true);return}b.disabled=true;toast("Salvando…");
   try{if(S.cpIt){const it=await api("salvarCopy",id,nome,novo),i=d.itens.findIndex(x=>x.nome===nome);if(i>=0)d.itens[i]=it;delete CMP[id+"|"+nome];S.cpEdit=null;toast("Texto salvo. Agora é só aprovar.");render()}
@@ -600,7 +605,7 @@ async function avLote(lista,dec){if(!lista.length)return;if(!await confirmar(`${
  S.avSel=new Set();S.playing=false;S.avDone=dec;toast(`${ok} ${ok===1?"vídeo":"vídeos"}: ${dec}`);await load()}
 A.avaliar=()=>{$("#main").onclick=async e=>{const b=e.target.closest("#play,[data-edcp],[data-d],[data-foco],[data-ler],[data-cmp],[data-avsel],[data-lote],[data-selx],[data-selno],[data-avdone],[data-noar],[data-copiar]");if(!b)return;
  const all=[...pend(),...feitos()],byK=k=>all.find(x=>avKey(x)===k);
- if(b.dataset.edcp){const x=byK(S.avFoco);if(x)edCopy(x.p.id,x.i.nome);return}
+ if(b.dataset.edcp){const x=byK(S.avFoco);if(x)comparar(x.p.id,x.i.nome,true);return}
  if(b.dataset.avsel){e.stopPropagation();const k=b.dataset.avsel;S.avSel.has(k)?S.avSel.delete(k):S.avSel.add(k);render();return}
  if(b.dataset.noar){e.stopPropagation();const x=byK(b.dataset.noar);b.disabled=true;try{await api("marcarNoAr",x.p.id,x.i.nome);toast("Marcado como no ar");await load()}catch(err){toast("Não salvou: "+err.message,true);b.disabled=false}return}
  if(b.dataset.lote){pend().filter(x=>avInfo(x.p,x.i).g===b.dataset.lote).forEach(x=>S.avSel.add(avKey(x)));render();return}
@@ -675,8 +680,8 @@ async function edCopy(id,nome){$("#sheet").classList.add("on");$("#panel").class
    delete CMP[id+"|"+nome];delete S.rot[id];$("#sheet").classList.remove("on");toast(S.edIt?"Copy salva. O vídeo voltou para o Codex refazer.":"Sua versão foi para o Codex adaptar e refazer o vídeo.");await load()}
   catch(err){$("#edgo").disabled=false;toast("Não salvou: "+err.message,true)}}};
  S.edIt=false;draw()}
-async function comparar(id,nome){S.cmpId=id;S.cmpNome=nome;S.cmpLang=S.cmpLang||"pt";$("#sheet").classList.add("on");$("#panel").classList.add("wide");$("#panel").innerHTML=`<p class="loading">Lendo as duas copies e traduzindo…</p>`;
- try{const k=id+"|"+nome;if(!CMP[k])CMP[k]=await api("compararCopy",id,nome);drawCmp()}catch(err){$("#panel").innerHTML=`<p class="loading">Não deu certo: ${esc(err.message)}</p>`}}
+async function comparar(id,nome,ed){S.cmpId=id;S.cmpNome=nome;S.cmpLang="pt";S.cmpEd=false;S.cmpIt=null;$("#sheet").classList.add("on");$("#panel").classList.add("wide");$("#panel").innerHTML=`<p class="loading">Lendo as duas copies e traduzindo…</p>`;
+ try{const k=id+"|"+nome;if(!CMP[k])CMP[k]=await api("compararCopy",id,nome);if(ed){await abrirEd();return}drawCmp()}catch(err){$("#panel").innerHTML=`<p class="loading">Não deu certo: ${esc(err.message)}</p>`}}
 function alinhaPar(P,Q){const k=x=>x.toLowerCase().replace(/[.,;:!?¿¡"“”'’«»()\-–—…]/g,"").split(/\s+/).filter(Boolean),PW=P.map(k),QW=Q.map(k);
  const sim=(a,b)=>{if(!a.length||!b.length)return 0;const c={};a.forEach(w=>c[w]=(c[w]||0)+1);let x=0;b.forEach(w=>{if(c[w]>0){c[w]--;x++}});return 2*x/(a.length+b.length)};
  const n=P.length,m=Q.length,S2=Array.from({length:n},(_,i)=>Q.map((_,j)=>sim(PW[i],QW[j]))),D=Array.from({length:n+1},()=>Array(m+1).fill(0));
@@ -689,7 +694,7 @@ function alinhaPar(P,Q){const k=x=>x.toLowerCase().replace(/[.,;:!?¿¡"“”'�
   for(const v of [t-1,t+1]){const h=G[v];if(!h||!h.a.length||!h.b.length)continue;const tent={a:h.a.concat(g.a).sort((x,y)=>x-y),b:h.b.concat(g.b).sort((x,y)=>x-y)};
    const ns=sg(tent);if(ns>h.s+.02){h.a=tent.a;h.b=tent.b;h.s=ns;G.splice(t,1);mud=true;break}}if(mud)break}}
  return G}
-function drawCmp(){const d=CMP[S.cmpId+"|"+S.cmpNome];if(!d)return;const pt=S.cmpLang==="pt",O=pt?d.pt.original:d.original,N=pt?d.pt.nova:d.nova,vsl=/^VSL/.test(d.fonte);
+function drawCmp(){const d=CMP[S.cmpId+"|"+S.cmpNome];if(!d)return;if(S.cmpEd)return drawCmpEd();const pt=true,O=pt?d.pt.original:d.original,N=pt?d.pt.nova:d.nova,vsl=/^VSL/.test(d.fonte);
  const txt=x=>[x.hook,x.corpo,x.cta].filter(Boolean).join("\n\n"),paras=t=>String(t||"").split(/\n+/).map(x=>x.trim()).filter(Boolean),nw=t=>String(t||"").split(/\s+/).filter(Boolean).length;
  let ln=0,rn=0,rem=0,add=0,tot=[],html="";const plainP=t=>esc(t).replace(/\n/g,"<br><br>");
  const cell=(n,t,cls)=>`<div class="dn ${cls}">${n??""}</div><div class="dt ${cls}">${t}</div>`;
@@ -706,14 +711,43 @@ function drawCmp(){const d=CMP[S.cmpId+"|"+S.cmpNome];if(!d)return;const pt=S.cm
  else[["hook","Hook (gancho)"],["corpo","Corpo"],["cta","CTA"]].forEach(([f,t])=>{if(!O[f]&&!N[f])return;if(f==="corpo"&&d.corpoIgual){secao(t,O[f],N[f],true);return}
   if(!N[f]){secao(t,O[f],"");return}secao(t,O[f],N[f])});
  const media=tot.length?Math.round(tot.reduce((a,b)=>a+b,0)/tot.length):null;
- $("#panel").innerHTML=`<div class="ph2"><h3><small>${esc(S.cmpNome)}</small>Comparar com a original</h3><div style="display:flex;gap:8px;align-items:center"><button class="btn sm" data-edc="1">${I.pen}Editar esta copy</button><button class="x" data-close aria-label="Fechar">${I.x}</button></div></div>
- <div class="cmpbar"><div class="seg"><button data-cl="pt" aria-pressed="${pt}">Português</button><button data-cl="orig" aria-pressed="${!pt}">Idioma de cada uma</button></div>
-  <span class="leg">${media!=null?`${media}% igual`:""}</span></div>
- <div class="cmp dfx"><div class="dh"><span class="dcnt rmc">− ${rem} ${rem===1?"remoção":"remoções"}</span><b>Original</b><small>${esc(d.fonte||"")}${!pt&&d.idioma&&d.idioma!=="pt"?` · ${esc(IDI[d.idioma]||d.idioma)}`:!pt&&d.idioma==="pt"?" · tradução da leitura":""} · ${ln} ${ln===1?"parágrafo":"parágrafos"}</small></div><div class="dh"><span class="dcnt adc">+ ${add} ${add===1?"adição":"adições"}</span><b>Nova</b><small>${esc(S.cmpNome)}${!pt?" · italiano":""} · ${rn} ${rn===1?"parágrafo":"parágrafos"}</small></div>
+ $("#panel").innerHTML=`<div class="ph2"><h3><small>${esc(S.cmpNome)}</small>Comparar com a original</h3><div style="display:flex;gap:8px;align-items:center"><button class="btn sm pri" data-edc="1">${I.pen}Editar aqui</button><button class="x" data-close aria-label="Fechar">${I.x}</button></div></div>
+ <div class="cmp dfx"><div class="dh"><span class="dcnt rmc">− ${rem} ${rem===1?"remoção":"remoções"}</span><b>Original</b>${media!=null?`<span class="dpct">${media}% igual</span>`:""}<small>${esc(d.fonte||"")}${!pt&&d.idioma&&d.idioma!=="pt"?` · ${esc(IDI[d.idioma]||d.idioma)}`:!pt&&d.idioma==="pt"?" · tradução da leitura":""} · ${ln} ${ln===1?"parágrafo":"parágrafos"}</small></div><div class="dh"><span class="dcnt adc">+ ${add} ${add===1?"adição":"adições"}</span><b>Nova</b><small>${esc(S.cmpNome)}${!pt?" · italiano":""} · ${rn} ${rn===1?"parágrafo":"parágrafos"}</small></div>
  ${html}</div>
- ${pt?`<p class="tip" style="padding:10px 18px">Em português, as duas passam pela mesma tradução automática: palavras trocadas por sinônimo podem aparecer como diferença. Para o texto exato, use “Idioma de cada uma”.</p>`:""}
+ ${pt?`<p class="tip" style="padding:10px 18px">Em português, as duas passam pela mesma tradução automática: palavras trocadas por sinônimo podem aparecer como diferença. O texto exato em italiano está no card da aba Copy.</p>`:""}
  ${d.adaptacao?`<div class="verbox" style="margin:8px 18px 18px"><small>Adaptação ao país</small>${esc(d.adaptacao)}</div>`:""}`;
- $("#panel").querySelectorAll("[data-cl]").forEach(x=>x.onclick=()=>{S.cmpLang=x.dataset.cl;drawCmp()})}
+ }
+/* ---------- editar dentro do Comparar (sempre em português; o Codex adapta) ---------- */
+async function abrirEd(){const id=S.cmpId,nome=S.cmpNome;$("#panel").innerHTML=`<p class="loading">Abrindo a copy para editar…</p>`;
+ try{let d=S.rot[id];if(!d||d.erro)d=S.rot[id]=await api("getRoteiros",id);const it=(d.itens||[]).find(x=>x.nome===nome);
+  if(!it||!it.achou){toast("Não achei o roteiro deste vídeo. Use Ajustar e descreva a mudança.",true);S.cmpEd=false;drawCmp();return}
+  S.cmpIt=it;S.cmpEd=true;drawCmp()}catch(err){toast("Não abriu: "+err.message,true);S.cmpEd=false;drawCmp()}}
+function drawCmpEd(){const d=CMP[S.cmpId+"|"+S.cmpNome],it=S.cmpIt,O=d.pt.original,inteiro=/^VSL/.test(d.fonte)||(!O.hook&&!O.cta),v=k=>it.pt[k]||it[k]||"";
+ const p=(S.st.pedidos||[]).find(x=>x.id===S.cmpId)||{},prod=!/^copy-|^rascunho/.test(p.status||""),idi=IDI[OF().idioma]||"italiano";
+ const F=[["hook","Hook (gancho)"],["corpo","Corpo"],["cta","CTA"]];
+ const esq=f=>inteiro?`<div class="dfo" data-dfo="tudo" style="grid-row:span 5"></div>`:`<div class="dfo" data-dfo="${f}"></div>`;
+ const dir=(f,t)=>f==="corpo"&&it.corpoIgual?`<div class="dfr"><div class="cpx pt" style="font-style:normal">🔒 ${esc(it.corpo)} · não muda</div></div>`:`<div class="dfr"><textarea class="dfta" data-dfe="${f}" rows="2">${esc(v(f))}</textarea></div>`;
+ let corpo="";F.forEach(([f,t],i)=>{corpo+=`<div class="dsec">${t}</div><div class="dsec">${t}</div>`+(inteiro?(i===0?esq(f):""):esq(f))+dir(f,t)});
+ if(inteiro)corpo=`<div class="dsec">Original inteira</div><div class="dsec">Hook (gancho)</div>${esq("")}${dir("hook")}<div class="dsec" style="grid-column:2">Corpo</div>${dir("corpo")}<div class="dsec" style="grid-column:2">CTA</div>${dir("cta")}`;
+ $("#panel").innerHTML=`<div class="ph2"><h3><small>${esc(S.cmpNome)}</small>Editar a copy</h3><div style="display:flex;gap:8px;align-items:center"><button class="btn sm" id="edvolta">Cancelar</button><button class="btn sm pri" id="edgo">${prod?"Salvar e mandar refazer":"Salvar e mandar o Codex adaptar"}</button><button class="x" data-close aria-label="Fechar">${I.x}</button></div></div>
+ <div class="cmp dfe"><div class="dh"><span class="dcnt rmc" id="edrm"></span><b>Original</b><small>${esc(d.fonte||"")} · em português</small></div><div class="dh"><span class="dcnt adc" id="edad"></span><b>Sua versão</b><small>Escreva em português. O Codex <b>adapta</b> para o ${esc(idi)} (não traduz) e a copy volta para você conferir.</small></div>${corpo}</div>
+ ${prod?`<p class="tip" style="padding:10px 18px"><b>Atenção ao custo:</b> este vídeo já foi produzido. Salvar faz o Codex produzir de novo (voz, cenas e edição), com nome novo.</p>`:""}`;
+ const tas=[...$("#panel").querySelectorAll("[data-dfe]")],grow=t=>{t.style.height="auto";t.style.height=t.scrollHeight+2+"px"};
+ const atual=f=>{const t=tas.find(x=>x.dataset.dfe===f);return t?t.value:(f==="corpo"&&it.corpoIgual?O.corpo:"")};
+ const marca=()=>{let rm=0,ad=0;const pares=inteiro?[["tudo",[O.hook,O.corpo,O.cta].filter(Boolean).join("\n"),F.map(([f])=>atual(f)).filter(Boolean).join("\n")]]:F.map(([f])=>[f,O[f]||"",f==="corpo"&&it.corpoIgual?O.corpo:atual(f)]);
+  pares.forEach(([k,a,b])=>{const el=$("#panel").querySelector(`[data-dfo="${k}"]`);if(!el)return;if(!a){el.innerHTML='<i class="muted">—</i>';ad+=String(b).split(/\s+/).filter(Boolean).length;return}
+   const r=diffPal(a,b);rm+=(r.a.match(/class="del"/g)||[]).length;ad+=(r.b.match(/class="ins"/g)||[]).length;el.innerHTML=r.a});
+  $("#edrm").textContent=`− ${rm} ${rm===1?"remoção":"remoções"}`;$("#edad").textContent=`+ ${ad} ${ad===1?"adição":"adições"}`};
+ let tm=0;tas.forEach(t=>{grow(t);t.oninput=()=>{grow(t);clearTimeout(tm);tm=setTimeout(marca,350)}});marca();
+ $("#edvolta").onclick=()=>{S.cmpEd=false;drawCmp()};
+ $("#edgo").onclick=async()=>{const novo={};tas.forEach(t=>novo[t.dataset.dfe]=t.value);const mud=edMudou(it,novo,false);if(!Object.keys(mud).length){toast("Nada mudou no texto.",true);return}
+  if(prod&&!await confirmar("Refazer este vídeo com a copy nova?",`O Codex vai adaptar o seu texto para o ${esc(idi)} e produzir de novo (custo de produção). O vídeo atual sai do Avaliar quando o novo chegar.`,"Mandar refazer"))return;
+  const id=S.cmpId,nome=S.cmpNome;$("#edgo").disabled=true;toast("Salvando…");
+  try{await api("salvarCopyPt",id,nome,mud);
+   if(prod)await api("avaliar",id,nome,"ajustar","Copy editada no painel (em português): adapte a seção Versão do Tiago em português ao idioma da oferta e refaça com nome novo");
+   else p.status=await api("avaliarCopy",id,[nome],"ajustar","Editei em português no painel: adapte ao idioma da oferta (seção Versão do Tiago em português)");
+   delete CMP[id+"|"+nome];delete S.rot[id];S.cmpEd=false;$("#sheet").classList.remove("on");toast(prod?"Sua versão foi para o Codex adaptar e refazer o vídeo.":"Sua versão foi para o Codex adaptar. Ela volta na aba Copy para você conferir.");await load()}
+  catch(err){$("#edgo").disabled=false;toast("Não salvou: "+err.message,true)}}}
 /* ---------- LEITURA (folha) ---------- */
 let LT="resumo";const FULL={};
 async function ler(code,copia){$("#panel").classList.remove("wide");S.lcode=code;S.lvar=copia||"";LT="resumo";S.lf="";$("#sheet").classList.add("on");$("#panel").innerHTML=`<p class="loading">Carregando a leitura de ${esc(code)}…</p>`;
@@ -734,7 +768,7 @@ function drawSheet(){const Lr=FULL[S.lcode],m=Lr.mapa||{},e=(Lr.encaixe||{})[S.o
    body=`<div class="mp">${blk("dor","Dores",m.dores)}${blk("desejo","Desejos",m.desejos)}${blk("promessa","Promessas",m.promessas)}${blk("solucao","Soluções que falharam",m.solucoes_comuns)}${blk("prova","Provas",m.prova)}${blk("publico","Público",m.publico)}</div>`}
  $("#panel").innerHTML=`<div class="ph2"><h3><small>${esc(Lr.ref)}</small>Leitura da copy</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div>
   <div class="ptabs"><div class="seg">${[["resumo","Resumo"],["copy","Copy"],["mapa","Dores e desejos"]].map(([k,n])=>`<button data-lt="${k}" aria-pressed="${LT===k}">${n}</button>`).join("")}</div></div><div class="pbody">${body}</div>`}
-$("#sheet").onclick=e=>{if(e.target.closest("[data-close]")){$("#sheet").classList.remove("on");return}if(e.target.closest("[data-edc]")){const cp=(S.st.pedidos||[]).find(x=>x.id===S.cmpId);if(cp&&cp.status==="copy-para-revisar"){$("#sheet").classList.remove("on");S.cpEdit=S.cmpId+"|"+S.cmpNome;location.hash="copy";render();return}edCopy(S.cmpId,S.cmpNome);return}const t=e.target.closest("[data-lt]");if(t){LT=t.dataset.lt;drawSheet();$(".pbody").scrollTop=0;return}const f=e.target.closest("[data-lf]");if(f){S.lf=S.lf===f.dataset.lf?"":f.dataset.lf;drawSheet()}};
+$("#sheet").onclick=e=>{if(e.target.closest("[data-close]")){$("#sheet").classList.remove("on");return}if(e.target.closest("[data-edc]")){abrirEd();return}const t=e.target.closest("[data-lt]");if(t){LT=t.dataset.lt;drawSheet();$(".pbody").scrollTop=0;return}const f=e.target.closest("[data-lf]");if(f){S.lf=S.lf===f.dataset.lf?"":f.dataset.lf;drawSheet()}};
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sheet").classList.remove("on");$("#modal").classList.remove("on");guiaFim()}if(TG&&e.key==="ArrowRight")guiaVai(1);if(TG&&e.key==="ArrowLeft")guiaVai(-1)});
 
 /* ---------- CATÁLOGO: histórico por oferta, classificação pela faixa, elementos e loops ---------- */
