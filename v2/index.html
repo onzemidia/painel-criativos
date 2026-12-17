@@ -266,6 +266,16 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .cmp{overflow:auto;flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:start}.cmph{padding:10px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}.cmph small{display:block;color:var(--d);font-size:12px;margin-top:2px}
 .cmpr{display:contents}.cmpt{grid-column:1/-1;padding:12px 18px 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--a);font-weight:600}.cmpc{padding:4px 18px 14px;font-size:14px;line-height:1.65;border-bottom:1px solid var(--line)}.cmpc small{display:none}
 @media(max-width:760px){.cmp{grid-template-columns:1fr}.cmph{display:none}.cmpc small{display:block;font-size:10.5px;color:var(--d);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}}
+.avtag{margin-bottom:6px}.avtit{font:500 22px var(--serif);line-height:1.25;margin:0}.avmuda{margin-top:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.avmuda small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--d);margin-right:4px}
+.play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}.play .pc,.play span{position:relative}
+.avg{margin-top:28px}.avgh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}.avgh h2{margin:0}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.avc{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--side);cursor:pointer}
+.avc:hover{border-color:var(--line2)}.avc.on{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}.avc.sel{background:var(--aS)}
+.avth{position:relative;width:64px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000;display:grid;place-items:center;color:var(--m)}.avth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.avth span{position:relative;opacity:.8}.avth svg{width:18px;height:18px}
+.avtx{min-width:0;display:flex;flex-direction:column;gap:5px}.avtx b{font-weight:600;font-size:13.5px;line-height:1.35}.avtx small{font-size:11px;color:var(--d);word-break:break-all}.avmu{display:flex;gap:4px;flex-wrap:wrap}
+.avck{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:6px;border:1px solid var(--line2);background:var(--bg);display:grid;place-items:center;color:#1a1918;cursor:pointer;z-index:1}.avc.sel .avck{background:var(--a);border-color:var(--a)}.avck svg{width:13px;height:13px}
+.avc .avtx{padding-right:22px}
 .mini{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}.mini>div{display:flex;align-items:center;gap:10px}.mini .mono{font-size:13px}.mini .nums{flex:1}.mini .btn{padding:4px 7px}.mini .btn svg{width:15px;height:15px;margin:0}
 .hip{color:var(--m);font-size:13.5px;line-height:1.5;padding:10px 0 4px}
 @media(max-width:760px){.acch{padding:14px}.acch .at{font-size:17px}.accb .bar{bottom:calc(78px + env(safe-area-inset-bottom))}}
@@ -469,15 +479,48 @@ A.aberturas=()=>{const {sel}=abCopia(),d=S.ab[sel];if(!d)return;
     toast(`Pedido ${id} criado. No Codex: “processa a fila”.`);load()}catch(err){toast("Não deu certo: "+err.message,true);b.disabled=false;b.textContent="Mandar produzir"}}}};
 
 /* ---------- AVALIAR ---------- */
-R.avaliar=()=>{const q=pend();if(!q.length)return`<div class="ph"><div><h1>Avaliar</h1><p class="sub">Nada esperando avaliação.</p></div></div>`;if(S.cur>=q.length)S.cur=0;const {p,i}=q[S.cur],Lr=LEI()[p.ref.garimpo]||{};
- return`<div class="ph"><div><h1>Avaliar</h1><p class="sub">Vídeo ${S.cur+1} de ${q.length}</p></div></div>
- <div class="av"><div class="player">${S.playing?`<iframe src="https://drive.google.com/file/d/${i.video}/preview" allow="autoplay"></iframe>`:`<button class="play" id="play"><span class="pc">${I.play}</span><span style="font-size:12.5px">Toque para assistir</span></button>`}</div>
- <div><div class="vn">${esc(i.nome)}</div><p class="muted" style="font-size:13px;margin-top:3px">Pedido ${esc(p.id)} · por ${esc(p.por)}${p.pedido?` · “${esc(p.pedido)}”`:""}</p>
+/* ---------- AVALIAR: vídeo em destaque + catálogo agrupado pelo que muda + aprovação em lote ---------- */
+const AVG=[["hook","Só o hook muda","Mesmo corpo e CTA, começo novo. Mudança pequena: dá para aprovar em lote.","peq"],["ab","A/B","Uma única diferença em relação ao original.","peq"],["otim","Otimização","Mexe numa peça do que já vende (voz, formato, edição, outro hook).","med"],["teste","Teste","Mensagem nova: vale assistir com calma.","novo"]];
+function avInfo(p,i){const t=String(p.pedido||"").split("\n")[0],m=/^([A-Z]{2}\d{2})_([A-Z]{3})_AV(\d{2})_[HG](\d{2,3})-B(\d{2,3})-C(\d{2,3})_V(\d{1,2})$/i.exec(i.nome||""),h=m?"H"+m[4]:"",c=m?+m[6]:null;
+ let g="teste",muda=[],tit=t;
+ if(/^Aberturas novas|^\d+ a \d+ aberturas/i.test(t)){g="hook";muda=["Hook novo "+h];tit="Abertura nova "+h}
+ else if(/^A\/B/i.test(t)){g="ab";muda=[c===0?"Sem CTA (C00)":"CTA trocado"];tit=t.replace(/^A\/B do CTA:\s*/,"A/B do CTA · ")}
+ else if(/outra voz/i.test(t)){g="otim";muda=["Voz nova"+(m?" (V"+m[7]+")":"")]}
+ else if(/^Mesma copy em/i.test(t)){g="otim";muda=["Formato "+(m?STY[m[2]]||m[2]:"")+(m&&m[3]!=="00"?" · avatar AV"+m[3]:"")]}
+ else if(/^Gancho do .*\+ corpo/i.test(t)){g="otim";muda=["Hook de outro anúncio "+h]}
+ else if(/Versão curta/i.test(t)){g="otim";muda=["Mais curto"]}
+ else if(/Ângulo primo/i.test(t)){g="otim";muda=["Ângulo vizinho (copy nova)"]}
+ else if(/^Da VSL/i.test(t)){g="teste";muda=["Mensagem nova, da VSL",h]}
+ else if(/^Ângulo novo/i.test(t)){g="teste";muda=["Mensagem nova, de referência",h]}
+ else muda=["Ver o vídeo"];
+ return{g,muda:muda.filter(Boolean),tit,curto:m?`${m[2]}_AV${m[3]}_${h}-B${m[5]}-C${m[6]}_V${m[7]}`:i.nome}}
+const avKey=x=>x.p.id+"|"+x.i.nome;
+R.avaliar=()=>{const q=pend();if(!q.length)return`<div class="ph"><div><h1>Avaliar</h1><p class="sub">Nada esperando avaliação.</p></div></div>`;if(S.cur>=q.length)S.cur=0;S.avSel=S.avSel||new Set();
+ const {p,i}=q[S.cur],inf=avInfo(p,i),Lr=LEI()[p.ref.garimpo]||{},thumb=id=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w240`;
+ const grupos=AVG.map(([k,t,d,nv])=>[k,t,d,nv,q.map((x,ix)=>Object.assign({ix},x,{inf:avInfo(x.p,x.i)})).filter(x=>x.inf.g===k)]).filter(g=>g[4].length);
+ const card=x=>{const on=x.ix===S.cur,sel=S.avSel.has(avKey(x));return`<div class="avc ${on?"on":""} ${sel?"sel":""}" data-q="${x.ix}"><button class="avck" data-avsel="${esc(avKey(x))}" aria-label="Selecionar">${sel?I.ck:""}</button>
+  <div class="avth"><img loading="lazy" src="${thumb(x.i.video)}" alt="" onerror="this.remove()"><span>${I.play}</span></div>
+  <div class="avtx"><b>${esc(x.inf.tit.length>70?x.inf.tit.slice(0,68)+"…":x.inf.tit)}</b><div class="avmu">${x.inf.muda.map(m=>tg(m,/^H\d/.test(m)?"cod":/CTA/.test(m)?"cta":/Mensagem nova/.test(m)?"tipoT":"mud")).join("")}</div><small class="mono">${esc(x.inf.curto)}</small></div></div>`};
+ return`<div class="ph"><div><h1>Avaliar</h1><p class="sub">${q.length} ${q.length===1?"vídeo esperando":"vídeos esperando"} · agrupados pelo que muda em relação ao original</p></div></div>
+ <div class="av"><div class="player">${S.playing?`<iframe src="https://drive.google.com/file/d/${i.video}/preview" allow="autoplay"></iframe>`:`<button class="play" id="play"><img src="${thumb(i.video).replace("w240","w600")}" alt="" onerror="this.remove()"><span class="pc">${I.play}</span><span style="font-size:12.5px">Toque para assistir</span></button>`}</div>
+ <div><div class="avtag">${tg(AVG.find(g=>g[0]===inf.g)[1],inf.g==="teste"?"tipoT":inf.g==="ab"?"ab":"tipoO")}</div><h2 class="avtit">${esc(inf.tit)}</h2>
+  <p class="muted" style="font-size:12.5px;margin-top:2px"><span class="mono">${esc(i.nome)}</span> · pedido ${esc(p.id)}</p>
+  <div class="avmuda"><small>O que muda</small>${inf.muda.map(m=>tg(m,/^H\d/.test(m)?"cod":/CTA/.test(m)?"cta":/Mensagem nova/.test(m)?"tipoT":"mud")).join(" ")}</div>
   <div class="dec"><button class="a" data-d="aprovado">${I.ck}Aprovar</button><button class="j" data-d="ajustar">Ajustar</button><button class="x" data-d="descartado">${I.x}Descartar</button></div>
-  ${p.ref.garimpo?`<div class="refbox"><span class="pill acc">Referência ${esc(p.ref.garimpo)}</span><h4>${esc(Lr.argumento||"")}</h4><dl class="kv"><dt>Mecanismo</dt><dd>${esc((Lr.mecanismo_solucao||{}).descricao||"—")}</dd><dt>Avatar</dt><dd>${esc(Lr.avatar||"—")}</dd></dl><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm pri" data-cmp="1">Comparar com a original</button><button class="btn sm" data-ler="${esc(p.ref.garimpo)}">${I.book}Ler a referência</button></div></div>`:""}
-  <div class="qlist">${q.map((x,k)=>`<button data-q="${k}" aria-current="${k===S.cur}">${esc(x.i.nome.length>24?"…"+x.i.nome.slice(-22):x.i.nome)}</button>`).join("")}</div></div></div>`};
-A.avaliar=()=>{$("#main").onclick=async e=>{const b=e.target.closest("#play,[data-d],[data-q],[data-ler],[data-cmp]");if(!b)return;if(b.dataset.cmp){const {p,i}=pend()[S.cur];comparar(p.id,i.nome);return}
- if(b.id==="play"){S.playing=true;render()}else if(b.dataset.q){S.cur=+b.dataset.q;S.playing=false;render()}else if(b.dataset.ler)ler(b.dataset.ler);
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm pri" data-cmp="1">Comparar com a original</button>${p.ref.garimpo?`<button class="btn sm" data-ler="${esc(p.ref.garimpo)}">${I.book}Ler a referência ${esc(p.ref.garimpo)}</button>`:""}</div></div></div>
+ ${grupos.map(([k,t,d,nv,xs])=>`<section class="avg"><div class="avgh"><div><h2>${t} <span class="muted" style="font:400 14px var(--sans,inherit)">· ${xs.length}</span></h2><p class="h2s" style="margin:2px 0 0">${d}</p></div>
+  <button class="btn sm ${nv==="peq"?"pri":""}" data-lote="${k}">Aprovar os ${xs.length}</button></div><div class="avgrid">${xs.map(card).join("")}</div></section>`).join("")}
+ ${S.avSel.size?`<div class="bar"><p><b>${S.avSel.size}</b> selecionados</p><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-selno="1" aria-label="Limpar seleção">${I.x}</button><button class="btn sm" data-selx="descartado">Descartar</button><button class="btn sm pri" data-selx="aprovado">Aprovar ${S.avSel.size}</button></div></div>`:""}`};
+async function avLote(lista,dec){if(!lista.length)return;if(!await confirmar(`${dec==="aprovado"?"Aprovar":"Descartar"} ${lista.length} ${lista.length===1?"vídeo":"vídeos"}?`,lista.slice(0,8).map(x=>`• ${esc(avInfo(x.p,x.i).tit)} <span class="mono" style="font-size:11px">${esc(x.i.nome)}</span>`).join("<br>")+(lista.length>8?`<br>… e mais ${lista.length-8}`:""),dec==="aprovado"?"Aprovar":"Descartar"))return;
+ let ok=0;for(const x of lista){toast(`${dec==="aprovado"?"Aprovando":"Descartando"} ${ok+1} de ${lista.length}…`);try{await api("avaliar",x.p.id,x.i.nome,dec,"");ok++}catch(err){toast(`Parou em ${x.i.nome}: ${err.message}`,true);break}}
+ S.avSel=new Set();S.playing=false;toast(`${ok} ${ok===1?"vídeo":"vídeos"}: ${dec}`);await load()}
+A.avaliar=()=>{$("#main").onclick=async e=>{const b=e.target.closest("#play,[data-d],[data-q],[data-ler],[data-cmp],[data-avsel],[data-lote],[data-selx],[data-selno]");if(!b)return;
+ if(b.dataset.avsel){e.stopPropagation();const k=b.dataset.avsel;S.avSel.has(k)?S.avSel.delete(k):S.avSel.add(k);render();return}
+ if(b.dataset.lote){const xs=pend().filter(x=>avInfo(x.p,x.i).g===b.dataset.lote);avLote(xs,"aprovado");return}
+ if(b.dataset.selno){S.avSel=new Set();render();return}
+ if(b.dataset.selx){const xs=pend().filter(x=>S.avSel.has(avKey(x)));avLote(xs,b.dataset.selx);return}
+ if(b.dataset.cmp){const {p,i}=pend()[S.cur];comparar(p.id,i.nome);return}
+ if(b.id==="play"){S.playing=true;render()}else if(b.dataset.q){S.cur=+b.dataset.q;S.playing=false;render();window.scrollTo({top:0,behavior:"smooth"})}else if(b.dataset.ler)ler(b.dataset.ler);
  else{const {p,i}=pend()[S.cur];let com="";if(b.dataset.d==="ajustar"){com=prompt("O que ajustar? (uma frase)")||"";if(!com)return}
   b.disabled=true;try{await api("avaliar",p.id,i.nome,b.dataset.d,com);toast(`${i.nome}: ${b.dataset.d}`);S.playing=false;await load()}catch(err){toast("Não salvou: "+err.message,true);b.disabled=false}}}};
 
@@ -723,12 +766,13 @@ const GUIA={
   {el:"#abtr",t:"Ver no idioma",p:"Mostra uma prévia automática no idioma da oferta e a volta para o português, só para conferir o sentido. A versão final o Codex escreve."},
   {el:"#abgo",t:"Mandar produzir",p:"Vira um pedido de aberturas: o Codex escreve no idioma, grava as vozes e monta os vídeos com o mesmo corpo."}],
  avaliar:[
-  {el:".ph",t:"Avaliar",p:"Os vídeos que o Codex entregou esperam aqui. Se estiver vazio, não tem nada pronto agora.",sempre:true},
-  {el:"[data-cmp]",t:"Comparar com a original",p:"Abre a copy nova ao lado da original (a referência ou o trecho da VSL), bloco por bloco: <b>vermelho riscado</b> é o que saiu, <b>verde</b> é o que entrou. Dá para ver em português ou no idioma de cada uma."},
-  {el:".player",t:"Assistir",p:"Toque para ver o vídeo direto do Drive."},
+  {el:".ph",t:"Avaliar",p:"Os vídeos que o Codex entregou esperam aqui, agrupados pelo que muda em relação ao original. Se estiver vazio, não tem nada pronto agora.",sempre:true},
+  {el:".player",t:"Vídeo em destaque",p:"O vídeo escolhido fica aqui em cima. Toque para assistir direto do Drive."},
+  {el:".avmuda",t:"O que muda",p:"Resumo do que este vídeo tem de diferente: hook novo, CTA, voz, formato ou mensagem nova. Mudança pequena dá para aprovar sem assistir com calma."},
   {el:".dec",t:"Decidir",p:"<b>Aprovar</b> manda para a pasta de aprovados. <b>Ajustar</b> pede uma frase do que mudar. <b>Descartar</b> tira da fila."},
-  {el:".refbox",t:"De onde veio",p:"A referência que ele modelou. <b>Ler a copy</b> mostra o texto pintado por cor (dor, desejo, prova…)."},
-  {el:".qlist",t:"Fila",p:"Todos os vídeos esperando. Toque em um para pular direto para ele."}],
+  {el:"[data-cmp]",t:"Comparar com a original",p:"Abre a copy nova ao lado da original (a referência ou o trecho da VSL), bloco por bloco: <b>vermelho riscado</b> é o que saiu, <b>verde</b> é o que entrou."},
+  {el:".avg",t:"Grupos",p:"<b>Só o hook muda</b>, <b>A/B</b>, <b>Otimização</b> e <b>Teste</b>. Toque num card para colocá-lo em destaque. O botão do grupo aprova todos de uma vez (pede confirmação)."},
+  {el:".avck",t:"Aprovar em lote",p:"Marque vários cards no quadradinho do canto e use a barra de baixo para aprovar ou descartar os selecionados."}],
  catalogo:[
   {el:".kpis",t:"Catálogo",p:"Cada versão que já rodou fica aqui, mesmo depois de sair do ar, com o último número que teve. Ele se atualiza sozinho a cada CSV novo."},
   {el:".seg:has([data-cf])",t:"Filtrar pela classe",p:"<b>Bom</b>: 2+ vendas dentro do alvo. <b>Mediano</b>: vendeu dentro do corte. <b>Ruim</b>: gastou o corte sem vender, ou ficou acima. O resto está <b>em teste</b>."},
