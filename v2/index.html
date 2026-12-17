@@ -260,6 +260,12 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .dsw{display:inline-block;width:28px;height:14px;border-radius:5px;background:var(--c)}
 @media(max-width:760px){.dv{grid-template-columns:1fr}.dtop{top:0}}
 .campoff{width:100%;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}.auto{color:var(--ok)}.auto.bad{color:var(--bad)}
+.panel.wide{width:min(1120px,100%)}.cmpbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
+.cmpbar .seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}.cmpbar .seg button{padding:6px 12px;font-size:13px;color:var(--m);background:none;border:0;cursor:pointer}.cmpbar .seg button[aria-pressed=true]{background:var(--s2);color:var(--t)}
+.leg{font-size:12.5px;color:var(--d)}.del{background:#f8717133;color:#fecaca;border-radius:3px;text-decoration:line-through;text-decoration-color:#f8717199}.ins{background:#4ade8033;color:#bbf7d0;border-radius:3px}
+.cmp{overflow:auto;flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:start}.cmph{padding:10px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}.cmph small{display:block;color:var(--d);font-size:12px;margin-top:2px}
+.cmpr{display:contents}.cmpt{grid-column:1/-1;padding:12px 18px 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--a);font-weight:600}.cmpc{padding:4px 18px 14px;font-size:14px;line-height:1.65;border-bottom:1px solid var(--line)}.cmpc small{display:none}
+@media(max-width:760px){.cmp{grid-template-columns:1fr}.cmph{display:none}.cmpc small{display:block;font-size:10.5px;color:var(--d);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}}
 .mini{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}.mini>div{display:flex;align-items:center;gap:10px}.mini .mono{font-size:13px}.mini .nums{flex:1}.mini .btn{padding:4px 7px}.mini .btn svg{width:15px;height:15px;margin:0}
 .hip{color:var(--m);font-size:13.5px;line-height:1.5;padding:10px 0 4px}
 @media(max-width:760px){.acch{padding:14px}.acch .at{font-size:17px}.accb .bar{bottom:calc(78px + env(safe-area-inset-bottom))}}
@@ -468,16 +474,40 @@ R.avaliar=()=>{const q=pend();if(!q.length)return`<div class="ph"><div><h1>Avali
  <div class="av"><div class="player">${S.playing?`<iframe src="https://drive.google.com/file/d/${i.video}/preview" allow="autoplay"></iframe>`:`<button class="play" id="play"><span class="pc">${I.play}</span><span style="font-size:12.5px">Toque para assistir</span></button>`}</div>
  <div><div class="vn">${esc(i.nome)}</div><p class="muted" style="font-size:13px;margin-top:3px">Pedido ${esc(p.id)} · por ${esc(p.por)}${p.pedido?` · “${esc(p.pedido)}”`:""}</p>
   <div class="dec"><button class="a" data-d="aprovado">${I.ck}Aprovar</button><button class="j" data-d="ajustar">Ajustar</button><button class="x" data-d="descartado">${I.x}Descartar</button></div>
-  ${p.ref.garimpo?`<div class="refbox"><span class="pill acc">Referência ${esc(p.ref.garimpo)}</span><h4>${esc(Lr.argumento||"")}</h4><dl class="kv"><dt>Mecanismo</dt><dd>${esc((Lr.mecanismo_solucao||{}).descricao||"—")}</dd><dt>Avatar</dt><dd>${esc(Lr.avatar||"—")}</dd></dl><div style="margin-top:12px"><button class="btn sm pri" data-ler="${esc(p.ref.garimpo)}">${I.book}Ler a copy</button></div></div>`:""}
+  ${p.ref.garimpo?`<div class="refbox"><span class="pill acc">Referência ${esc(p.ref.garimpo)}</span><h4>${esc(Lr.argumento||"")}</h4><dl class="kv"><dt>Mecanismo</dt><dd>${esc((Lr.mecanismo_solucao||{}).descricao||"—")}</dd><dt>Avatar</dt><dd>${esc(Lr.avatar||"—")}</dd></dl><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm pri" data-cmp="1">Comparar com a original</button><button class="btn sm" data-ler="${esc(p.ref.garimpo)}">${I.book}Ler a referência</button></div></div>`:""}
   <div class="qlist">${q.map((x,k)=>`<button data-q="${k}" aria-current="${k===S.cur}">${esc(x.i.nome.length>24?"…"+x.i.nome.slice(-22):x.i.nome)}</button>`).join("")}</div></div></div>`};
-A.avaliar=()=>{$("#main").onclick=async e=>{const b=e.target.closest("#play,[data-d],[data-q],[data-ler]");if(!b)return;
+A.avaliar=()=>{$("#main").onclick=async e=>{const b=e.target.closest("#play,[data-d],[data-q],[data-ler],[data-cmp]");if(!b)return;if(b.dataset.cmp){const {p,i}=pend()[S.cur];comparar(p.id,i.nome);return}
  if(b.id==="play"){S.playing=true;render()}else if(b.dataset.q){S.cur=+b.dataset.q;S.playing=false;render()}else if(b.dataset.ler)ler(b.dataset.ler);
  else{const {p,i}=pend()[S.cur];let com="";if(b.dataset.d==="ajustar"){com=prompt("O que ajustar? (uma frase)")||"";if(!com)return}
   b.disabled=true;try{await api("avaliar",p.id,i.nome,b.dataset.d,com);toast(`${i.nome}: ${b.dataset.d}`);S.playing=false;await load()}catch(err){toast("Não salvou: "+err.message,true);b.disabled=false}}}};
 
+/* ---------- COMPARAR: copy nova × original, palavra a palavra (como um diff checker) ---------- */
+const CMP={};
+function diffPal(a,b){const tk=s=>String(s||"").split(/(\s+)/).filter(x=>x!==""),A=tk(a),B=tk(b),nA=A.filter(x=>!/^\s+$/.test(x)),nB=B.filter(x=>!/^\s+$/.test(x)),k=x=>x.toLowerCase().replace(/[.,;:!?¿¡"“”'’«»()\-–—…]/g,"");
+ const n=nA.length,m=nB.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=k(nA[i])===k(nB[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const keepA=new Set(),keepB=new Set();let i=0,j=0;while(i<n&&j<m){if(k(nA[i])===k(nB[j])){keepA.add(i);keepB.add(j);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ const paint=(T,keep,cls)=>{let w=-1;return T.map(t=>{if(/^\s+$/.test(t))return t.replace(/\n/g,"<br>");w++;return keep.has(w)?esc(t):`<span class="${cls}">${esc(t)}</span>`}).join("")};
+ return{a:paint(A,keepA,"del"),b:paint(B,keepB,"ins"),igual:Math.round(100*2*keepA.size/Math.max(1,n+m))}}
+async function comparar(id,nome){S.cmpId=id;S.cmpNome=nome;S.cmpLang=S.cmpLang||"pt";$("#sheet").classList.add("on");$("#panel").classList.add("wide");$("#panel").innerHTML=`<p class="loading">Lendo as duas copies e traduzindo…</p>`;
+ try{const k=id+"|"+nome;if(!CMP[k])CMP[k]=await api("compararCopy",id,nome);drawCmp()}catch(err){$("#panel").innerHTML=`<p class="loading">Não deu certo: ${esc(err.message)}</p>`}}
+function drawCmp(){const d=CMP[S.cmpId+"|"+S.cmpNome];if(!d)return;const pt=S.cmpLang==="pt",O=pt?d.pt.original:d.original,N=pt?d.pt.nova:d.nova,vsl=/^VSL/.test(d.fonte);
+ const txt=x=>[x.hook,x.corpo,x.cta].filter(Boolean).join("\n\n");let rows=[],tot=[];const plain=t=>esc(t||"").replace(/\n/g,"<br>"),dp=(a,b)=>{const r=diffPal(a,b);return r.igual<35?Object.assign(r,{a:plain(a),b:plain(b),reesc:true}):r};
+ if(vsl||(!O.hook&&!O.cta)){const r=dp(txt(O),txt(N));tot.push(r.igual);rows.push(["Texto inteiro",r.a,r.b,r.igual])}
+ else[["hook","Hook (gancho)"],["corpo","Corpo"],["cta","CTA"]].forEach(([f,t])=>{if(!O[f]&&!N[f])return;if(f==="corpo"&&d.corpoIgual){rows.push([t,`<span class="muted">${esc(O[f])}</span>`,`<i>${esc(N[f])}</i> (não muda)`,null]);return}
+  if(!N[f]){rows.push([t,`<span class="del">${esc(O[f])}</span>`,`<i class="muted">${f==="cta"?"Sem CTA":"Vazio"}</i>`,0]);return}
+  const r=dp(O[f],N[f]);tot.push(r.igual);rows.push([t,r.a,r.b,r.igual])});
+ const media=tot.length?Math.round(tot.reduce((a,b)=>a+b,0)/tot.length):null;
+ $("#panel").innerHTML=`<div class="ph2"><h3><small>${esc(S.cmpNome)}</small>Comparar com a original</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div>
+ <div class="cmpbar"><div class="seg"><button data-cl="pt" aria-pressed="${pt}">Português</button><button data-cl="orig" aria-pressed="${!pt}">Idioma de cada uma</button></div>
+  <span class="leg"><span class="del">saiu</span> <span class="ins">entrou</span>${media!=null?` · ${media}% igual`:""}</span></div>
+ <div class="cmp"><div class="cmph"><b>Original</b><small>${esc(d.fonte||"")}${!pt&&d.idioma&&d.idioma!=="pt"?` · ${esc(IDI[d.idioma]||d.idioma)}`:!pt&&d.idioma==="pt"?" · tradução da leitura":""}</small></div><div class="cmph"><b>Nova</b><small>${esc(S.cmpNome)}${!pt?" · italiano":""}</small></div>
+ ${rows.map(([t,a,b,ig])=>`<div class="cmpr"><div class="cmpt">${t}${ig!=null?` <span class="muted">· ${ig}% igual${ig<35?" · texto reescrito, sem marcação (leia lado a lado)":""}</span>`:""}</div><div class="cmpc"><small>Original</small>${a||'<i class="muted">—</i>'}</div><div class="cmpc"><small>Nova</small>${b||'<i class="muted">—</i>'}</div></div>`).join("")}</div>
+ ${pt?`<p class="tip" style="padding:10px 18px">Em português, as duas passam pela mesma tradução automática: palavras trocadas por sinônimo podem aparecer como diferença. Para o texto exato, use “Idioma de cada uma”.</p>`:""}
+ ${d.adaptacao?`<div class="verbox" style="margin:8px 18px 18px"><small>Adaptação ao país</small>${esc(d.adaptacao)}</div>`:""}`;
+ $("#panel").querySelectorAll("[data-cl]").forEach(x=>x.onclick=()=>{S.cmpLang=x.dataset.cl;drawCmp()})}
 /* ---------- LEITURA (folha) ---------- */
 let LT="resumo";const FULL={};
-async function ler(code,copia){S.lcode=code;S.lvar=copia||"";LT="resumo";S.lf="";$("#sheet").classList.add("on");$("#panel").innerHTML=`<p class="loading">Carregando a leitura de ${esc(code)}…</p>`;
+async function ler(code,copia){$("#panel").classList.remove("wide");S.lcode=code;S.lvar=copia||"";LT="resumo";S.lf="";$("#sheet").classList.add("on");$("#panel").innerHTML=`<p class="loading">Carregando a leitura de ${esc(code)}…</p>`;
  try{if(!FULL[code])FULL[code]=await api("getLeitura",code);if(!FULL[code]){$("#panel").innerHTML=`<p class="loading">${esc(code)} ainda não foi lida.</p>`;return}drawSheet()}catch(e){$("#panel").innerHTML=`<p class="loading">Erro: ${esc(e.message)}</p>`}}
 function drawSheet(){const Lr=FULL[S.lcode],m=Lr.mapa||{},e=(Lr.encaixe||{})[S.of],ms=Lr.mecanismo_solucao||{};let body="";
  const vk=(S.lvar.match(/\b(v\d{1,2}|edt)\b/i)||[])[1],vv=vk&&(Lr.variantes||{})[vk.toLowerCase()];
@@ -694,6 +724,7 @@ const GUIA={
   {el:"#abgo",t:"Mandar produzir",p:"Vira um pedido de aberturas: o Codex escreve no idioma, grava as vozes e monta os vídeos com o mesmo corpo."}],
  avaliar:[
   {el:".ph",t:"Avaliar",p:"Os vídeos que o Codex entregou esperam aqui. Se estiver vazio, não tem nada pronto agora.",sempre:true},
+  {el:"[data-cmp]",t:"Comparar com a original",p:"Abre a copy nova ao lado da original (a referência ou o trecho da VSL), bloco por bloco: <b>vermelho riscado</b> é o que saiu, <b>verde</b> é o que entrou. Dá para ver em português ou no idioma de cada uma."},
   {el:".player",t:"Assistir",p:"Toque para ver o vídeo direto do Drive."},
   {el:".dec",t:"Decidir",p:"<b>Aprovar</b> manda para a pasta de aprovados. <b>Ajustar</b> pede uma frase do que mudar. <b>Descartar</b> tira da fila."},
   {el:".refbox",t:"De onde veio",p:"A referência que ele modelou. <b>Ler a copy</b> mostra o texto pintado por cor (dor, desejo, prova…)."},
