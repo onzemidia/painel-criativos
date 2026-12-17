@@ -282,6 +282,10 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .avseg{margin:0 0 10px}.avbar{z-index:20}.avbar .avbb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.avbt{font-weight:600;color:var(--t)!important;font-size:13px!important}
 .avck b{color:#1a1918;font-size:11.5px}
 @media(max-width:760px){.av2{grid-template-columns:1fr;gap:16px}.avl{position:static}.avl .player{width:min(100%,calc(56dvh * 9 / 16));height:auto;aspect-ratio:9/16}.avrow .avc{flex-basis:78vw}.avtit{font-size:19px}}
+.subida .subg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}.subc{border:1px solid var(--line);border-radius:12px;background:var(--side);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.subh{display:flex;justify-content:space-between;gap:8px}.subh b{font-weight:600}.subcomo{font-size:12.5px;color:var(--m);line-height:1.45}
+.subl{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px}.subl li{display:grid;grid-template-columns:1fr;gap:1px;padding:6px 8px;border-radius:8px;background:var(--bg)}.subl .mono{font-size:11.5px;color:var(--a);word-break:break-all}.subt{font-size:12.5px}.subm{display:flex;gap:4px;flex-wrap:wrap}
+.subp{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--d);line-height:1.4}.subp b{color:var(--m);font-weight:600}.subc .btn{align-self:flex-start}
 .mini{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}.mini>div{display:flex;align-items:center;gap:10px}.mini .mono{font-size:13px}.mini .nums{flex:1}.mini .btn{padding:4px 7px}.mini .btn svg{width:15px;height:15px;margin:0}
 .hip{color:var(--m);font-size:13.5px;line-height:1.5;padding:10px 0 4px}
 @media(max-width:760px){.acch{padding:14px}.acch .at{font-size:17px}.accb .bar{bottom:calc(78px + env(safe-area-inset-bottom))}}
@@ -520,18 +524,20 @@ R.avaliar=()=>{const q=pend(),fe=feitos();S.avSel=S.avSel||new Set();S.avDone=S.
   <div class="avmuda"><small>Muda</small>${inf.muda.map(mk).join(" ")}</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm pri" data-cmp="1">Comparar com a original</button>${p.ref.garimpo?`<button class="btn sm" data-ler="${esc(p.ref.garimpo)}">${I.book}Referência</button>`:""}</div></aside>
  <div class="avr">${grupos.map(([k,t,d,nv,xs])=>`<section class="avg"><div class="avgh"><div><h3>${t} <span class="muted">· ${xs.length}</span></h3><p>${d}</p></div><button class="btn sm" data-lote="${k}">Marcar os ${xs.length}</button></div>${row(xs)}</section>`).join("")||`<p class="empty">Nenhum vídeo esperando.</p>`}
+  ${(()=>{const ap=fe.filter(x=>x.i.decisao==="aprovado"&&!x.i.noAr);return ap.length?subidaHtml(ap,false):q.length?subidaHtml(q,true):""})()}
   ${fe.length?`<section class="avg avdone"><div class="avgh"><div><h3>Já avaliados</h3><p>${esc(cur[2])}</p></div></div><div class="seg avseg">${dk.map(([k,t,,xs])=>`<button data-avdone="${k}" aria-pressed="${k===cur[0]}">${t} · ${xs.length}</button>`).join("")}</div>${cur[3].length?row(cur[3]):`<p class="muted" style="padding:8px 2px;font-size:13px">Nenhum.</p>`}</section>`:""}</div></div>
  ${q.length?`<div class="bar avbar">${S.avSel.size?`<p><b>${S.avSel.size}</b> ${S.avSel.size===1?"selecionado":"selecionados"}</p><div class="avbb"><button class="btn sm" data-selno="1" aria-label="Limpar seleção">${I.x}</button><button class="btn sm" data-selx="descartado">Descartar</button><button class="btn sm pri" data-selx="aprovado">Aprovar ${S.avSel.size}</button></div>`
   :dec?`<p>Este vídeo já foi avaliado</p><div class="avbb"></div>`:`<p class="avbt">${esc(inf.tit.length>34?inf.tit.slice(0,32)+"…":inf.tit)}</p><div class="avbb"><button class="btn sm" data-d="ajustar">Ajustar</button><button class="btn sm" data-d="descartado">Descartar</button><button class="btn sm pri" data-d="aprovado">${I.ck}Aprovar</button></div>`}</div>`:""}`};
 async function avLote(lista,dec){if(!lista.length)return;if(!await confirmar(`${dec==="aprovado"?"Aprovar":"Descartar"} ${lista.length} ${lista.length===1?"vídeo":"vídeos"}?`,lista.slice(0,8).map(x=>`• ${esc(avInfo(x.p,x.i).tit)} <span class="mono" style="font-size:11px">${esc(x.i.nome)}</span>`).join("<br>")+(lista.length>8?`<br>… e mais ${lista.length-8}`:""),dec==="aprovado"?"Aprovar":"Descartar"))return;
  let ok=0;for(const x of lista){toast(`${dec==="aprovado"?"Aprovando":"Descartando"} ${ok+1} de ${lista.length}…`);try{await api("avaliar",x.p.id,x.i.nome,dec,"");ok++}catch(err){toast(`Parou em ${x.i.nome}: ${err.message}`,true);break}}
  S.avSel=new Set();S.playing=false;S.avDone=dec;toast(`${ok} ${ok===1?"vídeo":"vídeos"}: ${dec}`);await load()}
-A.avaliar=()=>{$("#main").onclick=async e=>{const b=e.target.closest("#play,[data-d],[data-foco],[data-ler],[data-cmp],[data-avsel],[data-lote],[data-selx],[data-selno],[data-avdone],[data-noar]");if(!b)return;
+A.avaliar=()=>{$("#main").onclick=async e=>{const b=e.target.closest("#play,[data-d],[data-foco],[data-ler],[data-cmp],[data-avsel],[data-lote],[data-selx],[data-selno],[data-avdone],[data-noar],[data-copiar]");if(!b)return;
  const all=[...pend(),...feitos()],byK=k=>all.find(x=>avKey(x)===k);
  if(b.dataset.avsel){e.stopPropagation();const k=b.dataset.avsel;S.avSel.has(k)?S.avSel.delete(k):S.avSel.add(k);render();return}
  if(b.dataset.noar){e.stopPropagation();const x=byK(b.dataset.noar);b.disabled=true;try{await api("marcarNoAr",x.p.id,x.i.nome);toast("Marcado como no ar");await load()}catch(err){toast("Não salvou: "+err.message,true);b.disabled=false}return}
  if(b.dataset.lote){pend().filter(x=>avInfo(x.p,x.i).g===b.dataset.lote).forEach(x=>S.avSel.add(avKey(x)));render();return}
  if(b.dataset.avdone){S.avDone=b.dataset.avdone;render();return}
+ if(b.dataset.copiar){const fe2=feitos().filter(x=>x.i.decisao==="aprovado"&&!x.i.noAr),cs=subida(fe2.length?fe2:pend()),c=cs[+b.dataset.copiar];const ns=c.ads.flatMap(a=>a.xs.map(x=>x.i.nome));try{await navigator.clipboard.writeText(ns.join("\n"));toast(`${ns.length} nomes copiados`)}catch(_){toast("Não consegui copiar",true)}return}
  if(b.dataset.selno){S.avSel=new Set();render();return}
  if(b.dataset.selx){avLote(pend().filter(x=>S.avSel.has(avKey(x))),b.dataset.selx);return}
  if(b.dataset.cmp){const x=byK(S.avFoco);if(x)comparar(x.p.id,x.i.nome);return}
@@ -541,6 +547,29 @@ A.avaliar=()=>{$("#main").onclick=async e=>{const b=e.target.closest("#play,[dat
  if(b.dataset.d){const x=byK(S.avFoco);if(!x)return;let com="";if(b.dataset.d==="ajustar"){com=prompt("O que ajustar? (uma frase)")||"";if(!com)return}
   b.disabled=true;try{await api("avaliar",x.p.id,x.i.nome,b.dataset.d,com);toast(`${avInfo(x.p,x.i).tit}: ${b.dataset.d}`);const nx=pend().filter(y=>avKey(y)!==S.avFoco)[0];S.avFoco=nx?avKey(nx):S.avFoco;S.playing=false;await load()}catch(err){toast("Não salvou: "+err.message,true);b.disabled=false}}}};
 
+/* ---------- SUGESTÃO DE SUBIDA: monta as campanhas a partir dos aprovados (régua 16/12 + Renan + Andromeda) ---------- */
+function subida(lista){const NR=/^([A-Z]{2}\d{2})_([A-Z]{3})_AV(\d{2})_[HG](\d{2,3})-B(\d{2,3})-C(\d{2,3})_V(\d{1,2})$/i;
+ const it=lista.map(x=>{const m=NR.exec(x.i.nome)||[],inf=avInfo(x.p,x.i),ch=m[0]?`${m[2]}_AV${m[3]}_H${m[4]}-B${m[5]}-C${m[6]}`:"",f=fichaDe(ch,x.p.ref.garimpo)||{};return Object.assign({},x,{inf,B:m[5]||x.i.nome,est:m[2]||"",niv:f.nivel||""})});
+ const abs=it.filter(x=>x.inf.g==="ab"),porB={};it.filter(x=>x.inf.g!=="ab").forEach(x=>(porB[x.B]=porB[x.B]||[]).push(x));
+ const pref={teste:0,otim:1,hook:2},nivOrd=["Consciente do problema","Consciente da solução","Consciente do produto","Consciente da oferta"];
+ // 1 anúncio por mensagem (corpo B); as variações aprovadas dessa mensagem entram como mídias do mesmo anúncio (até 10)
+ const ads=[];Object.entries(porB).forEach(([B,xs])=>{xs.sort((a,b)=>(pref[a.inf.g]??3)-(pref[b.inf.g]??3));for(let i=0;i<xs.length;i+=10){const m=xs.slice(i,i+10);ads.push({B,xs:m,rep:m[0],niv:m.map(x=>x.niv).find(Boolean)||""})}});
+ ads.sort((a,b)=>((nivOrd.indexOf(a.niv)+5)%5)-((nivOrd.indexOf(b.niv)+5)%5));
+ const camps=[];for(let i=0;i<ads.length;i+=10){camps.push({t:ads.length>10?`Time da semana ${camps.length+1}`:"Time da semana",ads:ads.slice(i,i+10),
+  como:"1 campanha CBO, 1 conjunto com público aberto (Advantage+), objetivo e evento de compra. Cada mensagem é 1 anúncio; as variações aprovadas dela entram como várias mídias desse anúncio.",
+  porque:[["Régua 16/12","1 campanha, 1 conjunto, ideias bem diferentes; julga-se a campanha pela faixa."],["Renan","5 a 10 anúncios bem diferentes por campanha, cada um com várias mídias; uma campanha nova por semana."],["Andromeda","Versões da mesma mensagem como anúncios separados disputariam entre si."]]})}
+ if(abs.length){const ativa=campanhas().filter(c=>c.ativo).map(c=>c.nome);camps.push({t:"A/B (junto do original)",ads:abs.map(x=>({B:x.B,xs:[x],rep:x,niv:x.niv})),
+  como:`Entra como anúncio separado na mesma campanha em que o original está rodando${ativa.length?` (${ativa.join(" ou ")})`:""}, com o mesmo lance.`,
+  porque:[["Nosso","A/B do CTA (16/12): mesmo vídeo, só o CTA muda; precisa disputar o mesmo leilão que o original."]]})}
+ return camps}
+function subidaHtml(lista,previa){const cs=subida(lista);if(!cs.length)return"";const hoje=new Date(),sx=new Date(hoje);sx.setDate(hoje.getDate()+((5-hoje.getDay()+7)%7||(hoje.getHours()<18?0:7)));
+ const mk=m=>tg(m,/^H\d/.test(m)?"cod":/CTA/.test(m)?"cta":/Mensagem nova/.test(m)?"tipoT":"mud");
+ return`<section class="avg subida"><div class="avgh"><div><h3>Sugestão de subida ${previa?`<span class="pill warn">prévia</span>`:""}</h3><p>${previa?`Ninguém aprovado ainda: prévia com os ${lista.length} que faltam avaliar.`:`Com os ${lista.length} aprovados que ainda não estão no ar.`} Subir na <b>sexta ${String(sx.getDate()).padStart(2,"0")}/${String(sx.getMonth()+1).padStart(2,"0")}, depois das 18h</b>, e não mexer por 3 dias.</p></div></div>
+ <div class="subg">${cs.map((c,k)=>`<div class="subc"><div class="subh"><b>${k+1}. ${esc(c.t)}</b><span class="muted">${c.ads.length} ${c.ads.length===1?"anúncio":"anúncios"} · ${c.ads.reduce((s,a)=>s+a.xs.length,0)} vídeos</span></div><p class="subcomo">${esc(c.como)}</p>
+  <ol class="subl">${c.ads.map(a=>`<li><span class="subt">${esc(a.rep.inf.tit.replace(/^Abertura nova H\d+$/,"Campeão (corpo B"+a.B+")").slice(0,60))}</span><span class="subm">${a.niv?tg(a.niv.replace("Consciente d","Consc. d"),"ang"):""}${tg(a.xs.length+(a.xs.length===1?" mídia":" mídias"),"mud")}</span><span class="mono">${a.xs.map(x=>esc(x.i.nome)).join("<br>")}</span></li>`).join("")}</ol>
+  <div class="subp">${c.porque.map(([q,w])=>`<span><b>${esc(q)}:</b> ${esc(w)}</span>`).join("")}</div>
+  <button class="btn sm" data-copiar="${k}">Copiar os nomes</button></div>`).join("")}</div>
+ <p class="tip" style="padding:6px 2px 0">Orçamento e lance seguem a régua: o lance começa alto e desce ~10% a cada 3 dias quando houver 3+ vendas com custo abaixo dele; teto da fase de dados R$ 1.000–1.500. O Renan não desliga anúncio; a nossa régua tira o que gastar ${brl(OF().cpa_equilibrio||128)} sem venda.</p></section>`}
 /* ---------- COMPARAR: copy nova × original, palavra a palavra (como um diff checker) ---------- */
 const CMP={};
 function diffPal(a,b){const tk=s=>String(s||"").split(/(\s+)/).filter(x=>x!==""),A=tk(a),B=tk(b),nA=A.filter(x=>!/^\s+$/.test(x)),nB=B.filter(x=>!/^\s+$/.test(x)),k=x=>x.toLowerCase().replace(/[.,;:!?¿¡"“”'’«»()\-–—…]/g,"");
@@ -788,6 +817,7 @@ const GUIA={
   {el:".avg",t:"Grupos em fileira",p:"<b>Só o hook muda</b>, <b>A/B</b>, <b>Otimização</b> e <b>Teste</b>, um embaixo do outro. Cada fileira rola para o lado. Toque num card para colocá-lo em destaque."},
   {el:".avck",t:"Selecionar vários",p:"Marque o quadradinho dos cards (eles ganham número na ordem). <b>Marcar os N</b> no título do grupo seleciona o grupo inteiro."},
   {el:".avbar",t:"Barra de decisão",p:"Sem nada marcado, ela decide o vídeo em destaque: <b>Aprovar</b>, <b>Ajustar</b> (pede uma frase) ou <b>Descartar</b>. Com cards marcados, aprova ou descarta todos de uma vez (pede confirmação)."},
+  {el:".subida",t:"Sugestão de subida",p:"O painel monta as campanhas com os aprovados que ainda não estão no ar: 1 anúncio por mensagem (as variações aprovadas viram mídias dele), até 10 anúncios por campanha, e o A/B junto do original. Mostra a sexta da subida e de onde vem cada regra (régua, Renan, Andromeda). <b>Copiar os nomes</b> ajuda a achar os vídeos no Gerenciador."},
   {el:".avdone",t:"Já avaliados",p:"Depois de decidir, o vídeo desce para cá: Aprovados (foram para a pasta “4 aprovados”), Para ajustar e Descartados. Quando subir na Meta, toque em <b>Subiu na Meta</b>."}],
  catalogo:[
   {el:".kpis",t:"Catálogo",p:"Cada versão que já rodou fica aqui, mesmo depois de sair do ar, com o último número que teve. Ele se atualiza sozinho a cada CSV novo."},
