@@ -269,7 +269,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .dcnt{float:right;font-size:12.5px;font-weight:600}.rmc{color:#f87171}.adc{color:#4ade80}
 .dsec{grid-column:1/-1;padding:14px 16px 6px;font:600 11.5px/1.4 inherit;text-transform:uppercase;letter-spacing:.06em;color:var(--a)}
 .dn{color:#6b7280;text-align:right;padding:5px 10px 5px 0;font-size:12px;user-select:none;border-right:1px solid #ffffff14}.dt{padding:5px 14px 5px 12px;word-break:break-word;margin-bottom:2px}
-.dt.rm{background:#3a1d20}.dn.rm{background:#45222699;color:#fca5a5}.dt.ad{background:#13332a}.dn.ad{background:#173d3199;color:#86efac}
+.dn.rm{color:#f87171;box-shadow:inset -2px 0 #f87171}.dn.ad{color:#4ade80;box-shadow:inset -2px 0 #4ade80}.dt{border-bottom:1px solid #ffffff0d}
 .dt.gap,.dn.gap{background:repeating-linear-gradient(135deg,transparent 0 5px,#ffffff0a 5px 10px)}
 .dfx .del{background:#8f2d33;color:#fff;text-decoration:none;border-radius:2px;padding:0 1px}.dfx .ins{background:#1d7a55;color:#fff;border-radius:2px;padding:0 1px}
 @media(max-width:760px){.cmp.dfx{grid-template-columns:30px minmax(0,1fr) 30px minmax(0,1fr);font-size:12px}.dfx .dh{padding:8px}.dcnt{float:none;display:block}}
@@ -650,7 +650,7 @@ const CMP={};
 function diffPal(a,b){const tk=s=>String(s||"").split(/(\s+)/).filter(x=>x!==""),A=tk(a),B=tk(b),nA=A.filter(x=>!/^\s+$/.test(x)),nB=B.filter(x=>!/^\s+$/.test(x)),k=x=>x.toLowerCase().replace(/[.,;:!?¿¡"“”'’«»()\-–—…]/g,"");
  const n=nA.length,m=nB.length,L=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=k(nA[i])===k(nB[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
  const keepA=new Set(),keepB=new Set();let i=0,j=0;while(i<n&&j<m){if(k(nA[i])===k(nB[j])){keepA.add(i);keepB.add(j);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
- const paint=(T,keep,cls)=>{let w=-1;return T.map(t=>{if(/^\s+$/.test(t))return t.replace(/\n/g,"<br>");w++;return keep.has(w)?esc(t):`<span class="${cls}">${esc(t)}</span>`}).join("")};
+ const paint=(T,keep,cls)=>{let w=-1;return T.map(t=>{if(/^\s+$/.test(t))return t.replace(/\n/g,"<br><br>");w++;return keep.has(w)?esc(t):`<span class="${cls}">${esc(t)}</span>`}).join("")};
  return{a:paint(A,keepA,"del"),b:paint(B,keepB,"ins"),igual:Math.round(100*2*keepA.size/Math.max(1,n+m))}}
 const corpoTrav=it=>`<div class="cps"><small>Corpo</small><div><div class="cpx pt" style="font-style:normal;font-size:11.5px;letter-spacing:.02em">🔒 ${esc(it.corpo)} · não muda</div>${it.corpoTexto?`<details class="cpm cpb"><summary><span class="cpx pt">${esc(it.corpoTexto.replace(/\s+/g," ").slice(0,150))}… <u>ver o corpo inteiro</u></span></summary><div class="cpx pt" style="margin-top:6px">${esc(it.corpoTexto)}</div>${it.pt.corpoTexto?`<div class="cpx pt" style="margin-top:8px;opacity:.75;font-size:12px">${esc(it.pt.corpoTexto)}</div>`:""}</details>`:""}</div></div>`;
 function edForm(it,emIt,attr){const o=OF(),idi=IDI[o.idioma]||o.idioma||"idioma",v=k=>emIt?it[k]:(it.pt[k]||it[k]),f=(k,t)=>`<div class="cps"><small>${t}</small><div><textarea data-${attr}="${k}">${esc(v(k))}</textarea>${emIt&&it.pt[k]?`<div class="cpx pt">${esc(it.pt[k])}</div>`:""}</div></div>`;
@@ -683,18 +683,24 @@ function alinhaPar(P,Q){const k=x=>x.toLowerCase().replace(/[.,;:!?¿¡"“”'�
  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=Math.max(D[i+1][j],D[i][j+1],S2[i][j]>=.3?D[i+1][j+1]+S2[i][j]:-1);
  const out=[];let i=0,j=0,par=0;while(i<n&&j<m){if(S2[i][j]>=.3&&Math.abs(D[i][j]-(D[i+1][j+1]+S2[i][j]))<1e-9){out.push([i,j,S2[i][j]]);i++;j++;par++}else if(D[i+1][j]>=D[i][j+1])out.push([i++,null,0]);else out.push([null,j++,0])}
  while(i<n)out.push([i++,null,0]);while(j<m)out.push([null,j++,0]);
- if(!par&&n&&m){const r=[];for(let x=0;x<Math.max(n,m);x++)r.push([x<n?x:null,x<m?x:null,.1]);return r}return out}
+ if(!par&&n&&m){const r=[];for(let x=0;x<Math.max(n,m);x++)r.push({a:x<n?[x]:[],b:x<m?[x]:[],s:.1});return r}
+ const G=out.map(([x,y,v])=>({a:x!=null?[x]:[],b:y!=null?[y]:[],s:v})),W=(ids,arr)=>ids.flatMap(t=>arr[t]),sg=g=>sim(W(g.a,PW),W(g.b,QW));
+ for(let mud=true;mud;){mud=false;for(let t=0;t<G.length;t++){const g=G[t];if(g.a.length&&g.b.length)continue;
+  for(const v of [t-1,t+1]){const h=G[v];if(!h||!h.a.length||!h.b.length)continue;const tent={a:h.a.concat(g.a).sort((x,y)=>x-y),b:h.b.concat(g.b).sort((x,y)=>x-y)};
+   const ns=sg(tent);if(ns>h.s+.02){h.a=tent.a;h.b=tent.b;h.s=ns;G.splice(t,1);mud=true;break}}if(mud)break}}
+ return G}
 function drawCmp(){const d=CMP[S.cmpId+"|"+S.cmpNome];if(!d)return;const pt=S.cmpLang==="pt",O=pt?d.pt.original:d.original,N=pt?d.pt.nova:d.nova,vsl=/^VSL/.test(d.fonte);
  const txt=x=>[x.hook,x.corpo,x.cta].filter(Boolean).join("\n\n"),paras=t=>String(t||"").split(/\n+/).map(x=>x.trim()).filter(Boolean),nw=t=>String(t||"").split(/\s+/).filter(Boolean).length;
- let ln=0,rn=0,rem=0,add=0,tot=[],html="";
+ let ln=0,rn=0,rem=0,add=0,tot=[],html="";const plainP=t=>esc(t).replace(/\n/g,"<br><br>");
  const cell=(n,t,cls)=>`<div class="dn ${cls}">${n??""}</div><div class="dt ${cls}">${t}</div>`;
  const secao=(titulo,a,b,fixo)=>{const P=paras(a),Q=paras(b);if(!P.length&&!Q.length)return;let rows="",ig=0,pesos=0;
   if(fixo){P.forEach(x=>{rows+=cell(++ln,`<span class="muted">${esc(x)}</span>`,"")+cell(++rn,`<i class="muted">${esc(b)} (não muda)</i>`,"")});html+=`<div class="dsec">${titulo} <span class="muted">· não muda</span></div>`+rows;return}
-  alinhaPar(P,Q).forEach(([x,y,sm])=>{const A=x!=null?P[x]:null,B=y!=null?Q[y]:null;
-   if(A!=null&&B!=null){const igual=A.trim()===B.trim();if(igual){rows+=cell(++ln,esc(A),"")+cell(++rn,esc(B),"");ig+=nw(A)*2;pesos+=nw(A)*2;return}
-    if(sm>=.35){const r=diffPal(A,B);rem+=(r.a.match(/class="del"/g)||[]).length;add+=(r.b.match(/class="ins"/g)||[]).length;ig+=r.igual/100*(nw(A)+nw(B));pesos+=nw(A)+nw(B);rows+=cell(++ln,r.a,"rm")+cell(++rn,r.b,"ad")}
-    else{rem+=nw(A);add+=nw(B);pesos+=nw(A)+nw(B);rows+=cell(++ln,esc(A),"rm")+cell(++rn,esc(B),"ad")}return}
-   if(A!=null){rem+=nw(A);pesos+=nw(A);rows+=cell(++ln,esc(A),"rm")+cell(null,"","gap")}else{add+=nw(B);pesos+=nw(B);rows+=cell(null,"","gap")+cell(++rn,esc(B),"ad")}});
+  alinhaPar(P,Q).forEach(g=>{const A=g.a.length?g.a.map(x=>P[x]).join("\n"):null,B=g.b.length?g.b.map(y=>Q[y]).join("\n"):null,sm=g.s,nl=k=>k.length?(k.length>1?`${k[0]+ln+1}–${k[k.length-1]+ln+1}`:k[0]+ln+1):null;
+   const la=g.a.length,lb=g.b.length,numA=la?(la>1?`${ln+1}–${ln+la}`:ln+1):null,numB=lb?(lb>1?`${rn+1}–${rn+lb}`:rn+1):null;ln+=la;rn+=lb;
+   if(A!=null&&B!=null){if(A.trim()===B.trim()){rows+=cell(numA,plainP(A),"")+cell(numB,plainP(B),"");ig+=nw(A)*2;pesos+=nw(A)*2;return}
+    if(sm>=.35){const r=diffPal(A,B);rem+=(r.a.match(/class="del"/g)||[]).length;add+=(r.b.match(/class="ins"/g)||[]).length;ig+=r.igual/100*(nw(A)+nw(B));pesos+=nw(A)+nw(B);rows+=cell(numA,r.a,"rm")+cell(numB,r.b,"ad")}
+    else{rem+=nw(A);add+=nw(B);pesos+=nw(A)+nw(B);rows+=cell(numA,`<span class="del">${plainP(A)}</span>`,"rm")+cell(numB,`<span class="ins">${plainP(B)}</span>`,"ad")}return}
+   if(A!=null){rem+=nw(A);pesos+=nw(A);rows+=cell(numA,`<span class="del">${plainP(A)}</span>`,"rm")+cell(null,"","gap")}else{add+=nw(B);pesos+=nw(B);rows+=cell(null,"","gap")+cell(numB,`<span class="ins">${plainP(B)}</span>`,"ad")}});
   const pc=pesos?Math.round(100*ig/pesos):0;tot.push(pc);html+=`<div class="dsec">${titulo} <span class="muted">· ${pc}% igual</span></div>`+rows};
  if(vsl||(!O.hook&&!O.cta))secao("Texto inteiro",txt(O),txt(N));
  else[["hook","Hook (gancho)"],["corpo","Corpo"],["cta","CTA"]].forEach(([f,t])=>{if(!O[f]&&!N[f])return;if(f==="corpo"&&d.corpoIgual){secao(t,O[f],N[f],true);return}
