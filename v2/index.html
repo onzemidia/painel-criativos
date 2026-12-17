@@ -347,9 +347,16 @@ function confirmar(t,p,ok){$("#mbox").innerHTML=`<h3>${esc(t)}</h3><p>${p}</p><d
 /* ---------- estado ---------- */
 const S={acc:(()=>{try{return JSON.parse(localStorage["v2.acc"]||"{}")}catch(e){return{}}})(),resto:false,role:localStorage["v2.role"]||"TM",of:localStorage["v2.of"]||"DB01",cap:+localStorage["v2.cap"]||10,off:{},open:{},rk:"g",ref:"cabem",q:"",cur:0,playing:false,lf:"",
  st:null,met:null,v2:null,at:0,ab:{},abSel:null,tr:{},cat:{},catAll:false,cf:"todas",sau:{}};
-async function load(){S.busy=true;if(S.st)nav();try{const [st,met,v2]=await Promise.all([api("getState"),api("getMetricas").catch(e=>({erro:String(e)})),api("getV2")]);S.st=st;S.rot={};for(const k in CMP)delete CMP[k];S.met=met;S.v2=v2;S.at=Date.now();S.busy=false;S.cached=false;if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];try{localStorage["v2.cache"]=JSON.stringify({st,met,v2,at:S.at})}catch(_){}render();syncCat()}
+async function load(force){S.busy=true;if(S.st)nav();try{const f=force===true,[st,met,v2]=await Promise.all([api("getState",f),api("getMetricas",f).catch(e=>({erro:String(e)})),api("getV2",f)]);
+ // só descarta o que mudou: roteiros e comparações de pedidos cujo status ou decisões mudaram
+ const sig=p=>p.status+"|"+JSON.stringify(p.copy||[])+"|"+(p.itens||[]).map(i=>i.nome+(i.decisao||"")).join(","),antes=Object.fromEntries(((S.st||{}).pedidos||[]).map(p=>[p.id,sig(p)]));
+ (st.pedidos||[]).forEach(p=>{if(antes[p.id]!==sig(p)||f){delete S.rot[p.id];for(const k in CMP)if(k.indexOf(p.id+"|")===0)delete CMP[k]}});S.st=st;S.met=met;S.v2=v2;S.at=Date.now();S.busy=false;S.cached=false;if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];try{localStorage["v2.cache"]=JSON.stringify({st,met,v2,at:S.at})}catch(_){}render();syncCat();setTimeout(preCarga,400)}
  catch(e){S.busy=false;if(S.st){nav();toast("Não consegui atualizar: "+(e.message||e),true);return}$("#main").innerHTML=`<div class="page"><div class="loading"><h3>Não consegui ler o Drive</h3><p>${esc(e.message||e)}</p><button class="btn" onclick="load()">Tentar de novo</button></div></div>`}}
 const OF=()=>S.v2.ofertas[S.of]||{};
+let PRE=false;async function preCarga(){if(PRE||!S.st)return;PRE=true;try{
+ for(const p of (S.st.pedidos||[]).filter(p=>!p.erro&&p.status==="copy-para-revisar"))if(!S.rot[p.id])await cpLoad(p.id);
+ const q=pend().slice(0,4);for(const x of q){const k=x.p.id+"|"+x.i.nome;if(!CMP[k]){try{CMP[k]=await api("compararCopy",x.p.id,x.i.nome)}catch(_){}}}
+}finally{PRE=false}}
 const LEI=()=>S.v2.leituras||{};
 const M=()=>S.met&&!S.met.erro?S.met:null;
 function syncTxt(){const y=(M()||{}).sync||{},on=(y.meta&&!y.meta.off)||(y.kiwify&&!y.kiwify.off);if(!on)return"";const mn=y.at?Math.round((Date.now()-new Date(y.at))/6e4):null,err=[y.meta&&y.meta.ok===false?"Meta: "+y.meta.erro:"",y.kiwify&&y.kiwify.ok===false?"Kiwify: "+y.kiwify.erro:""].filter(Boolean);
@@ -408,7 +415,7 @@ function nav(){const r=route(),n={avaliar:pend().length,copy:cpPend().length};co
  const mn=Math.round((Date.now()-S.at)/60000);const sh=S.busy?`<span class="spin"></span>Atualizando com o Drive…`:`Atualizado ${mn<1?"agora":mn<120?`há ${mn} min`:`há ${Math.round(mn/60)} h`} · <button class="resync">Atualizar</button>`;$("#sync").innerHTML=sh;$("#sync2").innerHTML=sh}
 function render(){if(!S.st)return;nav();const r=route();$("#main").innerHTML=`<div class="page">${(R[r]||R.semana)()}</div>`;(A[r]||(()=>{}))();guiaPos(r)}
 addEventListener("hashchange",()=>{render();$("#main").scrollTop=0});
-document.addEventListener("click",async e=>{const cn=e.target.closest&&e.target.closest("[data-cpnomes]");if(cn){e.stopPropagation();try{await navigator.clipboard.writeText(cn.dataset.cpnomes);toast("Nomes copiados. Cole na busca do Gerenciador e pause.")}catch(_){toast("Não consegui copiar",true)}return}if(e.target.classList&&e.target.classList.contains("resync")){const y=(M()||{}).sync||{};if((y.meta&&!y.meta.off)||(y.kiwify&&!y.kiwify.off)){S.busy=true;nav();try{await api("sincronizar","painel")}catch(_){}}load()}});
+document.addEventListener("click",async e=>{const cn=e.target.closest&&e.target.closest("[data-cpnomes]");if(cn){e.stopPropagation();try{await navigator.clipboard.writeText(cn.dataset.cpnomes);toast("Nomes copiados. Cole na busca do Gerenciador e pause.")}catch(_){toast("Não consegui copiar",true)}return}if(e.target.classList&&e.target.classList.contains("resync")){const y=(M()||{}).sync||{};if((y.meta&&!y.meta.off)||(y.kiwify&&!y.kiwify.off)){S.busy=true;nav();try{await api("sincronizar","painel")}catch(_){}}load(true)}});
 const R={},A={};
 
 /* ---------- SEMANA ---------- */
@@ -505,7 +512,7 @@ A.aberturas=()=>{const {sel}=abCopia(),d=S.ab[sel];if(!d)return;
 const cpRev=()=>(S.st?S.st.pedidos:[]).filter(p=>!p.erro&&p.status==="copy-para-revisar");
 const cpPend=()=>cpRev().flatMap(p=>{const d=Object.fromEntries((p.copy||[]).map(c=>[c.nome.toUpperCase(),c.decisao])),pl=p.plano||[],volta=pl.length&&pl.every(n=>d[n.toUpperCase()]);return pl.filter(n=>!d[n.toUpperCase()]||(volta&&d[n.toUpperCase()]==="ajustar")).map(n=>({p,n}))});
 S.rot=S.rot||{};
-async function cpLoad(id,force){if((S.rot[id]&&!force)||S.rot["_"+id])return;S.rot["_"+id]=1;try{S.rot[id]=await api("getRoteiros",id)}catch(e){S.rot[id]={erro:e.message||String(e),itens:[]}}finally{delete S.rot["_"+id];if(route()==="copy")render()}}
+async function cpLoad(id,force){if((S.rot[id]&&!force)||S.rot["_"+id])return;S.rot["_"+id]=1;try{S.rot[id]=await api("getRoteiros",id)}catch(e){S.rot[id]={erro:e.message||String(e),itens:[]}}finally{delete S.rot["_"+id];if(route()==="copy"&&!S.cpEdit)render()}}
 R.copy=()=>{const rev=cpRev(),esp=(S.st.pedidos||[]).filter(p=>!p.erro&&(p.status==="rascunho"||p.status==="copy-ajustar")),prod=(S.st.pedidos||[]).filter(p=>!p.erro&&p.status==="copy-aprovada"),o=OF(),idi=IDI[o.idioma]||o.idioma||"idioma",np=cpPend().length;
  const DL={aprovada:["Aprovada","ok"],ajustar:["Ajustar","warn"],descartada:["Descartada","bad"]};
  const sec=(t,x,pt,igual)=>`<div class="cps"><small>${t}</small><div>${igual?`<div class="cpx pt">${esc(x)} · não muda</div>`:x?`<div class="cpx">${esc(x)}</div>${pt&&pt.trim().toLowerCase()!==x.trim().toLowerCase()?`<div class="cpx pt">${esc(pt)}</div>`:""}`:`<div class="cpx pt">${t==="CTA"?"Sem CTA":"Vazio"}</div>`}</div></div>`;
@@ -577,7 +584,7 @@ R.avaliar=()=>{const q=pend(),fe=feitos();S.avSel=S.avSel||new Set();S.avDone=S.
   ${(()=>{const ap=fe.filter(x=>x.i.decisao==="aprovado"&&!x.i.noAr);return ap.length?subidaHtml(ap,false):q.length?subidaHtml(q,true):""})()}
   ${fe.length?`<section class="avg avdone"><div class="avgh"><div><h3>Já avaliados</h3><p>${esc(cur[2])}</p></div></div><div class="seg avseg">${dk.map(([k,t,,xs])=>`<button data-avdone="${k}" aria-pressed="${k===cur[0]}">${t} · ${xs.length}</button>`).join("")}</div>${cur[3].length?row(cur[3]):`<p class="muted" style="padding:8px 2px;font-size:13px">Nenhum.</p>`}</section>`:""}</div></div>
  ${q.length?`<div class="bar avbar">${S.avSel.size?`<p><b>${S.avSel.size}</b> ${S.avSel.size===1?"selecionado":"selecionados"}</p><div class="avbb"><button class="btn sm" data-selno="1" aria-label="Limpar seleção">${I.x}</button><button class="btn sm" data-selx="descartado">Descartar</button><button class="btn sm pri" data-selx="aprovado">Aprovar ${S.avSel.size}</button></div>`
-  :dec?`<p>Este vídeo já foi avaliado</p><div class="avbb"><button class="btn sm" data-cmp="1">Ver copy</button></div>`:`<p class="avbt">${esc(inf.tit.length>34?inf.tit.slice(0,32)+"…":inf.tit)}</p><div class="avbb"><span class="kbh">A aprova · D descarta · J ajusta · ← → próximo</span><button class="btn sm" data-cmp="1" title="Atalho: C">Ver copy</button><button class="btn sm" data-d="ajustar" title="Atalho: J">Ajustar</button><button class="btn sm" data-d="descartado" title="Atalho: D">Descartar</button><button class="btn sm pri" data-d="aprovado" title="Atalho: A">${I.ck}Aprovar</button></div>`}</div>`:""}`};
+  :dec?`<p>Este vídeo já foi avaliado</p><div class="avbb"><button class="btn sm" data-cmp="1">Ver copy</button></div>`:`<p class="avbt">${esc(inf.tit.length>34?inf.tit.slice(0,32)+"…":inf.tit)}</p><div class="avbb"><span class="kbh">A aprova · D descarta · J ajusta · ← → próximo</span><button class="btn sm" data-cmp="1" aria-keyshortcuts="C">Ver copy</button><button class="btn sm" data-d="ajustar" aria-keyshortcuts="J">Ajustar</button><button class="btn sm" data-d="descartado" aria-keyshortcuts="D">Descartar</button><button class="btn sm pri" data-d="aprovado" aria-keyshortcuts="A">${I.ck}Aprovar</button></div>`}</div>`:""}`};
 async function avLote(lista,dec){if(!lista.length)return;if(!await confirmar(`${dec==="aprovado"?"Aprovar":"Descartar"} ${lista.length} ${lista.length===1?"vídeo":"vídeos"}?`,lista.slice(0,8).map(x=>`• ${esc(avInfo(x.p,x.i).tit)} <span class="mono" style="font-size:11px">${esc(x.i.nome)}</span>`).join("<br>")+(lista.length>8?`<br>… e mais ${lista.length-8}`:""),dec==="aprovado"?"Aprovar":"Descartar"))return;
  let ok=0;for(const x of lista){toast(`${dec==="aprovado"?"Aprovando":"Descartando"} ${ok+1} de ${lista.length}…`);try{await api("avaliar",x.p.id,x.i.nome,dec,"");ok++}catch(err){toast(`Parou em ${x.i.nome}: ${err.message}`,true);break}}
  S.avSel=new Set();S.playing=false;S.avDone=dec;toast(`${ok} ${ok===1?"vídeo":"vídeos"}: ${dec}`);await load()}
@@ -983,7 +990,7 @@ A.referencias=()=>{$("#main").onclick=async e=>{if(e.target.closest("[data-rgo]"
  ["idioma","ticket","cpa_alvo","cpa_equilibrio","cpa_escala"].forEach(k=>{const el=$("#o_"+k);if(el)el.onchange=async()=>{const v=k==="idioma"?el.value:+el.value;S.v2.ofertas[S.of][k]=v;try{await api("salvarOferta",S.of,{[k]:v});toast("Oferta salva");render()}catch(err){toast("Não salvou: "+err.message,true)}}})};
 
 (()=>{try{const c=JSON.parse(localStorage["v2.cache"]||"null");if(c&&c.st&&c.v2){S.st=c.st;S.met=c.met;S.v2=c.v2;S.at=c.at;S.cached=true;if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];render()}}catch(_){}})();
-load();setInterval(()=>{if(document.visibilityState==="visible"&&S.at&&Date.now()-S.at>180000&&route()!=="aberturas")load()},60000);
+load();setInterval(()=>{if(document.visibilityState==="visible"&&S.at&&Date.now()-S.at>180000&&route()!=="aberturas"&&!S.cpEdit&&!document.querySelector("#edgo,#ptx"))load()},60000);
 </script>
 </body>
 </html>
