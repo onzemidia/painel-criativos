@@ -238,7 +238,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .lp .id{font:600 12px var(--mono,monospace);color:var(--a);padding-top:2px}.lp p{line-height:1.45}.lp small{color:var(--d);font-size:12.5px;display:block;margin-top:2px}
 .ofsel{background:transparent;border:1px solid var(--line2);border-radius:7px;color:var(--m);font:inherit;font-size:12px;padding:2px 4px;margin-top:4px;max-width:100%}
 .camp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
-@media (max-width:760px){.tabbar{grid-template-columns:repeat(6,1fr)}.mx{grid-template-columns:repeat(3,minmax(0,1fr))}.el{grid-template-columns:minmax(0,1fr) 56px 64px}.el .h{display:none}.ofgrid{grid-template-columns:1fr 1fr}.ab textarea{font-size:16px}}
+@media (max-width:760px){.tabbar{grid-template-columns:repeat(7,1fr)}.mx{grid-template-columns:repeat(3,minmax(0,1fr))}.el{grid-template-columns:minmax(0,1fr) 56px 64px}.el .h{display:none}.ofgrid{grid-template-columns:1fr 1fr}.ab textarea{font-size:16px}}
 .acc{background:var(--side);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:visible}
 .acch{width:100%;display:flex;align-items:center;gap:10px;padding:16px 18px;background:none;border:0;color:var(--t);font:inherit;cursor:pointer;text-align:left}
 .acch .at{font:500 19px var(--serif);white-space:nowrap}.acch .am{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--m);font-size:13px;flex-wrap:wrap;justify-content:flex-end}.acch .am b{color:var(--t)}
@@ -270,6 +270,14 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}.play .pc,.play span{position:relative}
 .avg{margin-top:28px}.avgh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}.avgh h2{margin:0}
 .avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cpp{margin-bottom:26px}.cpph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}.cpph h3{font-size:16px;margin:0}.cpph p{font-size:12.5px;color:var(--m);margin:3px 0 0}
+.cpc{border:1px solid var(--line);border-radius:14px;background:var(--side);padding:14px 16px;margin-bottom:12px}.cpc.ok{border-color:color-mix(in srgb,var(--ok,#5fb37a) 45%,var(--line))}.cpc.warn{border-color:color-mix(in srgb,#d9a441 45%,var(--line))}.cpc.bad{opacity:.55}
+.cpt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.cpt .mono{font-size:11.5px;color:var(--m)}
+.cps{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 12px;padding:8px 0;border-top:1px solid var(--line)}.cps:first-of-type{border-top:0}.cps>small{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--m);padding-top:3px}
+.cpx{font-size:15px;line-height:1.5;white-space:pre-wrap}.cpx.pt{font-size:13px;color:var(--m);font-style:italic;margin-top:3px}
+.cpc textarea{width:100%;background:var(--bg,#111);border:1px solid var(--line);border-radius:8px;color:var(--t);font:inherit;font-size:14.5px;line-height:1.5;padding:8px 10px;field-sizing:content;min-height:44px;resize:vertical}
+.cpa{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}.cpa .btn[aria-pressed="true"]{outline:2px solid var(--a);outline-offset:1px}
+.cpw{font-size:12.5px;color:var(--m);margin:6px 0 0}
 .avc{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--side);cursor:pointer}
 .avc:hover{border-color:var(--line2)}.avc.on{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}.avc.sel{background:var(--aS)}
 .avth{position:relative;width:64px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000;display:grid;place-items:center;color:var(--m)}.avth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.avth span{position:relative;opacity:.8}.avth svg{width:18px;height:18px}
@@ -315,7 +323,7 @@ const api=(fn,...a)=>fetch(EXEC,{method:"POST",body:JSON.stringify({fn:fn,args:a
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=x=>x==null?"—":(x*100).toFixed(x<.1?1:0).replace(".",",")+"%",brl=x=>x==null?"—":"R$ "+Math.round(x).toLocaleString("pt-BR");
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const I={sem:sv('<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>'),ab:sv('<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/>'),av:sv('<path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/>'),res:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),ref:sv('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'),
+const I={pen:sv('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>'),sem:sv('<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>'),ab:sv('<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/>'),av:sv('<path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/>'),res:sv('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),ref:sv('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'),
  ck:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),chev:sv('<path d="M6 9l6 6 6-6"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),play:sv('<path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/>'),book:sv('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),trash:sv('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),help:sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9"/><path d="M12 17.2v.3"/>'),cat:sv('<path d="M4 5h16M4 10h16M4 15h10M4 20h7"/><circle cx="18" cy="18" r="3"/><path d="M20.2 20.2 22 22"/>'),globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
 const KC={dor:"Dor",desejo:"Desejo",mecanismo:"Mecanismo",publico:"Público",solucao:"Solução que falhou",promessa:"Promessa",prova:"Prova"};
 const STY={CIN:"Cinemático",UGC:"UGC",ATO:"Ator na Tela",POD:"Podcast",REC:"Receita Estranha",REA:"React",FOF:"Fofoca",CXP:"Caixinha de Perguntas",ENT:"Entrevista",NOT:"Notícia",TEL:"Tela Dividida",TIK:"TikTok",REE:"Reels",IMG:"Imagem IA",VIA:"Vídeo IA",VET:"Vídeo Vetor",HAC:"Hack do Corpo"};
@@ -388,10 +396,10 @@ function leva(){const o=OF(),L=LEI(),cs=copias(),V=validados().sort((a,b)=>b.ven
 
 
 /* ---------- casca ---------- */
-const PAGES={semana:["Semana",I.sem],aberturas:["Aberturas",I.ab],avaliar:["Avaliar",I.av],catalogo:["Catálogo",I.cat],resultados:["Resultados",I.res],referencias:["Referências",I.ref]};
+const PAGES={semana:["Semana",I.sem],aberturas:["Aberturas",I.ab],copy:["Copy",I.pen],avaliar:["Avaliar",I.av],catalogo:["Catálogo",I.cat],resultados:["Resultados",I.res],referencias:["Referências",I.ref]};
 const route=()=>(location.hash.slice(1)||"semana").split("/")[0];
 const pend=()=>(S.st?S.st.pedidos:[]).flatMap(p=>p.status==="rascunho"?[]:p.itens.filter(i=>!i.decisao&&i.video).map(i=>({p,i})));
-function nav(){const r=route(),n={avaliar:pend().length};const h=Object.entries(PAGES).map(([k,[t,ic]])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${ic}<span>${t}</span>${n[k]?`<span class="n">${n[k]}</span>`:""}</a>`).join("");
+function nav(){const r=route(),n={avaliar:pend().length,copy:cpPend().length};const h=Object.entries(PAGES).map(([k,[t,ic]])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${ic}<span>${t}</span>${n[k]?`<span class="n">${n[k]}</span>`:""}</a>`).join("");
  $("#nav").innerHTML=h;$("#tabbar").innerHTML=h;const o=OF(),ofs=Object.values(S.v2.ofertas||{});$("#ofname").innerHTML=ofs.length>1?`<select class="ofsel" id="ofsel">${ofs.map(x=>`<option value="${esc(x.codigo)}" ${x.codigo===S.of?"selected":""}>${esc(x.codigo)} · ${esc(x.nome||"")}</option>`).join("")}</select>`:esc(`${o.codigo||""} · ${o.nome||""} · ${IDI[o.idioma]||o.idioma||""}`);
  const os_=$("#ofsel");if(os_)os_.onchange=()=>{S.of=os_.value;localStorage["v2.of"]=S.of;render();syncCat()};
  
@@ -402,7 +410,7 @@ document.addEventListener("click",async e=>{if(e.target.classList&&e.target.clas
 const R={},A={};
 
 /* ---------- SEMANA ---------- */
-const STL={rascunho:["Na fila, Codex não começou",""],"em-producao":["Em produção","warn"],producao:["Em produção","warn"],"para-avaliar":["Para avaliar","acc"],ajustar:["Ajustar","warn"],aprovado:["Aprovado","ok"],"no-ar":["No ar","ok"],descartado:["Descartado","bad"]};
+const STL={rascunho:["Na fila, Codex não começou",""],"copy-para-revisar":["Copy para revisar","acc"],"copy-ajustar":["Copy voltou ao Codex","warn"],"copy-aprovada":["Copy aprovada, produzindo","warn"],"em-producao":["Em produção","warn"],producao:["Em produção","warn"],"para-avaliar":["Para avaliar","acc"],ajustar:["Ajustar","warn"],aprovado:["Aprovado","ok"],"no-ar":["No ar","ok"],descartado:["Descartado","bad"]};
 const FIM=new Set(["aprovado","no-ar","descartado"]);
 function pedidosHtml(bare){const ps=(S.st.pedidos||[]).filter(p=>!p.erro),at=ps.filter(p=>!FIM.has(p.status)),fim=ps.filter(p=>FIM.has(p.status)),list=(S.pedAll?ps:at).slice().sort((a,b)=>String(b.criado).localeCompare(String(a.criado))||b.id.localeCompare(a.id,undefined,{numeric:true}));
  const row=p=>{const[st,cl]=STL[p.status]||[p.status,""],t=String(p.pedido||"").split("\n")[0];return`<div class="ped"><div><div class="pt">${esc(t.length>110?t.slice(0,108)+"…":t)||esc(p.id)}</div><div class="pm"><span class="mono">${esc(p.id)}</span><span class="pill ${cl}">${esc(st)}</span>${p.ref.garimpo?`<span>· ref ${esc(p.ref.garimpo)}</span>`:""}<span>· por ${esc(p.por)}</span></div></div>
@@ -489,6 +497,40 @@ A.aberturas=()=>{const {sel}=abCopia(),d=S.ab[sel];if(!d)return;
     toast(`Pedido ${id} criado. No Codex: “processa a fila”.`);load()}catch(err){toast("Não deu certo: "+err.message,true);b.disabled=false;b.textContent="Mandar produzir"}}}};
 
 /* ---------- AVALIAR ---------- */
+/* ---------- COPY: o Codex escreve, você revisa aqui, só então ele produz (economiza produção) ---------- */
+const cpRev=()=>(S.st?S.st.pedidos:[]).filter(p=>!p.erro&&p.status==="copy-para-revisar");
+const cpPend=()=>cpRev().flatMap(p=>{const d=Object.fromEntries((p.copy||[]).map(c=>[c.nome.toUpperCase(),c.decisao]));return(p.plano||[]).filter(n=>!d[n.toUpperCase()]).map(n=>({p,n}))});
+S.rot=S.rot||{};
+async function cpLoad(id,force){if((S.rot[id]&&!force)||S.rot["_"+id])return;S.rot["_"+id]=1;try{S.rot[id]=await api("getRoteiros",id)}catch(e){S.rot[id]={erro:e.message||String(e),itens:[]}}finally{delete S.rot["_"+id];if(route()==="copy")render()}}
+R.copy=()=>{const rev=cpRev(),esp=(S.st.pedidos||[]).filter(p=>!p.erro&&(p.status==="rascunho"||p.status==="copy-ajustar")),prod=(S.st.pedidos||[]).filter(p=>!p.erro&&p.status==="copy-aprovada"),o=OF(),idi=IDI[o.idioma]||o.idioma||"idioma",np=cpPend().length;
+ const DL={aprovada:["Aprovada","ok"],ajustar:["Ajustar","warn"],descartada:["Descartada","bad"]};
+ const sec=(t,x,pt,igual)=>`<div class="cps"><small>${t}</small><div>${igual?`<div class="cpx pt">${esc(x)} · não muda</div>`:x?`<div class="cpx">${esc(x)}</div>${pt&&pt.trim().toLowerCase()!==x.trim().toLowerCase()?`<div class="cpx pt">${esc(pt)}</div>`:""}`:`<div class="cpx pt">${t==="CTA"?"Sem CTA":"Vazio"}</div>`}</div></div>`;
+ const card=(p,it)=>{const k=p.id+"|"+it.nome,inf=avInfo(p,{nome:it.nome}),d=DL[it.decisao],ed=S.cpEdit===k,mk=m=>tg(m,/^H\d/.test(m)?"cod":/CTA/.test(m)?"cta":/Mensagem nova/.test(m)?"tipoT":"mud");
+  return`<div class="cpc ${d?d[1]:""}"><div class="cpt">${inf.muda.map(mk).join("")}<span class="mono">${esc(inf.curto)}</span>${it.editado?tg("editado por você","mud"):""}${d?`<span class="pill ${d[1]}">${d[0]}</span>`:""}</div>
+  ${!it.achou?`<p class="cpw">O arquivo do roteiro ainda não está em “1 roteiros”.</p>`:ed?`<div class="cps"><small>Hook</small><textarea data-cpf="hook">${esc(it.hook)}</textarea></div>${it.corpoIgual?sec("Corpo",it.corpo,"",true):`<div class="cps"><small>Corpo</small><textarea data-cpf="corpo">${esc(it.corpo)}</textarea></div>`}<div class="cps"><small>CTA</small><textarea data-cpf="cta">${esc(it.cta)}</textarea></div>
+   <p class="cpw">Escreva em ${esc(idi)}: o Codex usa este texto do jeito que estiver. Para pedir a mudança em português, use <b>Ajustar</b>.</p><div class="cpa"><button class="btn sm" data-cpx="${esc(k)}">Cancelar</button><button class="btn sm pri" data-cps="${esc(k)}">Salvar texto</button></div>`
+   :`${sec("Hook",it.hook,it.pt.hook)}${sec("Corpo",it.corpo,it.pt.corpo,it.corpoIgual)}${sec("CTA",it.cta,it.pt.cta)}${it.decisao==="ajustar"&&it.comentario?`<p class="cpw">Seu pedido: “${esc(it.comentario)}”</p>`:""}
+   <div class="cpa"><button class="btn sm" data-cmp2="${esc(k)}">Comparar com a original</button><button class="btn sm" data-cpe="${esc(k)}">${I.pen}Editar</button><button class="btn sm" data-cpd="${esc(k)}|ajustar" aria-pressed="${it.decisao==="ajustar"}">Ajustar</button><button class="btn sm" data-cpd="${esc(k)}|descartada" aria-pressed="${it.decisao==="descartada"}">Descartar</button><button class="btn sm pri" data-cpd="${esc(k)}|aprovada" aria-pressed="${it.decisao==="aprovada"}">${I.ck}Aprovar</button></div>`}</div>`};
+ const bloco=p=>{const d=S.rot[p.id],t=String(p.pedido||"").split("\n")[0],falta=(d&&d.itens||[]).filter(x=>!x.decisao).length;if(!d)cpLoad(p.id);
+  return`<section class="cpp"><div class="cpph"><div><h3>${esc(t.length>90?t.slice(0,88)+"…":t)||esc(p.id)}</h3><p>${esc(p.id)} · ${(p.plano||[]).length} ${(p.plano||[]).length===1?"roteiro":"roteiros"}${p.ref&&p.ref.garimpo?` · base ${esc(p.ref.garimpo)}`:""}</p></div>${falta?`<button class="btn sm pri" data-cpall="${esc(p.id)}">${I.ck}Aprovar ${falta===(d.itens||[]).length?"todas":"as "+falta+" que faltam"} e mandar produzir</button>`:""}</div>
+  ${!d?`<p class="loading">Lendo os roteiros e traduzindo…</p>`:d.erro?`<p class="empty">Não consegui ler: ${esc(d.erro)}</p>`:d.itens.map(it=>card(p,it)).join("")}</section>`};
+ return`<div class="ph"><div><h1>Copy</h1><p class="sub">${np?`${np} ${np===1?"roteiro esperando":"roteiros esperando"} a sua revisão. Só o que você aprovar vai para a produção.`:"Nenhuma copy esperando revisão."}</p></div></div>
+ ${rev.map(bloco).join("")||`<p class="empty">Quando o Codex escrever a copy de um pedido, ela aparece aqui antes de virar vídeo.</p>`}
+ ${esp.length||prod.length?`<section class="cpp"><div class="cpph"><div><h3>Com o Codex</h3><p>${esp.length?`${esp.length} ${esp.length===1?"pedido":"pedidos"} esperando ele escrever ou reescrever a copy`:""}${esp.length&&prod.length?" · ":""}${prod.length?`${prod.length} com a copy aprovada, em produção`:""}. No Codex: “processa a fila”.</p></div></div></section>`:""}`};
+A.copy=()=>{$("#main").onclick=async e=>{const b=e.target.closest("[data-cpd],[data-cpe],[data-cpx],[data-cps],[data-cpall],[data-cmp2]");if(!b)return;
+ const k=b.dataset.cpd||b.dataset.cpe||b.dataset.cpx||b.dataset.cps||b.dataset.cmp2||"",[id,nome,dec]=k.split("|"),p=(S.st.pedidos||[]).find(x=>x.id===id)||{},d=S.rot[id];
+ if(b.dataset.cmp2){comparar(id,nome);return}
+ if(b.dataset.cpe){S.cpEdit=id+"|"+nome;render();return}
+ if(b.dataset.cpx){S.cpEdit=null;render();return}
+ if(b.dataset.cps){const box=b.closest(".cpc"),novo={};box.querySelectorAll("[data-cpf]").forEach(t=>novo[t.dataset.cpf]=t.value);b.disabled=true;toast("Salvando o texto…");
+  try{const it=await api("salvarCopy",id,nome,novo),i=d.itens.findIndex(x=>x.nome===nome);if(i>=0)d.itens[i]=it;delete CMP[id+"|"+nome];S.cpEdit=null;toast("Texto salvo. Agora é só aprovar.");render()}catch(err){b.disabled=false;toast("Não salvou: "+err.message,true)}return}
+ const decidir=async(nomes,dc,com)=>{const st=await api("avaliarCopy",id,nomes,dc,com||"");nomes.forEach(n=>{const it=d&&d.itens.find(x=>x.nome===n);if(it){it.decisao=dc;it.comentario=com||""}const c=(p.copy=p.copy||[]).find(x=>x.nome===n);if(c){c.decisao=dc;c.comentario=com||""}else p.copy.push({nome:n,decisao:dc,comentario:com||""})});p.status=st;return st};
+ const fim=st=>{if(st==="copy-aprovada")toast("Copy aprovada. O Codex já pode produzir (no Codex: “processa a fila”).");else if(st==="copy-ajustar")toast("Revisão feita. As marcadas com Ajustar voltam para o Codex.");else if(st==="descartado")toast("Pedido descartado.");render()};
+ if(b.dataset.cpall){const nomes=(d&&d.itens||[]).filter(x=>!x.decisao).map(x=>x.nome);if(!nomes.length)return;if(!await confirmar(`Aprovar ${nomes.length} ${nomes.length===1?"copy":"copies"}?`,`O Codex produz os vídeos das copies aprovadas. As que você marcou com Ajustar voltam para ele antes.`,"Aprovar"))return;
+  b.disabled=true;try{fim(await decidir(nomes,"aprovada",""))}catch(err){b.disabled=false;toast("Não aprovou: "+err.message,true)}return}
+ if(b.dataset.cpd){let com="";if(dec==="ajustar"){com=prompt("O que mudar nesta copy? Pode escrever em português.")||"";if(!com)return}
+  b.disabled=true;try{fim(await decidir([nome],dec,com))}catch(err){b.disabled=false;toast("Não salvou: "+err.message,true)}}}};
+
 /* ---------- AVALIAR: vídeo em destaque + catálogo agrupado pelo que muda + aprovação em lote ---------- */
 const AVG=[["hook","Só o hook muda","Mesmo corpo e CTA, começo novo. Mudança pequena: dá para aprovar em lote.","peq"],["ab","A/B","Uma única diferença em relação ao original.","peq"],["otim","Otimização","Mexe numa peça do que já vende (voz, formato, edição, outro hook).","med"],["teste","Teste","Mensagem nova: vale assistir com calma.","novo"]];
 function avInfo(p,i){const t=String(p.pedido||"").split("\n")[0],m=/^([A-Z]{2}\d{2})_([A-Z]{3})_AV(\d{2})_[HG](\d{2,3})-B(\d{2,3})-C(\d{2,3})_V(\d{1,2})$/i.exec(i.nome||""),h=m?"H"+m[4]:"",c=m?+m[6]:null;
@@ -772,7 +814,7 @@ R.dicionario=()=>{const o=OF(),alvo=o.cpa_alvo||74,eq=o.cpa_equilibrio||128,esc_
   T("Crazy","ang","Nível 3","Abertura ousada, fora do padrão, para testar o limite (os 3 níveis são do método do Filemon).","Aberturas"),
   T("Emenda",null,"Como a abertura cola no corpo","Mostra a nova primeira frase seguida da frase em que o corpo começa, para conferir se a passagem soa natural.","Aberturas"),
   T("Prévia",null,"Tradução automática literal","Só para referência. A versão final quem escreve é o Codex, adaptada ao país.","Aberturas")])}
- ${sec("esteira","Situação de cada pedido.",Object.entries(STL).filter(([k])=>k!=="producao").map(([k,[t,c]])=>T(t,null,`<span class="pill ${c}">${t}</span>`,{rascunho:"Pedido criado; o Codex ainda não pegou. No Codex: “processa a fila”.","em-producao":"O Codex está fazendo.","para-avaliar":"Vídeo pronto, esperando vocês na aba Avaliar.",ajustar:"Voltou para o Codex com comentário.",aprovado:"Aprovado; falta subir.","no-ar":"Subiu na Meta.",descartado:"Não vai ao ar."}[k]||"","Semana › Esteira, Avaliar")))}
+ ${sec("esteira","Situação de cada pedido.",Object.entries(STL).filter(([k])=>k!=="producao").map(([k,[t,c]])=>T(t,null,`<span class="pill ${c}">${t}</span>`,{rascunho:"Pedido criado; o Codex ainda não pegou. No Codex: “processa a fila”.","copy-para-revisar":"O Codex escreveu a copy e parou. Revise na aba Copy antes de gastar com a produção.","copy-ajustar":"Você pediu ajuste em alguma copy; o Codex reescreve e devolve para a aba Copy.","copy-aprovada":"Copy aprovada; o Codex produz só as aprovadas.","em-producao":"O Codex está fazendo.","para-avaliar":"Vídeo pronto, esperando vocês na aba Avaliar.",ajustar:"Voltou para o Codex com comentário.",aprovado:"Aprovado; falta subir.","no-ar":"Subiu na Meta.",descartado:"Não vai ao ar."}[k]||"","Semana › Esteira, Avaliar")))}
  ${sec("estilos","Formato do vídeo. As três letras aparecem no nome padrão.",Object.entries(STY).map(([k,v])=>T(k,null,tg(v,"mud"),"","Referências, Catálogo, Semana")))}
  ${sec("metricas","",[
   T("CPA",null,"Custo por venda","Gasto ÷ vendas.","Semana, Catálogo, Resultados"),
@@ -789,7 +831,7 @@ A.dicionario=()=>{const q=$("#dicq");if(q)q.oninput=()=>{const v=q.value.trim().
 const GUIA={
  semana:[
   {t:"Bem-vindo ao painel",p:"Este guia mostra cada parte da aba. Use <b>Próximo</b> ou as setas do teclado. Dá para abrir de novo quando quiser, no botão <b>Guia desta aba</b>, no topo."},
-  {el:"#nav,#tabbar",t:"As abas",p:"<b>Semana</b> é o dia a dia. <b>Aberturas</b> cria começos novos para quem vende. <b>Avaliar</b> é onde os vídeos prontos esperam o sim. <b>Catálogo</b> guarda tudo o que já rodou. <b>Resultados</b> e <b>Referências</b> são consulta."},
+  {el:"#nav,#tabbar",t:"As abas",p:"<b>Semana</b> é o dia a dia. <b>Aberturas</b> cria começos novos para quem vende. <b>Copy</b> é onde você aprova o texto antes de virar vídeo. <b>Avaliar</b> é onde os vídeos prontos esperam o sim. <b>Catálogo</b> guarda tudo o que já rodou. <b>Resultados</b> e <b>Referências</b> são consulta."},
   {el:"#sync,#sync2",t:"Atualizar",p:"Hora da última leitura do Drive. <b>Atualizar</b> busca tudo de novo (o painel também atualiza sozinho a cada 3 minutos)."},
   {el:"#acc_hoje",t:"Três blocos",p:"A aba tem três blocos que abrem e fecham com um toque: <b>Anúncios no ar</b>, <b>Leva da semana</b> e <b>Pedidos na esteira</b>. O título de cada um já mostra o resumo (quantos pedem ação, quantos marcados, quantos em andamento). O painel lembra quais você deixou abertos."},
   {el:".camp",t:"A campanha",p:"Custo por venda de todos os anúncios juntos, comparado com a faixa da oferta. É a campanha que decide (régua de 16/12): <b>Tolerância</b> quer dizer seguir rodando e observar."},
@@ -808,6 +850,11 @@ const GUIA={
   {el:"#abadd",t:"Nova abertura",p:"Acrescenta uma linha em branco para você escrever a sua."},
   {el:"#abtr",t:"Ver no idioma",p:"Mostra uma prévia automática no idioma da oferta e a volta para o português, só para conferir o sentido. A versão final o Codex escreve."},
   {el:"#abgo",t:"Mandar produzir",p:"Vira um pedido de aberturas: o Codex escreve no idioma, grava as vozes e monta os vídeos com o mesmo corpo."}],
+ copy:[
+  {t:"Copy antes do vídeo",p:"O Codex escreve a copy de cada pedido e <b>para</b>. Nada é produzido (voz, cenas, edição) antes de você aprovar aqui. Assim não se gasta duas vezes."},
+  {el:".cpc",t:"Cada roteiro",p:"Hook, corpo e CTA no idioma da oferta, com a tradução em português embaixo. <b>Comparar com a original</b> mostra o que mudou em relação à base."},
+  {el:".cpa",t:"Decidir",p:"<b>Aprovar</b> manda produzir. <b>Ajustar</b> pede, em português, o que mudar: volta para o Codex e reaparece aqui. <b>Editar</b> deixa você mesmo trocar o texto; o Codex usa exatamente o que você escreveu."},
+  {el:"[data-cpall]",t:"Aprovar de uma vez",p:"Aprova todas as que faltam do pedido. Quando tudo está decidido, o pedido segue sozinho para o Codex."}],
  avaliar:[
   {el:".ph",t:"Avaliar",p:"Os vídeos que o Codex entregou esperam aqui, agrupados pelo que muda em relação ao original. Se estiver vazio, não tem nada pronto agora.",sempre:true},
   {el:".player",t:"Vídeo em destaque",p:"O vídeo escolhido fica aqui, com o título, o que muda e o botão <b>Comparar com a original</b> (o que saiu em vermelho, o que entrou em verde)."},
