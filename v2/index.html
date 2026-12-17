@@ -642,7 +642,7 @@ function drawCmp(){const d=CMP[S.cmpId+"|"+S.cmpNome];if(!d)return;const pt=S.cm
   if(!N[f]){rows.push([t,`<span class="del">${esc(O[f])}</span>`,`<i class="muted">${f==="cta"?"Sem CTA":"Vazio"}</i>`,0]);return}
   const r=dp(O[f],N[f]);tot.push(r.igual);rows.push([t,r.a,r.b,r.igual])});
  const media=tot.length?Math.round(tot.reduce((a,b)=>a+b,0)/tot.length):null;
- $("#panel").innerHTML=`<div class="ph2"><h3><small>${esc(S.cmpNome)}</small>Comparar com a original</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div>
+ $("#panel").innerHTML=`<div class="ph2"><h3><small>${esc(S.cmpNome)}</small>Comparar com a original</h3><div style="display:flex;gap:8px;align-items:center"><button class="btn sm" data-edc="1">${I.pen}Editar esta copy</button><button class="x" data-close aria-label="Fechar">${I.x}</button></div></div>
  <div class="cmpbar"><div class="seg"><button data-cl="pt" aria-pressed="${pt}">Português</button><button data-cl="orig" aria-pressed="${!pt}">Idioma de cada uma</button></div>
   <span class="leg"><span class="del">saiu</span> <span class="ins">entrou</span>${media!=null?` · ${media}% igual`:""}</span></div>
  <div class="cmp"><div class="cmph"><b>Original</b><small>${esc(d.fonte||"")}${!pt&&d.idioma&&d.idioma!=="pt"?` · ${esc(IDI[d.idioma]||d.idioma)}`:!pt&&d.idioma==="pt"?" · tradução da leitura":""}</small></div><div class="cmph"><b>Nova</b><small>${esc(S.cmpNome)}${!pt?" · italiano":""}</small></div>
@@ -670,7 +670,7 @@ function drawSheet(){const Lr=FULL[S.lcode],m=Lr.mapa||{},e=(Lr.encaixe||{})[S.o
    body=`<div class="mp">${blk("dor","Dores",m.dores)}${blk("desejo","Desejos",m.desejos)}${blk("promessa","Promessas",m.promessas)}${blk("solucao","Soluções que falharam",m.solucoes_comuns)}${blk("prova","Provas",m.prova)}${blk("publico","Público",m.publico)}</div>`}
  $("#panel").innerHTML=`<div class="ph2"><h3><small>${esc(Lr.ref)}</small>Leitura da copy</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div>
   <div class="ptabs"><div class="seg">${[["resumo","Resumo"],["copy","Copy"],["mapa","Dores e desejos"]].map(([k,n])=>`<button data-lt="${k}" aria-pressed="${LT===k}">${n}</button>`).join("")}</div></div><div class="pbody">${body}</div>`}
-$("#sheet").onclick=e=>{if(e.target.closest("[data-close]")){$("#sheet").classList.remove("on");return}const t=e.target.closest("[data-lt]");if(t){LT=t.dataset.lt;drawSheet();$(".pbody").scrollTop=0;return}const f=e.target.closest("[data-lf]");if(f){S.lf=S.lf===f.dataset.lf?"":f.dataset.lf;drawSheet()}};
+$("#sheet").onclick=e=>{if(e.target.closest("[data-close]")){$("#sheet").classList.remove("on");return}if(e.target.closest("[data-edc]")){const cp=(S.st.pedidos||[]).find(x=>x.id===S.cmpId);if(cp&&cp.status==="copy-para-revisar"){$("#sheet").classList.remove("on");S.cpEdit=S.cmpId+"|"+S.cmpNome;location.hash="copy";render();return}edCopy(S.cmpId,S.cmpNome);return}const t=e.target.closest("[data-lt]");if(t){LT=t.dataset.lt;drawSheet();$(".pbody").scrollTop=0;return}const f=e.target.closest("[data-lf]");if(f){S.lf=S.lf===f.dataset.lf?"":f.dataset.lf;drawSheet()}};
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("#sheet").classList.remove("on");$("#modal").classList.remove("on");guiaFim()}if(TG&&e.key==="ArrowRight")guiaVai(1);if(TG&&e.key==="ArrowLeft")guiaVai(-1)});
 
 /* ---------- CATÁLOGO: histórico por oferta, classificação pela faixa, elementos e loops ---------- */
