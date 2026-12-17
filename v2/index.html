@@ -347,10 +347,11 @@ function confirmar(t,p,ok){$("#mbox").innerHTML=`<h3>${esc(t)}</h3><p>${p}</p><d
 /* ---------- estado ---------- */
 const S={acc:(()=>{try{return JSON.parse(localStorage["v2.acc"]||"{}")}catch(e){return{}}})(),resto:false,role:localStorage["v2.role"]||"TM",of:localStorage["v2.of"]||"DB01",cap:+localStorage["v2.cap"]||10,off:{},open:{},rk:"g",ref:"cabem",q:"",cur:0,playing:false,lf:"",
  st:null,met:null,v2:null,at:0,ab:{},abSel:null,tr:{},cat:{},catAll:false,cf:"todas",sau:{}};
-async function load(force){S.busy=true;if(S.st)nav();try{const f=force===true,[st,met,v2]=await Promise.all([api("getState",f),api("getMetricas",f).catch(e=>({erro:String(e)})),api("getV2",f)]);
+const normSt=st=>{if(st&&Array.isArray(st.pedidos))st.pedidos.forEach(p=>{if(!Array.isArray(p.itens))p.itens=[]});return st};
+async function load(force){S.busy=true;try{if(S.st)nav()}catch(_){}try{const f=force===true,[st,met,v2]=await Promise.all([api("getState",f),api("getMetricas",f).catch(e=>({erro:String(e)})),api("getV2",f)]);
  // só descarta o que mudou: roteiros e comparações de pedidos cujo status ou decisões mudaram
  const sig=p=>p.status+"|"+JSON.stringify(p.copy||[])+"|"+(p.itens||[]).map(i=>i.nome+(i.decisao||"")).join(","),antes=Object.fromEntries(((S.st||{}).pedidos||[]).map(p=>[p.id,sig(p)]));
- (st.pedidos||[]).forEach(p=>{if(antes[p.id]!==sig(p)||f){delete S.rot[p.id];for(const k in CMP)if(k.indexOf(p.id+"|")===0)delete CMP[k]}});S.st=st;S.met=met;S.v2=v2;S.at=Date.now();S.busy=false;S.cached=false;if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];try{localStorage["v2.cache"]=JSON.stringify({st,met,v2,at:S.at})}catch(_){}render();syncCat();setTimeout(preCarga,400)}
+ normSt(st);(st.pedidos||[]).forEach(p=>{if(antes[p.id]!==sig(p)||f){delete S.rot[p.id];for(const k in CMP)if(k.indexOf(p.id+"|")===0)delete CMP[k]}});S.st=normSt(st);S.met=met;S.v2=v2;S.at=Date.now();S.busy=false;S.cached=false;if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];try{localStorage["v2.cache"]=JSON.stringify({st,met,v2,at:S.at})}catch(_){}render();syncCat();setTimeout(preCarga,400)}
  catch(e){S.busy=false;if(S.st){nav();toast("Não consegui atualizar: "+(e.message||e),true);return}$("#main").innerHTML=`<div class="page"><div class="loading"><h3>Não consegui ler o Drive</h3><p>${esc(e.message||e)}</p><button class="btn" onclick="load()">Tentar de novo</button></div></div>`}}
 const OF=()=>S.v2.ofertas[S.of]||{};
 let PRE=false;async function preCarga(){if(PRE||!S.st)return;PRE=true;try{
@@ -989,7 +990,7 @@ A.referencias=()=>{$("#main").onclick=async e=>{if(e.target.closest("[data-rgo]"
  const q=$("#q");q.oninput=()=>{S.q=q.value;const p=q.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
  ["idioma","ticket","cpa_alvo","cpa_equilibrio","cpa_escala"].forEach(k=>{const el=$("#o_"+k);if(el)el.onchange=async()=>{const v=k==="idioma"?el.value:+el.value;S.v2.ofertas[S.of][k]=v;try{await api("salvarOferta",S.of,{[k]:v});toast("Oferta salva");render()}catch(err){toast("Não salvou: "+err.message,true)}}})};
 
-(()=>{try{const c=JSON.parse(localStorage["v2.cache"]||"null");if(c&&c.st&&c.v2){S.st=c.st;S.met=c.met;S.v2=c.v2;S.at=c.at;S.cached=true;if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];render()}}catch(_){}})();
+(()=>{try{const c=JSON.parse(localStorage["v2.cache"]||"null");if(c&&c.st&&c.v2&&c.v2.ofertas){S.st=normSt(c.st);S.met=c.met;S.v2=c.v2;S.at=c.at;S.cached=true;if(!S.v2.ofertas[S.of])S.of=Object.keys(S.v2.ofertas)[0];render()}}catch(_){S.st=null;S.cached=false;try{delete localStorage["v2.cache"]}catch(__){}}})();
 load();setInterval(()=>{if(document.visibilityState==="visible"&&S.at&&Date.now()-S.at>180000&&route()!=="aberturas"&&!S.cpEdit&&!document.querySelector("#edgo,#ptx"))load()},60000);
 </script>
 </body>
