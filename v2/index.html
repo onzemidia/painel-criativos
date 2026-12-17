@@ -264,6 +264,15 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}.seg button{padding:6px 12px;font-size:13px;color:var(--m);background:none;border:0;cursor:pointer}.seg button[aria-pressed=true]{background:var(--s2);color:var(--t)}
 .leg{font-size:12.5px;color:var(--d)}.del{background:#f8717133;color:#fecaca;border-radius:3px;text-decoration:line-through;text-decoration-color:#f8717199}.ins{background:#4ade8033;color:#bbf7d0;border-radius:3px}
 .cmp{overflow:auto;flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:start}.cmph{padding:10px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}.cmph small{display:block;color:var(--d);font-size:12px;margin-top:2px}
+.cmp.dfx{display:grid;grid-template-columns:42px minmax(0,1fr) 42px minmax(0,1fr);font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding-bottom:12px}
+.dfx .dh{grid-column:span 2;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1;font-family:var(--sans,inherit)}.dfx .dh small{display:block;color:var(--d);font-size:12px;margin-top:2px}
+.dcnt{float:right;font-size:12.5px;font-weight:600}.rmc{color:#f87171}.adc{color:#4ade80}
+.dsec{grid-column:1/-1;padding:14px 16px 6px;font:600 11.5px/1.4 inherit;text-transform:uppercase;letter-spacing:.06em;color:var(--a)}
+.dn{color:#6b7280;text-align:right;padding:5px 10px 5px 0;font-size:12px;user-select:none;border-right:1px solid #ffffff14}.dt{padding:5px 14px 5px 12px;word-break:break-word;margin-bottom:2px}
+.dt.rm{background:#3a1d20}.dn.rm{background:#45222699;color:#fca5a5}.dt.ad{background:#13332a}.dn.ad{background:#173d3199;color:#86efac}
+.dt.gap,.dn.gap{background:repeating-linear-gradient(135deg,transparent 0 5px,#ffffff0a 5px 10px)}
+.dfx .del{background:#8f2d33;color:#fff;text-decoration:none;border-radius:2px;padding:0 1px}.dfx .ins{background:#1d7a55;color:#fff;border-radius:2px;padding:0 1px}
+@media(max-width:760px){.cmp.dfx{grid-template-columns:30px minmax(0,1fr) 30px minmax(0,1fr);font-size:12px}.dfx .dh{padding:8px}.dcnt{float:none;display:block}}
 .cmpr{display:contents}.cmpt{grid-column:1/-1;padding:12px 18px 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--a);font-weight:600}.cmpc{padding:4px 18px 14px;font-size:14px;line-height:1.65;border-bottom:1px solid var(--line)}.cmpc small{display:none}
 @media(max-width:760px){.cmp{grid-template-columns:1fr}.cmph{display:none}.cmpc small{display:block;font-size:10.5px;color:var(--d);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}}
 .avtag{margin-bottom:6px}.avtit{font:500 22px var(--serif);line-height:1.25;margin:0}.avmuda{margin-top:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.avmuda small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--d);margin-right:4px}
@@ -668,18 +677,34 @@ async function edCopy(id,nome){$("#sheet").classList.add("on");$("#panel").class
  S.edIt=false;draw()}
 async function comparar(id,nome){S.cmpId=id;S.cmpNome=nome;S.cmpLang=S.cmpLang||"pt";$("#sheet").classList.add("on");$("#panel").classList.add("wide");$("#panel").innerHTML=`<p class="loading">Lendo as duas copies e traduzindo…</p>`;
  try{const k=id+"|"+nome;if(!CMP[k])CMP[k]=await api("compararCopy",id,nome);drawCmp()}catch(err){$("#panel").innerHTML=`<p class="loading">Não deu certo: ${esc(err.message)}</p>`}}
+function alinhaPar(P,Q){const k=x=>x.toLowerCase().replace(/[.,;:!?¿¡"“”'’«»()\-–—…]/g,"").split(/\s+/).filter(Boolean),PW=P.map(k),QW=Q.map(k);
+ const sim=(a,b)=>{if(!a.length||!b.length)return 0;const c={};a.forEach(w=>c[w]=(c[w]||0)+1);let x=0;b.forEach(w=>{if(c[w]>0){c[w]--;x++}});return 2*x/(a.length+b.length)};
+ const n=P.length,m=Q.length,S2=Array.from({length:n},(_,i)=>Q.map((_,j)=>sim(PW[i],QW[j]))),D=Array.from({length:n+1},()=>Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=Math.max(D[i+1][j],D[i][j+1],S2[i][j]>=.3?D[i+1][j+1]+S2[i][j]:-1);
+ const out=[];let i=0,j=0,par=0;while(i<n&&j<m){if(S2[i][j]>=.3&&Math.abs(D[i][j]-(D[i+1][j+1]+S2[i][j]))<1e-9){out.push([i,j,S2[i][j]]);i++;j++;par++}else if(D[i+1][j]>=D[i][j+1])out.push([i++,null,0]);else out.push([null,j++,0])}
+ while(i<n)out.push([i++,null,0]);while(j<m)out.push([null,j++,0]);
+ if(!par&&n&&m){const r=[];for(let x=0;x<Math.max(n,m);x++)r.push([x<n?x:null,x<m?x:null,.1]);return r}return out}
 function drawCmp(){const d=CMP[S.cmpId+"|"+S.cmpNome];if(!d)return;const pt=S.cmpLang==="pt",O=pt?d.pt.original:d.original,N=pt?d.pt.nova:d.nova,vsl=/^VSL/.test(d.fonte);
- const txt=x=>[x.hook,x.corpo,x.cta].filter(Boolean).join("\n\n");let rows=[],tot=[];const plain=t=>esc(t||"").replace(/\n/g,"<br>"),dp=(a,b)=>{const r=diffPal(a,b);return r.igual<35?Object.assign(r,{a:plain(a),b:plain(b),reesc:true}):r};
- if(vsl||(!O.hook&&!O.cta)){const r=dp(txt(O),txt(N));tot.push(r.igual);rows.push(["Texto inteiro",r.a,r.b,r.igual])}
- else[["hook","Hook (gancho)"],["corpo","Corpo"],["cta","CTA"]].forEach(([f,t])=>{if(!O[f]&&!N[f])return;if(f==="corpo"&&d.corpoIgual){rows.push([t,`<span class="muted">${esc(O[f])}</span>`,`<i>${esc(N[f])}</i> (não muda)`,null]);return}
-  if(!N[f]){rows.push([t,`<span class="del">${esc(O[f])}</span>`,`<i class="muted">${f==="cta"?"Sem CTA":"Vazio"}</i>`,0]);return}
-  const r=dp(O[f],N[f]);tot.push(r.igual);rows.push([t,r.a,r.b,r.igual])});
+ const txt=x=>[x.hook,x.corpo,x.cta].filter(Boolean).join("\n\n"),paras=t=>String(t||"").split(/\n+/).map(x=>x.trim()).filter(Boolean),nw=t=>String(t||"").split(/\s+/).filter(Boolean).length;
+ let ln=0,rn=0,rem=0,add=0,tot=[],html="";
+ const cell=(n,t,cls)=>`<div class="dn ${cls}">${n??""}</div><div class="dt ${cls}">${t}</div>`;
+ const secao=(titulo,a,b,fixo)=>{const P=paras(a),Q=paras(b);if(!P.length&&!Q.length)return;let rows="",ig=0,pesos=0;
+  if(fixo){P.forEach(x=>{rows+=cell(++ln,`<span class="muted">${esc(x)}</span>`,"")+cell(++rn,`<i class="muted">${esc(b)} (não muda)</i>`,"")});html+=`<div class="dsec">${titulo} <span class="muted">· não muda</span></div>`+rows;return}
+  alinhaPar(P,Q).forEach(([x,y,sm])=>{const A=x!=null?P[x]:null,B=y!=null?Q[y]:null;
+   if(A!=null&&B!=null){const igual=A.trim()===B.trim();if(igual){rows+=cell(++ln,esc(A),"")+cell(++rn,esc(B),"");ig+=nw(A)*2;pesos+=nw(A)*2;return}
+    if(sm>=.35){const r=diffPal(A,B);rem+=(r.a.match(/class="del"/g)||[]).length;add+=(r.b.match(/class="ins"/g)||[]).length;ig+=r.igual/100*(nw(A)+nw(B));pesos+=nw(A)+nw(B);rows+=cell(++ln,r.a,"rm")+cell(++rn,r.b,"ad")}
+    else{rem+=nw(A);add+=nw(B);pesos+=nw(A)+nw(B);rows+=cell(++ln,esc(A),"rm")+cell(++rn,esc(B),"ad")}return}
+   if(A!=null){rem+=nw(A);pesos+=nw(A);rows+=cell(++ln,esc(A),"rm")+cell(null,"","gap")}else{add+=nw(B);pesos+=nw(B);rows+=cell(null,"","gap")+cell(++rn,esc(B),"ad")}});
+  const pc=pesos?Math.round(100*ig/pesos):0;tot.push(pc);html+=`<div class="dsec">${titulo} <span class="muted">· ${pc}% igual</span></div>`+rows};
+ if(vsl||(!O.hook&&!O.cta))secao("Texto inteiro",txt(O),txt(N));
+ else[["hook","Hook (gancho)"],["corpo","Corpo"],["cta","CTA"]].forEach(([f,t])=>{if(!O[f]&&!N[f])return;if(f==="corpo"&&d.corpoIgual){secao(t,O[f],N[f],true);return}
+  if(!N[f]){secao(t,O[f],"");return}secao(t,O[f],N[f])});
  const media=tot.length?Math.round(tot.reduce((a,b)=>a+b,0)/tot.length):null;
  $("#panel").innerHTML=`<div class="ph2"><h3><small>${esc(S.cmpNome)}</small>Comparar com a original</h3><div style="display:flex;gap:8px;align-items:center"><button class="btn sm" data-edc="1">${I.pen}Editar esta copy</button><button class="x" data-close aria-label="Fechar">${I.x}</button></div></div>
  <div class="cmpbar"><div class="seg"><button data-cl="pt" aria-pressed="${pt}">Português</button><button data-cl="orig" aria-pressed="${!pt}">Idioma de cada uma</button></div>
-  <span class="leg"><span class="del">saiu</span> <span class="ins">entrou</span>${media!=null?` · ${media}% igual`:""}</span></div>
- <div class="cmp"><div class="cmph"><b>Original</b><small>${esc(d.fonte||"")}${!pt&&d.idioma&&d.idioma!=="pt"?` · ${esc(IDI[d.idioma]||d.idioma)}`:!pt&&d.idioma==="pt"?" · tradução da leitura":""}</small></div><div class="cmph"><b>Nova</b><small>${esc(S.cmpNome)}${!pt?" · italiano":""}</small></div>
- ${rows.map(([t,a,b,ig])=>`<div class="cmpr"><div class="cmpt">${t}${ig!=null?` <span class="muted">· ${ig}% igual${ig<35?" · texto reescrito, sem marcação (leia lado a lado)":""}</span>`:""}</div><div class="cmpc"><small>Original</small>${a||'<i class="muted">—</i>'}</div><div class="cmpc"><small>Nova</small>${b||'<i class="muted">—</i>'}</div></div>`).join("")}</div>
+  <span class="leg">${media!=null?`${media}% igual`:""}</span></div>
+ <div class="cmp dfx"><div class="dh"><span class="dcnt rmc">− ${rem} ${rem===1?"remoção":"remoções"}</span><b>Original</b><small>${esc(d.fonte||"")}${!pt&&d.idioma&&d.idioma!=="pt"?` · ${esc(IDI[d.idioma]||d.idioma)}`:!pt&&d.idioma==="pt"?" · tradução da leitura":""} · ${ln} ${ln===1?"parágrafo":"parágrafos"}</small></div><div class="dh"><span class="dcnt adc">+ ${add} ${add===1?"adição":"adições"}</span><b>Nova</b><small>${esc(S.cmpNome)}${!pt?" · italiano":""} · ${rn} ${rn===1?"parágrafo":"parágrafos"}</small></div>
+ ${html}</div>
  ${pt?`<p class="tip" style="padding:10px 18px">Em português, as duas passam pela mesma tradução automática: palavras trocadas por sinônimo podem aparecer como diferença. Para o texto exato, use “Idioma de cada uma”.</p>`:""}
  ${d.adaptacao?`<div class="verbox" style="margin:8px 18px 18px"><small>Adaptação ao país</small>${esc(d.adaptacao)}</div>`:""}`;
  $("#panel").querySelectorAll("[data-cl]").forEach(x=>x.onclick=()=>{S.cmpLang=x.dataset.cl;drawCmp()})}
