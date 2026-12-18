@@ -321,6 +321,12 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .tlhov{position:absolute;bottom:42px;transform:translateX(-50%);background:#000;border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
 .tlhov[hidden]{display:none}.ajesq,.ajdir{box-sizing:border-box}.tlhov canvas{width:90px;height:160px;border-radius:4px;display:block}.tlhov span{font-size:11px;font-family:ui-monospace,monospace}
 .tlesc{display:flex;justify-content:space-between;font-size:10.5px;color:var(--t2,#9a9a9a);margin-top:3px;font-family:ui-monospace,monospace}
+.ajdh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.ajdh h3{margin:0!important}
+.ajlibh{margin-bottom:10px}.ajbusca{width:100%;box-sizing:border-box;background:var(--bg,#111);border:1px solid var(--line);border-radius:8px;color:var(--t);font:inherit;font-size:14px;padding:8px 10px;margin-bottom:10px}
+.ajreg{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}.ajreg summary{cursor:pointer;font-weight:600}.ajreg ul{margin:8px 0 0 18px;display:flex;flex-direction:column;gap:4px}
+#ajlist{display:flex;flex-direction:column;gap:8px}.ajli{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg,#111)}
+.ajlim{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ajlim small{color:var(--t2,#9a9a9a);font-size:11.5px}.ajli p{margin:6px 0;font-size:14px;line-height:1.4}
+.ajlib2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ajsug{display:block;margin-top:6px;font-size:11.5px;color:var(--acc,#d9a441)}
 .ajns{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.ajvazio{font-size:13px;padding:6px 2px}
 .ajn{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg,#111)}.ajn.on{border-color:var(--acc,#d9a441)}
 .ajr{display:flex;gap:6px;align-items:center;margin-bottom:6px}.ajnum{width:20px;height:20px;border-radius:10px;background:var(--acc,#d9a441);color:#1a1918;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
@@ -676,7 +682,7 @@ const ajX=()=>[...pend(),...feitos()].find(y=>avKey(y)===S.ajK);
 
 function abreAj(k){const x=[...pend(),...feitos()].find(y=>avKey(y)===k);if(!x)return;
  if(S.playing){S.playing=false;render()} /* para o vídeo da página por baixo */
- S.ajK=k;S.ajSel=null;const inf=avInfo(x.p,x.i),m=$("#ajm");
+ S.ajK=k;S.ajSel=null;S.ajLib=false;const inf=avInfo(x.p,x.i),m=$("#ajm");
  m.innerHTML=`<div class="ajbox" role="dialog" aria-modal="true" aria-label="Pedido de ajuste">
   <header class="ajtop"><div><b>Ajustar</b> <span class="ajtt">${esc(inf.tit)}</span> <span class="mono ajnm">${esc(x.i.nome)}</span></div><button class="btn sm" data-ajx="1" aria-label="Fechar (o rascunho fica salvo)">${I.x}</button></header>
   <div class="ajgrid"><div class="ajesq"><div class="ajplayer" id="ajplayer"></div><div id="ajtl"></div><div id="avspd"></div>
@@ -720,8 +726,8 @@ function tlFrame(){const tv=$("#tlv"),c=$("#tlcv");if(tv&&c&&tv.videoWidth){cons
  tlBusy=false;if(tlNext!=null){const t=tlNext;tlNext=null;tlPede(t)}}
 
 /* ---- notas ---- */
-function drawDir(foca){const el=$("#ajdir");if(!el)return;const d=ajD(S.ajK),tem=!!ajV(),sel=S.ajSel==null?d.notas.length-1:S.ajSel;
- el.innerHTML=`<h3>O que ajustar <span class="muted">· ${d.notas.length} ${d.notas.length===1?"nota":"notas"}</span></h3>
+function drawDir(foca){const el=$("#ajdir");if(!el)return;if(S.ajLib)return drawLib();const d=ajD(S.ajK),tem=!!ajV(),sel=S.ajSel==null?d.notas.length-1:S.ajSel;
+ el.innerHTML=`<div class="ajdh"><h3>O que ajustar <span class="muted">· ${d.notas.length} ${d.notas.length===1?"nota":"notas"}</span></h3><button class="btn sm" data-ajlib="1">Notas anteriores</button></div>
  <div class="ajns">${d.notas.map((n,j)=>`<div class="ajn ${j===sel?"on":""}" data-ajn="${j}"><div class="ajr"><span class="ajnum">${j+1}</span><input class="ajti mono" data-ajti="${j}" value="${esc(tStr(n))}" placeholder="vídeo todo" aria-label="Tempo da nota ${j+1}"><select data-ajtp="${j}" aria-label="Tipo">${AJTIPOS.map(t=>`<option value="${t}" ${t===(n.tipo||"")?"selected":""}>${t||"Tipo…"}</option>`).join("")}</select>${tem&&n.ini!=null?`<button class="btn sm" data-ajgo="${j}" aria-label="Ir para este ponto">${I.play}</button>`:""}<button class="btn sm ajdel" data-ajdel="${j}" aria-label="Apagar nota">${I.x}</button></div>
   <textarea data-ajtx="${j}" rows="2" placeholder="O que mudar aqui? Ex.: legenda igual ao print; corte esta pausa; troque a cena">${esc(n.txt||"")}</textarea>${(n.imgs||[]).length?`<div class="ajim">${n.imgs.map(q=>d.prints[q]?`<span><img src="${d.prints[q].data}" alt="print"><button data-ajrm="${j}|${q}" aria-label="Tirar print">${I.x}</button></span>`:"").join("")}</div>`:""}</div>`).join("")
   ||`<p class="muted ajvazio">Nenhuma nota ainda. Dê play e toque em <b>Nota</b> no momento que quer mudar, ou cole um print (⌘V).</p>`}</div>
@@ -742,10 +748,40 @@ async function ajImgs(files){files=[...files].filter(f=>/^image\//.test(f.type))
  for(const f of files){const p=await imgParaPrint(f);if(p){d.prints.push(p);d.notas[j].imgs.push(d.prints.length-1)}}
  S.ajSel=j;ajSave();drawDir(j);drawTl();toast(files.length>1?`${files.length} prints anexados à nota ${j+1}`:`Print anexado à nota ${j+1}`)}
 
+/* ---- notas anteriores: reaproveitar ou virar regra fixa ---- */
+const nrm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+const vidCurto=n=>{const m=String(n).match(/_([A-Z]{3})_AV\d\d_([HG]\d+)/i);return m?m[1]+" "+m[2]:n};
+const dOrd=q=>{const m=String(q||"").match(/(\d\d)\/(\d\d)\/(\d{4})/);return m?m[3]+m[2]+m[1]:"0"};
+async function libCarrega(force){if(S.ajNotas&&!force)return S.ajNotas;let r=null;try{r=await api("notasAnteriores",!!force)}catch(err){toast("Não carregou as notas: "+err.message,true)}
+ const antigas=feitos().filter(x=>x.i.decisao==="ajustar"&&x.i.comentario&&!/_ajustes\//.test(x.i.comentario)).flatMap(x=>x.i.comentario.split(/\s+\/\s+/).map(t=>({video:x.i.nome,quando:"",tipo:"",txt:t.trim(),prints:[]}))).filter(n=>n.txt.length>2);
+ const todas=[...(r&&r.notas||[])].sort((a,b)=>dOrd(b.quando).localeCompare(dOrd(a.quando))).concat(antigas),g=new Map();
+ todas.forEach(n=>{const k=nrm(n.txt);if(!k)return;const x=g.get(k);if(x){x.n++;if(!x.videos.includes(n.video))x.videos.push(n.video);if(!x.prints.length)x.prints=n.prints;if(!x.tipo)x.tipo=n.tipo}else g.set(k,{txt:n.txt,tipo:n.tipo,quando:n.quando,videos:[n.video],prints:n.prints||[],n:1})});
+ S.ajNotas={lista:[...g.values()],regras:r&&r.regras||[]};return S.ajNotas}
+const ehRegra=txt=>(S.ajNotas&&S.ajNotas.regras||[]).some(r=>nrm(r).includes(nrm(txt).slice(0,60)));
+const thumbP=id=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w240`;
+function libLista(){const L=S.ajNotas;if(!L)return`<div class="pvload" style="height:160px"><span class="spin"></span><small>Buscando as notas que você já mandou…</small></div>`;
+ const q=nrm(S.ajQ),xs=L.lista.map((n,i)=>[n,i]).filter(([n])=>!q||nrm(n.txt+" "+n.tipo+" "+n.videos.join(" ")).includes(q));
+ if(!xs.length)return`<p class="muted ajvazio">${L.lista.length?"Nada com essa busca.":"Você ainda não mandou nenhum ajuste. As notas que enviar daqui para frente aparecem aqui."}</p>`;
+ return xs.map(([n,i])=>{const rg=ehRegra(n.txt);return`<div class="ajli"><div class="ajlim">${n.tipo?`<span class="pill">${esc(n.tipo)}</span>`:""}<small>${n.n>1?`<b>pedida ${n.n}x</b> · `:""}${esc(n.videos.slice(0,3).map(vidCurto).join(", "))}${n.videos.length>3?"…":""}${n.quando?` · ${esc(n.quando)}`:""}</small></div>
+  <p>${esc(n.txt)}</p>${n.prints.length?`<div class="ajim">${n.prints.map(id=>`<span><img src="${thumbP(id)}" alt="print" loading="lazy"></span>`).join("")}</div>`:""}
+  <div class="ajlib2"><button class="btn sm pri" data-ajuse="${i}">Usar aqui</button><button class="btn sm" data-ajregra="${i}" ${rg?"disabled":""}>${rg?"Já é regra fixa":"Virar regra fixa"}</button></div>${n.n>1&&!rg?`<small class="ajsug">Você já pediu isso ${n.n} vezes. Virando regra, o Codex segue sempre e você não precisa pedir de novo.</small>`:""}</div>`}).join("")}
+function drawLib(){const el=$("#ajdir");if(!el)return;const L=S.ajNotas,rg=L&&L.regras||[];
+ el.innerHTML=`<div class="ajlibh"><button class="btn sm" data-ajlib="0">← Voltar às notas deste vídeo</button></div><h3>Notas anteriores</h3>
+ <input class="ajbusca" data-ajbusca="1" placeholder="Buscar: legenda, aviso, rosto, ritmo…" value="${esc(S.ajQ||"")}">
+ ${rg.length?`<details class="ajreg"><summary>Regras fixas que o Codex já segue · ${rg.length}</summary><ul>${rg.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></details>`:""}
+ <div id="ajlist">${libLista()}</div>`}
+async function abreLib(){S.ajLib=true;drawLib();await libCarrega();if(S.ajLib)drawLib()}
+function libUsa(i){const n=S.ajNotas.lista[i],d=ajD(S.ajK);const imgs=n.prints.map(id=>{d.prints.push({reuse:id,data:thumbP(id),type:""});return d.prints.length-1});
+ d.notas.push({ini:vNow(),tipo:n.tipo||"",txt:n.txt,imgs});S.ajSel=d.notas.length-1;S.ajLib=false;ajSave();drawDir(S.ajSel);drawTl();toast("Nota copiada. Ajuste o tempo e o texto se precisar.")}
+async function libRegra(i,b){const n=S.ajNotas.lista[i],pr=pedirTexto("Virar regra fixa?","O Codex vai seguir isto em <b>todo vídeo</b>, de qualquer oferta, sem você pedir de novo. Deixe o texto geral (sem “neste vídeo”).","Virar regra");$("#ptx").value=n.txt;const t=await pr;if(!t)return;
+ b.disabled=true;try{S.ajNotas.regras=await api("virarRegra",t,n.tipo||"",vidCurto(n.videos[0]||""));toast("Virou regra fixa. O Codex lê antes de cada vídeo.");drawLib()}catch(err){toast("Não salvou: "+err.message,true);b.disabled=false}}
 /* ---- eventos da janela ---- */
 (()=>{const m=$("#ajm");
- m.addEventListener("click",e=>{if(e.target===m){fechaAj();return}const b=e.target.closest("[data-ajx],[data-ajm],[data-ajgo],[data-ajdel],[data-ajrm],[data-ajlimpa],[data-ajok],[data-spd0]");if(!b)return;const k=S.ajK,d=ajD(k),v=ajV();
-  if(b.dataset.ajx)fechaAj();
+ m.addEventListener("click",e=>{if(e.target===m){fechaAj();return}const b=e.target.closest("[data-ajlib],[data-ajuse],[data-ajregra],[data-ajx],[data-ajm],[data-ajgo],[data-ajdel],[data-ajrm],[data-ajlimpa],[data-ajok],[data-spd0]");if(!b)return;const k=S.ajK,d=ajD(k),v=ajV();
+  if(b.dataset.ajlib){if(b.dataset.ajlib==="1")abreLib();else{S.ajLib=false;drawDir()}}
+  else if(b.dataset.ajuse)libUsa(+b.dataset.ajuse);
+  else if(b.dataset.ajregra)libRegra(+b.dataset.ajregra,b);
+  else if(b.dataset.ajx)fechaAj();
   else if(b.dataset.spd0){d.vel=1;if(v)v.playbackRate=1;ajSave();drawSpd();upVel()}
   else if(b.dataset.ajm)ajNova(b.dataset.ajm);
   else if(b.dataset.ajgo){const n=d.notas[+b.dataset.ajgo];if(v&&n&&n.ini!=null){v.currentTime=n.ini;v.play()}}
@@ -753,7 +789,7 @@ async function ajImgs(files){files=[...files].filter(f=>/^image\//.test(f.type))
   else if(b.dataset.ajrm){const [j,q]=b.dataset.ajrm.split("|").map(Number);d.notas[j].imgs=d.notas[j].imgs.filter(x=>x!==q);ajSave();drawDir(j)}
   else if(b.dataset.ajlimpa)(async()=>{if(!await confirmar("Apagar este rascunho?","As notas e os prints deste vídeo somem do painel.","Apagar"))return;delete AJ[k];ajSave();S.ajSel=null;drawDir();drawTl();drawSpd();if(v)v.playbackRate=1})();
   else if(b.dataset.ajok)ajEnviar(b)});
- m.addEventListener("input",e=>{const t=e.target,d=ajD(S.ajK);
+ m.addEventListener("input",e=>{const t=e.target,d=ajD(S.ajK);if(t.dataset.ajbusca){S.ajQ=t.value;const l=$("#ajlist");if(l)l.innerHTML=libLista();return}
   if(t.dataset.spdr){d.vel=+t.value;const v=ajV();if(v)v.playbackRate=d.vel;$("#spdv").textContent=vel2(d.vel);upVel()}
   else if(t.dataset.ajtx!=null)d.notas[+t.dataset.ajtx].txt=t.value;
   else if(t.dataset.ajg)d.geral=t.value;
@@ -774,8 +810,8 @@ document.addEventListener("keydown",e=>{if(!S.ajK||$("#modal").classList.contain
 async function ajEnviar(b){const k=S.ajK,d=ajD(k),x=pend().find(y=>avKey(y)===k);if(!x){toast("Este vídeo já foi avaliado.",true);return}
  const notas=d.notas.filter(n=>(n.txt||"").trim()||(n.imgs||[]).length);if(!notas.length&&!(d.geral||"").trim()&&(d.vel||1)===1){toast("Escreva ao menos uma nota, cole um print ou mude a velocidade.",true);return}
  const usados=[...new Set(notas.flatMap(n=>n.imgs||[]))].filter(q=>d.prints[q]),idx=Object.fromEntries(usados.map((q,j)=>[q,j]));
- const pac={velocidade:d.vel||1,geral:d.geral||"",notas:notas.map(n=>({ini:n.ini,fim:n.fim,tipo:n.tipo||"",txt:n.txt||"",imgs:(n.imgs||[]).filter(q=>q in idx).map(q=>idx[q])})),prints:usados.map(q=>({type:d.prints[q].type,data:d.prints[q].data.split(",")[1]}))};
- b.disabled=true;b.textContent="Enviando…";try{const r=await api("pedirAjusteVideo",x.p.id,x.i.nome,pac);delete AJ[k];ajSave();
+ const pac={velocidade:d.vel||1,geral:d.geral||"",notas:notas.map(n=>({ini:n.ini,fim:n.fim,tipo:n.tipo||"",txt:n.txt||"",imgs:(n.imgs||[]).filter(q=>q in idx).map(q=>idx[q])})),prints:usados.map(q=>d.prints[q].reuse?{reuse:d.prints[q].reuse}:{type:d.prints[q].type,data:d.prints[q].data.split(",")[1]})};
+ b.disabled=true;b.textContent="Enviando…";try{const r=await api("pedirAjusteVideo",x.p.id,x.i.nome,pac);delete AJ[k];S.ajNotas=null;ajSave();
   const nx=pend().filter(y=>avKey(y)!==k)[0];S.avFoco=nx?avKey(nx):k;S.playing=false;fechaAj();toast(`Ajuste enviado${r&&r.prints?` com ${r.prints} ${r.prints===1?"print":"prints"}`:""}. Ele volta para cá refeito.`);await load()}
  catch(err){toast("Não enviou: "+err.message+". O rascunho continua salvo.",true);b.disabled=false;b.textContent="Enviar ajuste ao Codex"}}
 /* Atalhos de teclado no Avaliar (computador): A aprova, D descarta, J ajusta, C copy, E editar copy, ← → navega. */
