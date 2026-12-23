@@ -349,7 +349,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .avrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}.avrow .avc{flex:0 0 260px;scroll-snap-align:start}
 .avseg{margin:0 0 10px}.avbar{z-index:20}.avbar .avbb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.avbt{font-weight:600;color:var(--t)!important;font-size:13px!important}
 .avck b{color:#1a1918;font-size:11.5px}
-@media(max-width:760px){.av2{grid-template-columns:1fr;gap:16px}.avl{position:static;width:100%}.avl .player{width:100%;width:min(100%,calc(64vh * 0.5625));height:auto;aspect-ratio:9/16;margin:0 auto 12px}.avrow .avc{flex-basis:78vw}.avtit{font-size:19px}}
+@media(max-width:760px){.av2{grid-template-columns:1fr;gap:16px}.avl{position:static;width:100%}.avl .player{width:100%;width:min(100%,calc(min(64vh,100dvh - 380px) * 0.5625));height:auto;aspect-ratio:9/16;margin:0 auto 12px}.avrow .avc{flex-basis:78vw}.avtit{font-size:19px}}
 .subida .subg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}.subc{border:1px solid var(--line);border-radius:12px;background:var(--side);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .subh{display:flex;justify-content:space-between;gap:8px}.subh b{font-weight:600}.subcomo{font-size:12.5px;color:var(--m);line-height:1.45}
 .subl{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px}.subl li{display:grid;grid-template-columns:1fr;gap:1px;padding:6px 8px;border-radius:8px;background:var(--bg)}.subl .mono{font-size:11.5px;color:var(--a);word-break:break-all}.subt{font-size:12.5px}.subm{display:flex;gap:4px;flex-wrap:wrap}
@@ -397,7 +397,8 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .vsadd{display:flex;flex-direction:column;gap:12px;max-width:640px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--side)}.vsadd label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--m)}
 .vsadd input{background:var(--bg,#111);border:1px solid var(--line);border-radius:8px;color:var(--t);font:inherit;font-size:14.5px;padding:10px}.vsadd p{margin:0;font-size:12.5px}
 .vsres{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--side);margin:4px 0 16px}
-.vsrt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}.vsver{margin:0;font-size:12.5px;line-height:1.45}.vscnt{display:flex;gap:6px;flex-wrap:wrap;margin:0;font-size:13px}
+.vsrt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}.player video{width:100%;height:100%;background:#000;object-fit:contain;display:block}.avlo{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:var(--m);font-size:13px}.avdrv{position:absolute;right:8px;top:8px;background:#000a;color:#fff;border:0;border-radius:8px;font:inherit;font-size:11.5px;padding:4px 8px;cursor:pointer;text-decoration:none}
+.vsver{margin:0;font-size:12.5px;line-height:1.45}.vscnt{display:flex;gap:6px;flex-wrap:wrap;margin:0;font-size:13px}
 .vsbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:12.5px}.vsbar a.muted{color:var(--d)}
 .vsbrief{margin-bottom:18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px}.vsbrief summary{cursor:pointer;font-size:13px;color:var(--m)}
 .vsleads{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;align-items:start}.vslist{display:flex;flex-direction:column;gap:10px}
@@ -529,7 +530,7 @@ function nav(){const r=route(),n={avaliar:pend().length,copy:cpPend().length,vsl
  const os_=$("#ofsel");if(os_)os_.onchange=()=>{S.of=os_.value;localStorage["v2.of"]=S.of;render();syncCat()};
  
  const mn=Math.round((Date.now()-S.at)/60000);const sh=S.busy?`<span class="spin"></span>Atualizando com o Drive…`:`Atualizado ${mn<1?"agora":mn<120?`há ${mn} min`:`há ${Math.round(mn/60)} h`} · <button class="resync">Atualizar</button>`;$("#sync").innerHTML=sh;$("#sync2").innerHTML=sh}
-function render(){if(!S.st)return;nav();const r=route();$("#main").innerHTML=`<div class="page">${(R[r]||R.semana)()}</div>`;(A[r]||(()=>{}))();guiaPos(r)}
+function render(){if(!S.st)return;document.querySelectorAll("#main video").forEach(v=>{try{v.pause()}catch(_){}});nav();const r=route();$("#main").innerHTML=`<div class="page">${(R[r]||R.semana)()}</div>`;(A[r]||(()=>{}))();guiaPos(r)}
 addEventListener("hashchange",()=>{render();$("#main").scrollTop=0});
 document.addEventListener("click",async e=>{const cn=e.target.closest&&e.target.closest("[data-cpnomes]");if(cn){e.stopPropagation();try{await navigator.clipboard.writeText(cn.dataset.cpnomes);toast("Nomes copiados. Cole na busca do Gerenciador e pause.")}catch(_){toast("Não consegui copiar",true)}return}if(e.target.classList&&e.target.classList.contains("resync")){const y=(M()||{}).sync||{};if((y.meta&&!y.meta.off)||(y.kiwify&&!y.kiwify.off)){S.busy=true;nav();try{await api("sincronizar","painel")}catch(_){}}load(true)}});
 const R={},A={};
@@ -699,7 +700,7 @@ R.avaliar=()=>{const q=pend(),fe=feitos();S.avSel=S.avSel||new Set();S.avDone=S.
  const grupos=AVG.map(([k,t,d,nv])=>[k,t,d,nv,q.filter(x=>avInfo(x.p,x.i).g===k)]).filter(g=>g[4].length);
  const dk=AVD.map(([k,t,d])=>[k,t,d,fe.filter(x=>x.i.decisao===k)]),cur=dk.find(x=>x[0]===S.avDone)||dk[0];
  return`<div class="ph"><div><h1>Avaliar</h1><p class="sub">${q.length?`${q.length} ${q.length===1?"vídeo esperando":"vídeos esperando"} · agrupados pelo que muda`:"Tudo avaliado"}${fe.length?` · ${fe.length} já avaliados`:""}</p></div></div>
- <div class="av2"><div class="avl"><div class="player">${S.playing?`<iframe src="https://drive.google.com/file/d/${i.video}/preview" allow="autoplay"></iframe>`:`<button class="play" id="play"><img src="${thumb(i.video,600)}" alt="" onerror="this.remove()"><span class="pc">${I.play}</span><span style="font-size:12.5px">Toque para assistir</span></button>`}</div>
+ <div class="av2"><div class="avl"><div class="player">${S.playing?avPlayer(S.avFoco,i):`<button class="play" id="play"><img src="${thumb(i.video,600)}" alt="" onerror="this.remove()"><span class="pc">${I.play}</span><span style="font-size:12.5px">Toque para assistir</span></button>`}</div>
 </div>
  <div class="avr"><div class="avfoco">  <div class="avtag">${tg(AVG.find(g=>g[0]===inf.g)[1],inf.g==="teste"?"tipoT":inf.g==="ab"?"ab":"tipoO")}${dec?` <span class="pill ${dec==="aprovado"?"ok":dec==="ajustar"?"warn":"bad"}">${{aprovado:"Aprovado",ajustar:"Ajustar",descartado:"Descartado"}[dec]}</span>`:""}</div>  <h2 class="avtit">${esc(inf.tit)}</h2><p class="muted" style="font-size:12px;margin-top:2px"><span class="mono">${esc(i.nome)}</span> · ${esc(p.id)}</p>  <div class="avmuda"><small>Muda</small>${inf.muda.map(mk).join(" ")}</div>  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm pri" data-cmp="1">Comparar com a original</button><button class="btn sm" data-edcp="1">${I.pen}Editar copy</button>${p.ref.garimpo?`<button class="btn sm" data-ler="${esc(p.ref.garimpo)}">${I.book}Referência</button>`:""}</div></div>${levasAb().filter(p=>p.status==="ajustar").map(fechoHtml).join("")}${grupos.map(([k,t,d,nv,xs])=>`<section class="avg"><div class="avgh"><div><h3>${t} <span class="muted">· ${xs.length}</span></h3><p>${d}</p></div><button class="btn sm" data-lote="${k}">Marcar os ${xs.length}</button></div>${row(xs)}</section>`).join("")||`<p class="empty">Nenhum vídeo esperando.</p>`}${levasAb().filter(p=>p.status!=="ajustar").map(fechoHtml).join("")}
   ${(()=>{const ap=fe.filter(x=>x.i.decisao==="aprovado"&&!x.i.noAr);return ap.length?subidaHtml(ap,false):q.length?subidaHtml(q,true):""})()}
@@ -738,7 +739,8 @@ A.avaliar=()=>{adianta();avTitulos();$("#main").oninput=e=>{const t=e.target;if(
  if(b.dataset.selno){S.avSel=new Set();render();return}
  if(b.dataset.selx){avLote(pend().filter(x=>S.avSel.has(avKey(x))),b.dataset.selx);return}
  if(b.dataset.cmp){const x=byK(S.avFoco);if(x)comparar(x.p.id,x.i.nome);return}
- if(b.id==="play"){S.playing=true;render();return}
+ if(b.id==="play"){S.playing=true;const k=S.avFoco,pr=buscaPrevia(k);render();Promise.resolve(pr).then(()=>{if(route()==="avaliar"&&S.playing&&S.avFoco===k)render()});return}
+ if(b.dataset.avdrive){S.avDrive=S.avFoco;render();return}
  if(b.dataset.foco){S.avFoco=b.dataset.foco;S.playing=false;render();if(innerWidth<=760)window.scrollTo({top:0,behavior:"smooth"});return}
  if(b.dataset.ler){ler(b.dataset.ler);return}
  if(b.dataset.d){const x=byK(S.avFoco);if(!x)return;let com="";if(b.dataset.d==="ajustar"){abreAj(S.avFoco);return}
@@ -780,6 +782,12 @@ function buscaPrevia(k){const c=PRV[k];if(c&&!c.erro)return c.p;const x=ajAcha(k
 let PFT=null,PFR=false;
 function adianta(){clearTimeout(PFT);PFT=setTimeout(async()=>{if(PFR||route()!=="avaliar")return;PFR=true;try{const q=pend().map(avKey),i=Math.max(0,q.indexOf(S.avFoco)),n=innerWidth<=760?1:4;
  for(const k of [...q.slice(i),...q.slice(0,i)].slice(0,n)){if(route()!=="avaliar")break;if(!PRV[k])await buscaPrevia(k)}}finally{PFR=false}},1200)}
+/* Player do Avaliar: a prévia leve vem pelo servidor e toca no celular sem login no Google; o player do Drive fica de reserva. */
+function avPlayer(k,i){const c=PRV[k],drive=`<iframe src="https://drive.google.com/file/d/${i.video}/preview" allow="autoplay"></iframe>`;
+ if(S.avDrive===k)return drive;
+ if(c&&c.url)return`<video src="${c.url}" controls autoplay playsinline preload="auto"></video><button class="avdrv" data-avdrive="1">Ver no player do Drive</button>`;
+ if(!c||c.lo)return`<div class="avlo"><span class="spin"></span>Carregando o vídeo…</div>`;
+ return drive+`<a class="avdrv" href="https://drive.google.com/file/d/${encodeURIComponent(i.video)}/view" target="_blank" rel="noopener">${c.sem==="velha"?"Prévia desatualizada: abrir no Drive":"Sem prévia leve: abrir no Drive"}</a>`}
 /* Tirar o vídeo da tela não para o som: tem que pausar e soltar a fonte. */
 function soltaVideo(){document.querySelectorAll("#ajplayer video").forEach(v=>{v.onloadedmetadata=v.ontimeupdate=v.onplay=v.onpause=v.onseeked=null;v.pause();v.removeAttribute("src");v.load()});tlBusy=false;tlNext=null}
 
