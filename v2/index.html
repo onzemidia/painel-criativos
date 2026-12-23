@@ -250,7 +250,7 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .accb .bar{margin:12px;bottom:16px}.sm2{color:var(--d);font-size:12.5px;margin-top:3px}.camps .camp{border-bottom:0;border-top:1px solid var(--line);justify-content:space-between}.camps .camp:first-child{border-top:0}.camp.off{opacity:.6}.camp .cn{display:flex;flex-direction:column;gap:2px;min-width:0}.tip{font-size:12px;color:var(--d);padding:8px 16px 10px;line-height:1.45}.tip b{color:var(--m);font-weight:600}.accb .camps{border-bottom:1px solid var(--line)}
 .stale{display:flex;gap:10px;align-items:flex-start;margin:12px 12px 0;padding:12px 14px;border-radius:12px;background:var(--warnS);color:var(--t);font-size:13.5px;line-height:1.45}.stale svg{width:18px;height:18px;color:var(--warn);flex:none;margin-top:1px}
 .upb{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}.upb label{cursor:pointer}.spin{display:inline-block;width:10px;height:10px;border:2px solid var(--line2);border-top-color:var(--a);border-radius:50%;animation:sp 1s linear infinite;margin-right:6px;vertical-align:-1px}@keyframes sp{to{transform:rotate(360deg)}}
-.msync{display:none}@media(max-width:760px){.msync{display:block;padding:10px 16px 0;margin:0;font-size:12px}}
+.msync{display:none}@media(max-width:760px){.msync{display:block;padding:10px 16px 0;margin:0;font-size:12px}.app{grid-template-rows:auto minmax(0,1fr)}}
 .tg{display:inline-block;font-size:11.5px;font-weight:500;line-height:1.5;border-radius:6px;padding:0 7px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}.tk{color:var(--c);font-weight:500}.sm2 .sep{color:var(--d);margin:0 5px}
 .dtop{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px;margin-bottom:4px}.dtop .inp{width:100%}
 .djump{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}.djump a{flex:none;font-size:12.5px;color:var(--m);border:1px solid var(--line2);border-radius:99px;padding:4px 11px;text-decoration:none}.djump a:hover{color:var(--t);border-color:var(--a)}
@@ -357,6 +357,61 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 .mini{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}.mini>div{display:flex;align-items:center;gap:10px}.mini .mono{font-size:13px}.mini .nums{flex:1}.mini .btn{padding:4px 7px}.mini .btn svg{width:15px;height:15px;margin:0}
 .hip{color:var(--m);font-size:13.5px;line-height:1.5;padding:10px 0 4px}
 @media(max-width:760px){.acch{padding:14px}.acch .at{font-size:17px}.accb .bar{bottom:calc(78px + env(safe-area-inset-bottom))}}
+/* produção */
+.prtip{padding:0 0 14px;max-width:820px}
+.prg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.prc{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--side);color:var(--t);text-decoration:none}.prc:hover{border-color:var(--line2)}
+.prct{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.prct .mono{font-size:13px;word-break:break-all}
+.prm{font-size:12.5px;color:var(--m);margin:0}.prm .vez{color:var(--warn);font-weight:600}
+.prbar{height:6px;border-radius:99px;background:var(--s1);overflow:hidden}.prbar i{display:block;height:100%;background:var(--ok);border-radius:99px}.prbar.big{height:8px}
+.prback{display:inline-block;margin-bottom:6px;padding:0;font-size:13px}.prh1{font-size:20px;word-break:break-all}
+.prrod{margin:0 0 14px}
+.prres{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--side);margin-bottom:16px}.prres p{margin:0;font-size:14px}
+.prvez{display:flex;flex-direction:column;gap:6px;font-size:13.5px}.prvez a{color:var(--a)}
+.prcred{font-size:13px!important;color:var(--m);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prl{display:flex;flex-direction:column;gap:8px}
+.prc2{border:1px solid var(--line);border-radius:12px;background:var(--side);overflow:hidden}.prc2.on{border-color:var(--line2)}
+.prch{display:grid;grid-template-columns:34px minmax(0,1fr) auto 20px;gap:12px;align-items:center;width:100%;padding:12px 14px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.prn{font-family:var(--mono,ui-monospace,monospace);font-size:13px;color:var(--m);background:var(--s1);border-radius:7px;padding:4px 0;text-align:center}
+.prtx{font-size:14px;line-height:1.4}.prst{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.prch .chev{transition:transform .15s;color:var(--d)}.prc2.on .prch .chev{transform:rotate(180deg)}
+.prb{padding:4px 16px 16px 60px;display:flex;flex-direction:column;gap:12px}
+.prtipo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.prprox{margin:0;font-size:13.5px;padding:9px 12px;border-radius:9px;background:var(--aS);color:var(--t)}
+.prenv{margin:0;font-size:13px;color:var(--m);display:flex;gap:8px;align-items:center}
+.prp{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;opacity:.72}.prp.on,.prp.feito{opacity:1}
+.prpn{width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12.5px;color:var(--m)}.prpn svg{width:15px;height:15px}
+.prp.feito .prpn{background:var(--okS);border-color:transparent;color:var(--ok)}.prp.on .prpn{background:var(--a);border-color:var(--a);color:#1a1918;font-weight:600}
+.prpb{display:flex;flex-direction:column;gap:7px;min-width:0}.prpb>b{font-size:14px;font-weight:600;padding-top:3px}
+.prd{margin:0;font-size:13px;color:var(--m);line-height:1.45}.prd.ok{color:var(--ok)}.prp0{margin:0;font-size:13.5px;color:var(--m)}
+.prpr{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px}.prpr small{display:block;color:var(--d);font-size:11.5px;margin-bottom:3px}.prpr p{margin:0;font-size:12.5px;line-height:1.45;color:var(--m);max-height:7.3em;overflow:auto}
+.pra{display:flex;gap:7px;flex-wrap:wrap}.pra a.btn{color:var(--t);text-decoration:none}
+.prf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;padding:6px 0;border-top:1px dashed var(--line)}.prf .mono{font-size:12px;word-break:break-all}.prf .btn{margin-left:auto}.prf a.btn{color:var(--t);text-decoration:none}
+.prpl{padding:4px 0 6px}.prpl video{display:block;width:min(260px,100%);aspect-ratio:9/16;background:#000;border-radius:10px}
+.prav{margin:0;padding-left:18px;font-size:13px;color:var(--warn);display:flex;flex-direction:column;gap:3px}
+.prcf summary,.prext summary{cursor:pointer;font-size:12.5px;color:var(--d)}.prcf pre{white-space:pre-wrap;font-size:11.5px;color:var(--m);background:var(--bg);border-radius:8px;padding:9px;margin:6px 0 0}
+.prolho{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+.prext{margin-top:18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px}
+.prcrf{display:flex;flex-direction:column;gap:8px;margin:10px 0}.prcrf input{background:var(--bg,#111);border:1px solid var(--line);border-radius:8px;color:var(--t);font:inherit;font-size:14.5px;padding:9px 10px}
+@media(max-width:760px){.prch{grid-template-columns:30px minmax(0,1fr) 18px;gap:10px}.prst{grid-column:2/3;justify-content:flex-start}.prch .chev{grid-row:1;grid-column:3}.prb{padding:4px 12px 14px}.prg{grid-template-columns:1fr}.prf .btn{margin-left:0}}
+/* vsl */
+.vsadd{display:flex;flex-direction:column;gap:12px;max-width:640px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--side)}.vsadd label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--m)}
+.vsadd input{background:var(--bg,#111);border:1px solid var(--line);border-radius:8px;color:var(--t);font:inherit;font-size:14.5px;padding:10px}.vsadd p{margin:0;font-size:12.5px}
+.vsres{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--side);margin:4px 0 16px}
+.vsrt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}.vsver{margin:0;font-size:12.5px;line-height:1.45}.vscnt{display:flex;gap:6px;flex-wrap:wrap;margin:0;font-size:13px}
+.vsbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:12.5px}.vsbar a.muted{color:var(--d)}
+.vsbrief{margin-bottom:18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px}.vsbrief summary{cursor:pointer;font-size:13px;color:var(--m)}
+.vsleads{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;align-items:start}.vslist{display:flex;flex-direction:column;gap:10px}
+.vsc{border:1px solid var(--line);border-radius:12px;background:var(--side);padding:14px 16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.vsc.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}.vsc.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}.vsc.bad{opacity:.6}
+.vsh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vsh h3{margin:0;font-size:15px;font-weight:600;margin-right:auto}
+.vsant{background:none;border:1px dashed var(--line2);border-radius:99px;color:var(--m);font:inherit;font-size:11.5px;padding:2px 9px;cursor:pointer}.vsant:hover{color:var(--t)}
+.vstx{font-size:14px;line-height:1.6;color:var(--t)}.vstx p{margin:0 0 10px}.vstx p:last-child{margin:0}.vsnota{color:var(--d);font-style:italic}
+.vsleads .vstx{font-size:13.5px}.vsleads .vsc.wide{grid-column:1/-1}
+.vscmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vscmp>div{background:var(--bg);border-radius:9px;padding:10px 12px}.vscmp small{display:block;color:var(--d);font-size:11.5px;margin-bottom:6px}.vscmp .vstx{font-size:13px;line-height:1.55}.vsig{margin:0;font-size:12.5px}
+.vsta{width:100%;background:var(--bg,#111);border:1px solid var(--line2);border-radius:9px;color:var(--t);font:inherit;font-size:14px;line-height:1.55;padding:10px 12px;resize:vertical}
+.vsc .cpa{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:1100px){.vsleads{grid-template-columns:1fr}}
+@media(max-width:760px){.vscmp{grid-template-columns:1fr}.vsc{padding:12px}.vsc .cpa{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -466,10 +521,10 @@ function leva(){const o=OF(),L=LEI(),cs=copias(),V=validados().sort((a,b)=>b.ven
 
 
 /* ---------- casca ---------- */
-const PAGES={semana:["Semana",I.sem],aberturas:["Aberturas",I.ab],copy:["Copy",I.pen],avaliar:["Avaliar",I.av],catalogo:["Catálogo",I.cat],resultados:["Resultados",I.res],referencias:["Referências",I.ref],estilos:["Estilos",sv('<rect x="3.5" y="4" width="7" height="16" rx="1.8"/><rect x="13.5" y="4" width="7" height="7" rx="1.8"/><rect x="13.5" y="14" width="7" height="6" rx="1.8"/>')]};
+const PAGES={semana:["Semana",I.sem],aberturas:["Aberturas",I.ab],copy:["Copy",I.pen],vsl:["VSL",sv('<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M7 20h10"/>')],producao:["Produção",sv('<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l2.5-5 4 1-1.5 4M9.5 5l4 1-1.5 3M14 6l4 1-1 2"/>')],avaliar:["Avaliar",I.av],catalogo:["Catálogo",I.cat],resultados:["Resultados",I.res],referencias:["Referências",I.ref],estilos:["Estilos",sv('<rect x="3.5" y="4" width="7" height="16" rx="1.8"/><rect x="13.5" y="4" width="7" height="7" rx="1.8"/><rect x="13.5" y="14" width="7" height="6" rx="1.8"/>')]};
 const route=()=>(location.hash.slice(1)||"semana").split("/")[0];
 const pend=()=>(S.st?S.st.pedidos:[]).flatMap(p=>p.status==="rascunho"?[]:p.itens.filter(i=>!i.decisao&&i.video).map(i=>({p,i})));
-function nav(){const r=route(),n={avaliar:pend().length,copy:cpPend().length};const h=Object.entries(PAGES).map(([k,[t,ic]])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${ic}<span>${t}</span>${n[k]?`<span class="n">${n[k]}</span>`:""}</a>`).join("");
+function nav(){const r=route(),n={avaliar:pend().length,copy:cpPend().length,vsl:vsPend()};const h=Object.entries(PAGES).map(([k,[t,ic]])=>`<a href="#${k}" ${r===k?'aria-current="page"':""}>${ic}<span>${t}</span>${n[k]?`<span class="n">${n[k]}</span>`:""}</a>`).join("");
  $("#nav").innerHTML=h;$("#tabbar").innerHTML=h;{const tb=$("#tabbar"),at=tb.querySelector("[aria-current]");if(at&&tb.scrollWidth>tb.clientWidth)tb.scrollLeft=at.offsetLeft-(tb.clientWidth-at.offsetWidth)/2}const o=OF(),ofs=Object.values(S.v2.ofertas||{});$("#ofname").innerHTML=ofs.length>1?`<select class="ofsel" id="ofsel">${ofs.map(x=>`<option value="${esc(x.codigo)}" ${x.codigo===S.of?"selected":""}>${esc(x.codigo)} · ${esc(x.nome||"")}</option>`).join("")}</select>`:esc(`${o.codigo||""} · ${o.nome||""} · ${IDI[o.idioma]||o.idioma||""}`);
  const os_=$("#ofsel");if(os_)os_.onchange=()=>{S.of=os_.value;localStorage["v2.of"]=S.of;render();syncCat()};
  
@@ -1221,6 +1276,15 @@ A.dicionario=()=>{const q=$("#dicq");if(q)q.oninput=()=>{const v=q.value.trim().
  document.querySelectorAll("[data-jump]").forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})})};
 /* ---------- GUIA: passo a passo de cada aba (botão "Guia desta aba"; abre sozinho na 1ª visita) ---------- */
 const GUIA={
+ vsl:[
+  {t:"VSL por partes",p:"Cole o link do Google Doc da VSL. O painel separa as partes pelos títulos entre colchetes ([LEAD A], [BACKGROUND STORY], [BIG OFFER]…) e o Doc nunca é alterado."},
+  {t:"Avaliar",p:"Cada parte tem <b>Aprovar</b>, <b>Ajustar</b> (com o que mudar) e <b>Descartar</b>, como os criativos. <b>Editar</b> guarda a sua versão da parte. Os leads ficam lado a lado."},
+  {t:"Comparar com a antiga",p:"Cada parte pode ser ligada a um trecho da VSL antiga (PT05-PT12). <b>Comparar</b> mostra palavra a palavra o que mudou. Em <b>Português</b> tudo aparece traduzido."},
+  {t:"Texto final",p:"<b>Baixar o texto final</b> junta tudo que não foi descartado, já com as suas edições, no mesmo formato do Doc."}],
+ producao:[
+  {t:"Produção",p:"Aqui ficam os vídeos que o Codex dividiu em cenas. Cada cena mostra em que passo está e de quem é a vez: <b>Sua vez</b> (Flow, DreamFace ou olhar) ou <b>Com o Codex</b> (preparar o par, conferir)."},
+  {t:"Pessoa falando",p:"1. Copie o prompt, abra o <b>Flow</b> com o retrato e gere. 2. <b>Importar take</b> traz o vídeo para a pasta. 3. O Codex prepara o par. 4. Baixe o MP4 e o WAV, gere no <b>DreamFace</b> e use <b>Importar retorno</b>. 5. O Codex confere e você marca <b>Boca e rosto ok</b>."},
+  {t:"Créditos",p:"Ao importar, o painel pergunta quantos créditos a geração gastou. O total por ferramenta aparece no topo do vídeo. O Codex começa o que estiver com ele quando você disser “processa a fila”."}],
  semana:[
   {t:"Bem-vindo ao painel",p:"Este guia mostra cada parte da aba. Use <b>Próximo</b> ou as setas do teclado. Dá para abrir de novo quando quiser, no botão <b>Guia desta aba</b>, no topo."},
   {el:"#nav,#tabbar",t:"As abas",p:"<b>Semana</b> é o dia a dia. <b>Aberturas</b> cria começos novos para quem vende. <b>Copy</b> é onde você aprova o texto antes de virar vídeo. <b>Avaliar</b> é onde os vídeos prontos esperam o sim. <b>Catálogo</b> guarda tudo o que já rodou. <b>Resultados</b> e <b>Referências</b> são consulta."},
@@ -1311,6 +1375,220 @@ R.resultados=()=>{const m=M();if(!m)return`<div class="ph"><div><h1>Resultados</
  <div class="card grid"><table><thead><tr><th style="text-align:left">Argumento</th>${fmts.map(f=>`<th>${STY[f]}</th>`).join("")}</tr></thead><tbody>${args.map(a=>`<tr><th>${esc(a)}</th>${fmts.map(f=>`<td>${cell(a,f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
 A.resultados=()=>{$("#main").onclick=e=>{const b=e.target.closest("[data-rk]");if(b){S.rk=b.dataset.rk;render()}}};
 
+/* ---------- PRODUÇÃO (22/12/2026): cada vídeo em cenas, com o Google Flow e o DreamFace dentro do painel ----------
+ * Lê 2 materiais/<NOME>/ pelo servidor (producao.gs). O painel importa takes e retornos para gerados/ e anota tipo, olho e créditos no producao.json.
+ * Preparar o par e conferir o retorno é com o Codex (dreamface.py, precisa de ffmpeg): ele faz isso no "processa a fila". */
+const PRD={lista:null,det:{},lo:{},vid:{},vlo:{},play:null,alvo:null,open:{},envia:{}};
+const FLOW_URL="https://labs.google/fx/tools/flow",DF_URL="https://www.dreamfaceapp.com/";
+const PROMPT_LIPSYNC="Preserve o rosto, o cabelo, a roupa e a iluminação da referência. Plano médio vertical com câmera fixa. A pessoa olha para a lente, pisca naturalmente e faz movimentos pequenos de cabeça e ombros. Mantenha a boca visível durante todo o plano. Sem mãos cobrindo o rosto, sem texto, sem saltos de enquadramento e sem fala audível.";
+const PTIPO={pessoa:"Pessoa falando",broll:"B-roll",material:"Material pronto"};
+function prdLista(force){if(PRD.lo.$l)return;PRD.lo.$l=1;api("listaProducao",!!force).then(r=>{PRD.lista=r},e=>{PRD.lista={erro:e.message}}).finally(()=>{PRD.lo.$l=0;if(route()==="producao")render()})}
+function prdDet(nome,force){if(PRD.lo[nome])return;PRD.lo[nome]=1;api("getProducao",nome,!!force).then(r=>{PRD.det[nome]=r},e=>{PRD.det[nome]={erro:e.message}}).finally(()=>{PRD.lo[nome]=0;if(route()==="producao")render()})}
+const prdSub=()=>{const p=location.hash.slice(1).split("/");return{nome:decodeURIComponent(p[1]||""),rod:p.length>2?decodeURIComponent(p[2]):null}};
+const prdHash=(n,r)=>"#producao/"+encodeURIComponent(n)+(r!=null?"/"+encodeURIComponent(r):"");
+const dlUrl=id=>"https://drive.google.com/uc?export=download&id="+encodeURIComponent(id),vwUrl=id=>"https://drive.google.com/file/d/"+encodeURIComponent(id)+"/view";
+const segs=x=>(Math.round(x*100)/100).toString().replace(".",",")+" s";
+/* a conferência que vale: a do retorno alinhado, se houver; senão a mais nova */
+const prdConf=c=>{const a=c.confs.filter(x=>x.alinhado);return(a.length?a:c.confs).slice(-1)[0]||null};
+const ultimo=l=>l.slice().sort((a,b)=>String(a.t).localeCompare(String(b.t))).slice(-1)[0]||null;
+/* em que passo a cena está, e de quem é a vez */
+function prdEstado(c){const conf=prdConf(c),ret=ultimo([...c.retornos,...c.alinhados]);
+ if(c.tipo==="material")return{fim:1,l:"Vai direto para a edição",k:"ok",quem:"codex",passo:9};
+ if(c.olho==="ok")return{fim:1,l:"Pronta",k:"ok",quem:"",passo:9};
+ if(c.olho==="refazer")return{l:"Refazer",k:"bad",quem:"voce",passo:1,p:"Gere um take novo no Flow e importe aqui."};
+ if(c.tipo==="broll")return c.takes.length?{l:"Take pronto: olhe",k:"acc",quem:"voce",passo:4,p:"Assista ao take e marque se ficou bom."}:{l:"Falta o take do Flow",k:"warn",quem:"voce",passo:1,p:"Copie o prompt, gere no Flow e importe o take."};
+ if(!c.takes.length&&!c.parMp4)return{l:"Falta o take do Flow",k:"warn",quem:"voce",passo:1,p:"Copie o prompt, gere no Flow e importe o take."};
+ if(!c.parMp4)return{l:"Codex prepara o par",k:"acc",quem:"codex",passo:2,p:"O Codex tira o som do take e corta a narração na mesma duração."};
+ if(!ret)return{l:"Par pronto: vai ao DreamFace",k:"warn",quem:"voce",passo:3,p:"Baixe o MP4 e o WAV, gere no DreamFace (Video Lipsync) e importe o retorno."};
+ if(!conf||String(conf.t)<String(ret.t))return{l:"Codex confere o retorno",k:"acc",quem:"codex",passo:4,p:"O Codex mede quadros, fps e atraso do retorno."};
+ if(!conf.ok)return{l:`${conf.avisos.length} ${conf.avisos.length===1?"aviso":"avisos"} na conferência`,k:"warn",quem:"voce",passo:5,p:"Leia os avisos. Se não der para corrigir na montagem, refaça a cena."};
+ return{l:"Conferida: olhe a boca",k:"acc",quem:"voce",passo:5,p:"As medidas estão certas. Falta você olhar boca, rosto e naturalidade."}}
+const prdCred=cr=>{const t={};(cr||[]).forEach(x=>{t[x.ferramenta]=(t[x.ferramenta]||0)+(+x.qtd||0)});return t};
+const credTxt=t=>Object.keys(t).length?Object.entries(t).map(([f,q])=>`${f} <b>${String(q).replace(".",",")}</b>`).join(" · "):"nenhum anotado";
+
+R.producao=()=>{const{nome,rod}=prdSub();return nome?prdVideo(nome,rod):prdLst()};
+function prdLst(){if(!PRD.lista)prdLista();const L=PRD.lista,meus=Array.isArray(L)?L.filter(x=>x.oferta===S.of):[];
+ const com=new Set(meus.map(x=>x.nome.toUpperCase()));
+ const fila=(S.st.pedidos||[]).filter(p=>!p.erro&&/^(copy-aprovada|em-producao|producao)$/.test(p.status)).flatMap(p=>(p.plano||[]).filter(n=>!com.has(String(n).toUpperCase())&&!(p.itens||[]).some(i=>i.nome===n&&i.video)).map(n=>({p,n})));
+ const card=x=>{const d=PRD.det[x.nome],r=d&&!d.erro&&d.rodadas[0],cs=r?r.cenas:[],es=cs.map(prdEstado),pr=es.filter(e=>e.fim).length,vc=es.filter(e=>e.quem==="voce").length,cx=es.filter(e=>e.quem==="codex"&&!e.fim).length,est=(x.nome.split("_")[1]||"");
+  return`<a class="prc" href="${prdHash(x.nome)}"><div class="prct"><span class="mono">${esc(x.nome)}</span>${STY[est]?tg(STY[est],"mud"):""}</div>
+  ${d&&!d.erro&&!r?`<p class="prm">Pasta criada, ainda sem cenas.</p>`:r?`<div class="prbar" title="${pr} de ${cs.length} cenas prontas"><i style="width:${cs.length?100*pr/cs.length:0}%"></i></div><p class="prm">${pr} de ${cs.length} ${cs.length===1?"cena pronta":"cenas prontas"}${vc?` · <b class="vez">${vc} na sua vez</b>`:""}${cx?` · ${cx} com o Codex`:""}${x.rodadas.length>1?` · ${x.rodadas.length} rodadas`:""}</p>`:`<p class="prm">${d&&d.erro?esc(d.erro):"Lendo as cenas…"}</p>`}
+  <p class="prm muted">Mexido em ${x.t?new Date(x.t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—"}</p></a>`};
+ meus.slice(0,12).forEach(x=>{if(!PRD.det[x.nome])prdDet(x.nome)});
+ return`<div class="ph"><div><h1>Produção</h1><p class="sub">Cada vídeo dividido em cenas: o que vai para o Google Flow, o que vai para o DreamFace e o que já voltou.</p></div><button class="btn sm" id="prdRe">Atualizar</button></div>
+ <p class="tip prtip"><b>Como funciona.</b> Pessoa falando: prompt e retrato no <b>Flow</b>, take de volta aqui, o Codex prepara o par, o par vai ao <b>DreamFace</b>, o retorno volta aqui, o Codex confere e você olha a boca. B-roll: só o Flow. Material pronto vai direto para a edição.</p>
+ ${!L?`<p class="loading">Procurando vídeos em produção no Drive…</p>`:L.erro?`<p class="empty">Não consegui ler: ${esc(L.erro)}</p>`:meus.length?`<div class="prg">${meus.map(card).join("")}</div>`:`<p class="empty">Nenhum vídeo desta oferta foi dividido em cenas ainda.</p>`}
+ ${fila.length?`<section class="cpp" style="margin-top:22px"><div class="cpph"><div><h3>Ainda sem cenas</h3><p>${fila.length} ${fila.length===1?"vídeo com a copy aprovada":"vídeos com a copy aprovada"}. O Codex divide em cenas quando começar a produzir. No Codex: “processa a fila”.</p></div></div><div class="chips">${fila.slice(0,30).map(x=>`<span class="chip mono">${esc(x.n)}</span>`).join("")}</div></section>`:""}`}
+
+function prdVideo(nome,rodQ){const d=PRD.det[nome];if(!d)prdDet(nome);
+ const topo=`<div class="ph"><div><a class="linkbtn prback" href="#producao">← Todos os vídeos</a><h1 class="mono prh1">${esc(nome)}</h1><p class="sub">${STY[nome.split("_")[1]]||""}${d&&d.pasta?` · <a href="${esc(d.pasta)}" target="_blank" rel="noopener">Abrir a pasta no Drive</a>`:""}</p></div><button class="btn sm" id="prdRe">Atualizar</button></div>`;
+ if(!d||(!d.rodadas&&!d.erro))return topo+`<p class="loading">Lendo as cenas no Drive…</p>`;
+ if(d.erro)return topo+`<p class="empty">Não consegui ler: ${esc(d.erro)}</p>`;
+ if(!d.rodadas.length)return topo+`<p class="empty">A pasta existe, mas ainda não tem “para gerar”, “gerados” nem lista de cenas. O Codex monta isso quando começar a produzir.</p>`;
+ const r=d.rodadas.find(x=>x.rodada===rodQ)||d.rodadas[0],rk=nome+"|"+r.rodada,cs=r.cenas,es=cs.map(prdEstado),pr=es.filter(e=>e.fim).length,vc=cs.filter((c,i)=>es[i].quem==="voce"),cx=cs.filter((c,i)=>es[i].quem==="codex"&&!es[i].fim),ct=prdCred(r.creditos);
+ const rods=d.rodadas.length>1?`<div class="seg prrod">${d.rodadas.map(x=>`<button data-prrod="${esc(x.rodada)}" aria-pressed="${x===r}">${esc(x.rodada||"Pasta principal")} · ${x.cenas.length}</button>`).join("")}</div>`:"";
+ const resumo=`<div class="prres"><div class="prbar big"><i style="width:${cs.length?100*pr/cs.length:0}%"></i></div>
+  <p><b>${pr} de ${cs.length}</b> ${cs.length===1?"cena pronta":"cenas prontas"}${r.temLista?"":" · <span class=\"muted\">sem a lista de cenas do Codex (textos aparecem quando ele gravar o cenas.json)</span>"}</p>
+  <div class="prvez">${vc.length?`<div><span class="pill warn">Sua vez</span> ${vc.length===1?"cena":"cenas"} ${vc.map(c=>`<a href="#" data-prgo="${c.cena}">${c.cena}</a>`).join(", ")}</div>`:""}${cx.length?`<div><span class="pill acc">Com o Codex</span> ${cx.map(c=>c.cena).join(", ")} · no Codex: “processa a fila”</div>`:""}${!vc.length&&!cx.length&&cs.length?`<div><span class="pill ok">Tudo pronto</span> as cenas podem ir para a montagem.</div>`:""}</div>
+  <p class="prcred">Créditos anotados: ${credTxt(ct)} <button class="btn sm" data-prcred="1">Anotar créditos</button></p></div>`;
+ const extras=r.extras.length?`<details class="prext"><summary>Outros arquivos da rodada (${r.extras.length})</summary>${r.extras.map(f=>`<div class="prf"><span class="mono">${esc(f.onde)}/${esc(f.nome)}</span>${f.txt!=null?`<button class="btn sm" data-prcp="${esc(f.id)}">Copiar prompt</button>`:""}${/\.mp4$/i.test(f.nome)?`<button class="btn sm" data-prver="${esc(f.id)}">${I.play}Ver</button>`:`<a class="btn sm" href="${vwUrl(f.id)}" target="_blank" rel="noopener">Abrir</a>`}</div>${PRD.vid[f.id]||PRD.vlo[f.id]?prdPlayer(f.id):""}`).join("")}</details>`:"";
+ return topo+rods+resumo+`<div class="prl">${cs.map((c,i)=>prdCena(c,es[i],rk,vc[0]&&vc[0].cena)).join("")||`<p class="empty">Nenhuma cena nesta rodada.</p>`}</div>`+extras}
+
+function prdPlayer(id){const v=PRD.vid[id];if(PRD.vlo[id])return`<div class="prpl"><p class="loading">Buscando o vídeo…</p></div>`;if(!v)return"";
+ if(v.grande)return`<div class="prpl"><p class="muted">Vídeo grande demais para tocar aqui. <a href="${esc(v.url)}" target="_blank" rel="noopener">Abrir no Drive</a></p></div>`;
+ if(v.erro)return`<div class="prpl"><p class="muted">Não consegui buscar: ${esc(v.erro)}</p></div>`;
+ return`<div class="prpl"><video src="${v.url}" controls playsinline preload="metadata" data-prvid="${esc(id)}"></video></div>`}
+const prdArq=(f,rot)=>`<div class="prf"><span class="mono">${esc(f.nome)}</span>${rot?`<span class="muted">${rot}</span>`:""}<button class="btn sm" data-prver="${esc(f.id)}" aria-pressed="${!!(PRD.vid[f.id]||PRD.vlo[f.id])}">${I.play}${PRD.vid[f.id]?"Fechar":"Ver"}</button></div>${PRD.vid[f.id]||PRD.vlo[f.id]?prdPlayer(f.id):""}`;
+const passo=(n,t,on,feito,body,mini)=>`<div class="prp ${feito?"feito":""} ${on?"on":""}"><div class="prpn">${feito?I.ck:n}</div><div class="prpb"><b>${t}</b>${feito&&!on&&mini!=null?mini:body}</div></div>`;
+
+function prdCena(c,e,rk,prim){const k=rk+"|"+c.cena,op=k in PRD.open?PRD.open[k]:c.cena===prim,conf=prdConf(c),env=PRD.envia[k];
+ const head=`<button class="prch" data-prop="${esc(k)}" id="prc_${c.cena}"><span class="prn">${esc(c.cena)}</span><span class="prtx">${c.texto?esc(c.texto):`<span class="muted">Sem texto na lista de cenas</span>`}</span><span class="prst">${tg(PTIPO[c.tipo],"mud")}<span class="pill ${e.k}">${esc(e.l)}</span>${c.quadros||(c.par&&c.par.quadros)?`<span class="muted nums">${segs((c.par&&c.par.quadros||c.quadros)/(+(c.par&&c.par.fps)||30))}</span>`:""}</span><span class="chev">${I.chev}</span></button>`;
+ if(!op)return`<section class="prc2">${head}</section>`;
+ const tipoSel=`<div class="prtipo"><span class="muted">Tipo da cena</span><div class="seg">${Object.entries(PTIPO).map(([t,l])=>`<button data-prtipo="${esc(c.cena)}|${t}" aria-pressed="${c.tipo===t}">${l}</button>`).join("")}</div></div>`;
+ const prompt=c.prompt||(c.tipo==="pessoa"?PROMPT_LIPSYNC:"");
+ const sending=env?`<p class="prenv"><span class="spin"></span>${esc(env)}</p>`:"";
+ let corpo="";
+ if(c.tipo==="material")corpo=`<p class="prp0">Esta cena usa material que já existe (acervo, banco grátis ou gravação). Não passa pelo Flow nem pelo DreamFace: o Codex leva direto para a edição.</p>`;
+ else{
+  const s1=passo(1,"Google Flow",e.passo===1,c.takes.length>0||!!c.parMp4,`<p class="prd">Vídeo → Frames, 9:16, ${c.tipo==="pessoa"?"retrato no quadro inicial. Confira modelo, duração e créditos antes de gerar. Uma saída só no piloto.":"uma saída. Confira os créditos antes de gerar."}</p>
+   ${prompt?`<div class="prpr"><small>${c.prompt?"Prompt do Codex":"Prompt padrão para quem recebe lipsync"}</small><p>${esc(prompt)}</p></div>`:`<p class="muted">O Codex ainda não escreveu o prompt desta cena.</p>`}
+   <div class="pra">${prompt?`<button class="btn sm" data-prcpt="${esc(c.cena)}">Copiar prompt</button>`:""}${c.refs.map((f,j)=>`<a class="btn sm" href="${vwUrl(f.id)}" target="_blank" rel="noopener">Retrato${c.refs.length>1?" "+(j+1):""}</a>`).join("")}<a class="btn sm" href="${FLOW_URL}" target="_blank" rel="noopener">Abrir o Flow ↗</a><button class="btn sm ${e.passo===1?"pri":""}" data-prup="${esc(c.cena)}|take">Importar take</button></div>
+   ${c.takes.map(f=>prdArq(f,"take do Flow")).join("")}`,c.takes.length?c.takes.map(f=>prdArq(f,"take do Flow")).join(""):`<p class="prd">Take já usado no par.</p>`);
+  if(c.tipo==="broll")corpo=s1+passo(2,"Olhar",e.passo===4,c.olho==="ok",`<p class="prd">Assista ao take inteiro: sem corte no meio, sem texto, coerente com a cena.</p>`);
+  else{const p=c.par;
+   const s2=passo(2,"Par para o DreamFace",e.passo===2,!!c.parMp4,c.parMp4?`<p class="prd">Pronto${p?`: ${p.quadros} quadros a ${esc(p.fps)} fps (${segs(p.quadros/(+p.fps||30))})${p.de!=null?`, narração de ${segs(p.de)} a ${segs(p.ate)}`:""}`:""}. Vídeo sem som e áudio com a mesma duração.</p><div class="pra"><a class="btn sm" href="${dlUrl(c.parMp4.id)}" target="_blank" rel="noopener">Baixar o MP4</a>${c.parWav?`<a class="btn sm" href="${dlUrl(c.parWav.id)}" target="_blank" rel="noopener">Baixar o WAV</a>`:""}</div>`:`<p class="prd">${c.takes.length?"O take já está aqui. O Codex tira o som, corta a narração e deixa os dois do mesmo tamanho. No Codex: “processa a fila”.":"Depende do take do Flow."}</p>`);
+   const s3=passo(3,"DreamFace",e.passo===3,c.retornos.length+c.alinhados.length>0,`<p class="prd">Video Lipsync com o MP4 e o WAV desta cena. Piloto curto primeiro; o resto só depois de aprovado.</p><div class="pra"><a class="btn sm" href="${DF_URL}" target="_blank" rel="noopener">Abrir o DreamFace ↗</a>${c.parMp4?`<button class="btn sm ${e.passo===3?"pri":""}" data-prup="${esc(c.cena)}|retorno">Importar retorno</button>`:""}</div>${c.retornos.map(f=>prdArq(f,"retorno")).join("")}${c.alinhados.map(f=>prdArq(f,"retorno alinhado pelo Codex")).join("")}`,`${c.retornos.map(f=>prdArq(f,"retorno")).join("")}${c.alinhados.map(f=>prdArq(f,"retorno alinhado pelo Codex")).join("")}<div class="pra"><button class="btn sm" data-prup="${esc(c.cena)}|retorno">Importar outra tentativa</button></div>`);
+   const s4=passo(4,"Conferência",e.passo===4,!!(conf&&conf.ok),!conf?`<p class="prd">${c.retornos.length?"O Codex mede quadros, fps e atraso do retorno (dreamface.py confere).":"Depois do retorno."}</p>`:`${conf.ok?`<p class="prd ok">Medidas certas${conf.alinhado?" no retorno alinhado":""}.</p>`:`<ul class="prav">${conf.avisos.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>`}<details class="prcf"><summary>Relatório completo</summary><pre>${esc(conf.txt)}</pre></details>`);
+   corpo=s1+s2+s3+s4+passo(5,"Olhar a boca",e.passo===5,c.olho==="ok",`<p class="prd">Boca, rosto e naturalidade. Na montagem o som é sempre a narração aprovada, nunca o áudio do retorno.</p>`)}
+  corpo+=`<div class="prolho"><button class="btn sm ${c.olho==="ok"?"pri":""}" data-prolho="${esc(c.cena)}|ok" aria-pressed="${c.olho==="ok"}">${I.ck}${c.tipo==="pessoa"?"Boca e rosto ok":"Take ok"}</button><button class="btn sm" data-prolho="${esc(c.cena)}|refazer" aria-pressed="${c.olho==="refazer"}">Refazer</button>${c.olho?`<button class="linkbtn" data-prolho="${esc(c.cena)}|">Desmarcar</button>`:""}${c.obs?`<span class="muted">Obs.: ${esc(c.obs)}</span>`:""}</div>`}
+ return`<section class="prc2 on">${head}<div class="prb">${tipoSel}${e.p&&!e.fim?`<p class="prprox"><b>${e.quem==="voce"?"Sua vez":"Com o Codex"}:</b> ${esc(e.p)}</p>`:""}${sending}${corpo}</div></section>`}
+
+/* duração do arquivo antes de subir: avisa na hora se o retorno do DreamFace voltou curto */
+const durDe=file=>new Promise(res=>{const v=document.createElement("video"),u=URL.createObjectURL(file);v.preload="metadata";v.onloadedmetadata=()=>{const d=v.duration;URL.revokeObjectURL(u);res(isFinite(d)?d:null)};v.onerror=()=>{URL.revokeObjectURL(u);res(null)};v.src=u});
+const b64De=file=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>rej(new Error("não li o arquivo"));r.readAsDataURL(file)});
+async function prdSobe(file){const a=PRD.alvo;PRD.alvo=null;if(!a||!file)return;
+ if(!/\.mp4$|video\/mp4/i.test(file.name+" "+file.type)){toast("Use um arquivo MP4.",true);return}
+ if(file.size>25*1024*1024){toast("Arquivo acima de 25 MB. Suba direto no Drive, na pasta gerados da rodada.",true);return}
+ const d=PRD.det[a.nome],r=d&&d.rodadas.find(x=>x.rodada===a.rod),c=r&&r.cenas.find(x=>x.cena===a.cena),dur=await durDe(file);let aviso="";
+ if(a.tipo==="retorno"&&c&&c.par&&dur){const fps=+c.par.fps||30,falta=Math.round((c.par.quadros/fps-dur)*fps);if(Math.abs(falta)>=1)aviso=falta>0?`Voltou ${falta} ${falta===1?"quadro":"quadros"} mais curto. O Codex cobre o fim na montagem, sem cortar a fala.`:`Voltou ${-falta} ${falta===-1?"quadro":"quadros"} mais longo. O Codex corta o excesso no fim.`}
+ const cr=await pedirTexto(a.tipo==="take"?"Créditos do Flow":"Créditos do DreamFace",`Quantos créditos ${a.tipo==="take"?"do Flow":"do DreamFace"} esta geração gastou? Fica anotado na cena. Deixe vazio se não souber.${dur?`<br><span class="muted">Arquivo: ${esc(file.name)} · ${segs(dur)}</span>`:""}`,"Importar","ex.: 10");
+ const k=a.nome+"|"+a.rod+"|"+a.cena;PRD.envia[k]=`Enviando ${file.name} (${(file.size/1048576).toFixed(1).replace(".",",")} MB)…`;render();
+ try{const b=await b64De(file),res=await api("importarProd",a.nome,a.rod,a.cena,a.tipo,b,cr.replace(/[^\d,\.]/g,""));delete PRD.envia[k];if(c&&c.olho==="refazer"&&a.tipo==="take")await api("salvarProd",a.nome,a.rod,{cena:a.cena,olho:""}).catch(()=>{});toast(`${res.nome} salvo em gerados.${aviso?" "+aviso:""}`,!!aviso);prdDet(a.nome,true)}
+ catch(err){delete PRD.envia[k];render();toast("Não subiu: "+err.message,true)}}
+async function prdCredito(nome,rod){$("#mbox").innerHTML=`<h3>Anotar créditos</h3><p>Créditos gastos fora de uma importação (um teste, uma tentativa descartada). Ficam no producao.json desta rodada.</p><div class="prcrf"><div class="seg" id="crf">${["Flow","DreamFace","outro"].map((f,i)=>`<button data-f="${f}" aria-pressed="${i===0}">${f}</button>`).join("")}</div><input id="crq" type="number" min="0" step="1" placeholder="Quantos" inputmode="numeric"><input id="crn" placeholder="Nota (opcional): cena, tentativa…"></div><div class="row"><button class="btn" data-m="0">Cancelar</button><button class="btn pri" data-m="1">Anotar</button></div>`;
+ $("#modal").classList.add("on");$("#crf").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;e.stopPropagation();$("#crf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+ const ok=await new Promise(res=>{$("#modal").onclick=e=>{const b=e.target.closest("[data-m]");if(!b&&e.target.id!=="modal")return;$("#modal").classList.remove("on");res(b&&b.dataset.m==="1")}});if(!ok)return;
+ const f=$("#crf [aria-pressed=true]").dataset.f,q=$("#crq").value,n=$("#crn").value;if(!(+q>0)){toast("Diga quantos créditos.",true);return}
+ try{await api("salvarProd",nome,rod,{credito:{ferramenta:f,qtd:q,nota:n}});toast("Anotado.");prdDet(nome,true)}catch(err){toast("Não anotei: "+err.message,true)}}
+async function prdVer(id){if(PRD.vid[id]){const v=PRD.vid[id];if(v.url)URL.revokeObjectURL(v.url);delete PRD.vid[id];render();return}
+ Object.keys(PRD.vid).forEach(x=>{const v=PRD.vid[x];if(v.url)URL.revokeObjectURL(v.url);delete PRD.vid[x]});PRD.vlo[id]=1;render();
+ try{const r=await api("getArquivoProd",id);if(r.b64){const b=atob(r.b64),u=new Uint8Array(b.length);for(let j=0;j<b.length;j++)u[j]=b.charCodeAt(j);PRD.vid[id]={url:URL.createObjectURL(new Blob([u],{type:r.tipo||"video/mp4"}))}}else PRD.vid[id]=r}
+ catch(err){PRD.vid[id]={erro:err.message}}delete PRD.vlo[id];render();const v=document.querySelector(`[data-prvid="${CSS.escape(id)}"]`);if(v)v.play().catch(()=>{})}
+A.producao=()=>{const{nome,rod}=prdSub();let inp=$("#prdFile");if(!inp){inp=document.createElement("input");inp.type="file";inp.accept="video/mp4,.mp4";inp.id="prdFile";inp.hidden=true;document.body.appendChild(inp);inp.onchange=()=>{const f=inp.files[0];inp.value="";prdSobe(f)}}
+ $("#main").onclick=async e=>{const t=e.target.closest("button,a");if(!t)return;
+  if(t.id==="prdRe"){if(nome)prdDet(nome,true);else{PRD.det={};prdLista(true)}toast("Lendo o Drive de novo…");return}
+  const d=PRD.det[nome],r=d&&d.rodadas&&(d.rodadas.find(x=>x.rodada===rod)||d.rodadas[0]),rk=r?r.rodada:"",cena=x=>r&&r.cenas.find(c=>c.cena===x);
+  if(t.dataset.prrod!=null){location.hash=prdHash(nome,t.dataset.prrod);return}
+  if(t.dataset.prop){PRD.open[t.dataset.prop]=!t.closest(".prc2").classList.contains("on");render();return}
+  if(t.dataset.prgo){e.preventDefault();PRD.open[nome+"|"+rk+"|"+t.dataset.prgo]=true;render();const el=$("#prc_"+t.dataset.prgo);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(t.dataset.prcpt){const c=cena(t.dataset.prcpt),p=c&&(c.prompt||(c.tipo==="pessoa"?PROMPT_LIPSYNC:""));try{await navigator.clipboard.writeText(p);toast("Prompt copiado. Cole no Flow.")}catch(_){toast("Não consegui copiar",true)}return}
+  if(t.dataset.prcp){const f=r&&r.extras.find(x=>x.id===t.dataset.prcp);try{await navigator.clipboard.writeText(f.txt||"");toast("Prompt copiado.")}catch(_){toast("Não consegui copiar",true)}return}
+  if(t.dataset.prver){prdVer(t.dataset.prver);return}
+  if(t.dataset.prup){const[c,tipo]=t.dataset.prup.split("|");PRD.alvo={nome,rod:rk,cena:c,tipo};inp.click();return}
+  if(t.dataset.prcred){prdCredito(nome,rk);return}
+  const salva=async(patch,msg)=>{try{await api("salvarProd",nome,rk,patch);toast(msg);prdDet(nome,true)}catch(err){toast("Não salvou: "+err.message,true)}};
+  if(t.dataset.prtipo){const[c,tp]=t.dataset.prtipo.split("|"),x=cena(c);if(x&&x.tipo!==tp){x.tipo=tp;render();salva({cena:c,tipo:tp},`Cena ${c}: ${PTIPO[tp]}.`)}return}
+  if(t.dataset.prolho!=null){const[c,o]=t.dataset.prolho.split("|"),x=cena(c);let obs;if(o==="refazer"){obs=await pedirTexto(`Refazer a cena ${c}`,"O que precisa mudar? O Codex lê isso antes de gerar de novo.","Marcar para refazer","ex.: a boca some no fim, o rosto mudou");if(!obs)return}
+   if(x){x.olho=o||undefined;if(o==="ok")PRD.open[nome+"|"+rk+"|"+c]=false;render()}salva(Object.assign({cena:c,olho:o},obs!=null?{obs}:o===""?{obs:""}:{}),o==="ok"?`Cena ${c} pronta.`:o==="refazer"?`Cena ${c} marcada para refazer.`:`Cena ${c} desmarcada.`);return}
+ };
+ if(!A.producao.pl){A.producao.pl=1;$("#main").addEventListener("play",e=>{if(route()==="producao"&&e.target.tagName==="VIDEO")document.querySelectorAll("video").forEach(v=>{if(v!==e.target&&!v.paused)v.pause()})},true)}};
+
+/* ---------- VSL (22/12/2026): avaliar a VSL por partes, como os criativos ----------
+ * O texto vem do Google Doc (linhas [TÍTULO] separam as partes); o Doc não é alterado.
+ * Avaliação, comentário, edição e o trecho correspondente da VSL antiga ficam em _ofertas/<COD>.vsl.json (vsl.gs).
+ * Quem reescreve é o Tiago ou o copy chief: o painel só registra. */
+const VS={d:{},lo:{},sel:null,pt:false,tr:{},trLo:false,cmp:{},ed:null,add:false};
+function vsLoad(force){const of=S.of;if(VS.lo[of])return;VS.lo[of]=1;api("getVsl",of,!!force).then(r=>{VS.d[of]=r},e=>{VS.d[of]={erro:e.message}}).finally(()=>{VS.lo[of]=0;if(route()==="vsl")render();else nav()})}
+const vsAtual=()=>{const d=VS.d[S.of];if(!d||!d.vsls||!d.vsls.length)return null;return d.vsls.find(v=>v.id===VS.sel)||d.vsls[0]};
+const vsTxt=p=>p.editado?p.editado.texto:p.texto;
+/* palavras faladas (o que está entre [ ] não entra no áudio) e tempo a ~150 palavras por minuto */
+const vsPal=t=>String(t||"").replace(/\[[^\]]*\]/g," ").split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w)).length;
+let VS_WPM=160;const vsTempo=n=>{const s=Math.round(n/VS_WPM*60);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)};
+const vsFaixa=r=>{const m=String(r||"").toUpperCase().match(/PT\s*(\d{1,3})\s*(?:[–-]\s*(?:PT)?\s*(\d{1,3}))?/);return m?[+m[1],+(m[2]||m[1])]:null};
+const vsPT2=n=>"PT"+(n<10?"0"+n:n),vsFaixaTxt=f=>f?(vsPT2(f[0])+(f[1]!==f[0]?"–"+vsPT2(f[1]):"")):"";
+/* trecho da antiga: o que a parte escolheu; leads e oferta usam o que está no cadastro da oferta */
+function vsAnt(p,a){if(!a||!a.partes)return null;let f=vsFaixa(p.antiga);
+ if(!f&&p.lead)f=vsFaixa(a.lead);if(!f&&/offer|oferta|prezz|pitch/i.test(p.titulo)&&vsFaixa(a.pitch)){const i=vsFaixa(a.pitch)[0];f=[i,Math.max(i,...Object.keys(a.partes).map(Number))]}
+ if(!f)return null;const t=Object.keys(a.partes).filter(k=>+k>=f[0]&&+k<=f[1]).sort((x,y)=>x-y).map(k=>a.partes[k]).filter(Boolean).join("\n\n");return{f,t,auto:!p.antiga}}
+const vsPT=t=>VS.tr[t];
+function vsTraduz(textos){const falta=[...new Set(textos.filter(t=>t&&VS.tr[t]==null))];if(!falta.length||VS.trLo)return;VS.trLo=true;
+ api("traduzirVsl",falta).then(r=>{falta.forEach((t,i)=>VS.tr[t]=r[i]||t)},e=>{falta.forEach(t=>VS.tr[t]=t);VS.pt=false;toast("Não traduzi agora: "+e.message+". Mostrando em italiano.",true)}).finally(()=>{VS.trLo=false;if(route()==="vsl")render()})}
+const vsParas=t=>String(t||"").split(/\n{2,}/).map(x=>`<p>${esc(x).replace(/\n/g,"<br>").replace(/\[([^\]]*)\]/g,'<span class="vsnota">[$1]</span>')}</p>`).join("");
+const VDL={aprovado:["Aprovada","ok"],ajustar:["Ajustar","warn"],descartado:["Descartada","bad"]};
+
+R.vsl=()=>{const d=VS.d[S.of];if(!d)vsLoad();
+ const topo=x=>`<div class="ph"><div><h1>VSL</h1><p class="sub">Avalie a VSL por partes, como os criativos. O texto vem do Google Doc, que não é alterado. A reescrita fica com você ou o copy chief.</p></div>${x||""}</div>`;
+ const form=`<div class="vsadd"><label>Link do Google Doc da VSL<input id="vsLink" placeholder="https://docs.google.com/document/d/…" autocomplete="off"></label><label>Nome<input id="vsNome" placeholder="ex.: VSL nova · 3 leads" autocomplete="off"></label><p class="muted">As partes são separadas pelas linhas que têm só um título entre colchetes, como [LEAD A - ORIGINAL] ou [BIG OFFER]. O Doc precisa estar compartilhado com a conta do painel.</p><div class="row"><button class="btn pri" id="vsAddOk">Adicionar VSL</button>${VS.add?`<button class="btn" id="vsAddX">Cancelar</button>`:""}</div></div>`;
+ if(!d)return topo()+`<p class="loading">Lendo a VSL no Google Doc…</p>`;
+ if(d.erro)return topo(`<button class="btn sm" id="vsRe">Tentar de novo</button>`)+`<p class="empty">Não consegui ler: ${esc(d.erro)}</p>`;
+ const v=vsAtual();if(!v||VS.add)return topo()+(v?"":`<p class="tip" style="padding:0 0 12px">Nenhuma VSL desta oferta no painel ainda.</p>`)+form;
+ if(v.erro)return topo(`<button class="btn sm" id="vsRe">Atualizar</button>`)+`<p class="empty">${esc(v.nome)}: ${esc(v.erro)}</p><div class="pra"><a class="btn sm" href="${esc(v.doc)}" target="_blank" rel="noopener">Abrir o Doc ↗</a><button class="btn sm" data-vsrm="${esc(v.id)}">Tirar do painel</button></div>`;
+ const a=d.antiga||{};{const dm=String(a.duracao||'').match(/^(\d+):(\d\d)$/),pa=Object.values(a.partes||{}).reduce((t,x)=>t+vsPal(x),0),w=dm?pa/(+dm[1]+dm[2]/60):0;VS_WPM=w>=120&&w<=230?w:160}
+ const ps=v.partes.filter(p=>!p.briefing),brief=v.partes.find(p=>p.briefing),leads=ps.filter(p=>p.lead),corpo=ps.filter(p=>!p.lead);
+ const nA=ps.filter(p=>p.decisao==="aprovado").length,nJ=ps.filter(p=>p.decisao==="ajustar").length,nD=ps.filter(p=>p.decisao==="descartado").length,nF=ps.length-nA-nJ-nD;
+ const pCorpo=corpo.filter(p=>p.decisao!=="descartado").reduce((t,p)=>t+vsPal(vsTxt(p)),0),pLead=leads.length?Math.round(leads.reduce((t,p)=>t+vsPal(vsTxt(p)),0)/leads.length):0;
+ if(VS.pt)vsTraduz([...ps.map(vsTxt),...Object.keys(VS.cmp).filter(k=>VS.cmp[k]).map(k=>{const p=ps.find(x=>x.chave===k),o=p&&vsAnt(p,a);return o?o.t:""})]);
+ const sel=d.vsls.length>1?`<div class="seg">${d.vsls.map(x=>`<button data-vssel="${esc(x.id)}" aria-pressed="${x===v}">${esc(x.nome)}</button>`).join("")}</div>`:"";
+ const resumo=`<div class="vsres"><div class="vsrt"><div><b>${esc(v.nome)}</b> <span class="muted">· ${ps.length} partes${leads.length>1?` · ${leads.length} leads`:""} · ~${vsTempo(pCorpo+pLead)} de áudio${a.duracao?` (a antiga tem ${esc(a.duracao)}; ritmo de fala dela)`:""}</span></div>
+  <div class="pra"><a class="btn sm" href="${esc(v.doc)}" target="_blank" rel="noopener">Abrir o Doc ↗</a><button class="btn sm" id="vsBaixa">Baixar o texto final</button><button class="btn sm" id="vsAdd">Outra VSL</button><button class="btn sm" id="vsRe">Atualizar</button></div></div>
+  ${v.versoes>1?`<p class="muted vsver">O Doc tem ${v.versoes} versões (abas). Estou usando a última${v.versao?`, “${esc(v.versao)}”`:""}. Para avaliar outra, abra a aba no Google Docs, copie o link (ele traz <span class="mono">?tab=</span>) e use “Outra VSL”.</p>`:""}<div class="prbar big"><i style="width:${ps.length?100*(ps.length-nF)/ps.length:0}%"></i></div>
+  <p class="vscnt">${nA?`<span class="pill ok">${nA} ${nA===1?"aprovada":"aprovadas"}</span>`:""}${nJ?`<span class="pill warn">${nJ} para ajustar</span>`:""}${nD?`<span class="pill bad">${nD} ${nD===1?"descartada":"descartadas"}</span>`:""}${nF?`<span class="pill">${nF} sem avaliação</span>`:`<span class="muted">Todas avaliadas.</span>`}</p>
+  <div class="vsbar"><div class="seg"><button data-vspt="0" aria-pressed="${!VS.pt}">Italiano</button><button data-vspt="1" aria-pressed="${VS.pt}">Português</button></div>${VS.pt&&VS.trLo?`<span class="muted"><span class="spin"></span> traduzindo…</span>`:""}${a.erro?`<span class="muted">VSL antiga: ${esc(a.erro)}</span>`:!a.doc?`<span class="muted">Sem VSL antiga cadastrada na oferta.</span>`:`<a class="muted" href="${esc(a.doc)}" target="_blank" rel="noopener">VSL antiga: ${Object.keys(a.partes||{}).length} partes (PT)</a>`}</div></div>`;
+ const card=p=>{const dl=VDL[p.decisao],t=vsTxt(p),o=vsAnt(p,a),ed=VS.ed===p.chave,cmp=VS.cmp[p.chave],ver=VS.pt?(vsPT(t)||t):t,n=vsPal(t);
+  const antBtn=`<button class="vsant" data-vsant="${esc(p.chave)}" title="Trecho da VSL antiga que esta parte substitui">${o?`Antiga: ${vsFaixaTxt(o.f)}${o.auto?" (cadastro)":""}`:"Ligar à antiga"}</button>`;
+  let corpo;
+  if(ed)corpo=`<textarea class="vsta" id="vsta" rows="${Math.min(24,Math.max(6,Math.ceil(t.length/90)))}">${esc(t)}</textarea><p class="muted">Edite em ${esc(IDI[OF().idioma]||"italiano")}. O que está entre [ ] não entra no áudio. O Doc original não muda.</p><div class="pra"><button class="btn sm" data-vsedx="1">Cancelar</button>${p.editado?`<button class="btn sm" data-vsvolta="${esc(p.chave)}">Voltar ao texto do Doc</button>`:""}<button class="btn sm pri" data-vssalva="${esc(p.chave)}">Salvar</button></div>`;
+  else if(cmp&&o){const x=VS.pt?(vsPT(o.t)!=null&&vsPT(t)!=null?diffPal(vsPT(o.t),vsPT(t)):null):diffPal(o.t,t);
+   corpo=x?`<p class="muted vsig">${x.igual}% igual à antiga${VS.pt?" (comparando as traduções)":""}</p><div class="vscmp"><div><small>Antiga · ${vsFaixaTxt(o.f)}</small><div class="vstx">${x.a}</div></div><div><small>Nova</small><div class="vstx">${x.b}</div></div></div>`:`<p class="loading">Traduzindo para comparar…</p>`}
+  else corpo=`<div class="vstx">${vsParas(ver)}</div>`;
+  return`<article class="vsc ${dl?dl[1]:""} ${(cmp&&o)||ed?"wide":""}" id="vs_${esc(p.chave)}"><header class="vsh"><h3>${esc(p.titulo)}</h3><span class="muted nums">${n} palavras · ~${vsTempo(n)}</span>${p.editado?tg("editado por você","mud"):""}${dl?`<span class="pill ${dl[1]}">${dl[0]}</span>`:""}${antBtn}</header>
+  ${p.comentario?`<p class="cpw">Seu comentário: “${esc(p.comentario)}”</p>`:""}${corpo}
+  ${ed?"":`<div class="cpa">${o?`<button class="btn sm" data-vscmp="${esc(p.chave)}" aria-pressed="${!!cmp}">${cmp?"Ver só a nova":"Comparar com a antiga"}</button>`:""}<button class="btn sm" data-vsed="${esc(p.chave)}">${I.pen}Editar</button><button class="btn sm" data-vsd="${esc(p.chave)}|ajustar" aria-pressed="${p.decisao==="ajustar"}">Ajustar</button><button class="btn sm" data-vsd="${esc(p.chave)}|descartado" aria-pressed="${p.decisao==="descartado"}">Descartar</button><button class="btn sm pri" data-vsd="${esc(p.chave)}|aprovado" aria-pressed="${p.decisao==="aprovado"}">${I.ck}Aprovar</button></div>`}</article>`};
+ return topo(sel)+resumo+(brief?`<details class="vsbrief"><summary>Briefing do Doc</summary><div class="vstx">${vsParas(brief.texto)}</div></details>`:"")
+  +(leads.length?`<section class="cpp"><div class="cpph"><div><h3>${leads.length>1?`Leads · ${leads.length} variações`:"Lead"}</h3><p>${leads.length>1?"Lado a lado, cada uma com o próprio sim. O resto do corpo é igual para todas.":""}</p></div></div><div class="vsleads" style="--n:${Math.min(3,leads.length)}">${leads.map(card).join("")}</div></section>`:"")
+  +`<section class="cpp"><div class="cpph"><div><h3>Corpo</h3><p>${corpo.length} partes, na ordem do Doc.</p></div></div><div class="vslist">${corpo.map(card).join("")}</div></section>`
+  +(v.soltas&&v.soltas.length?`<p class="tip">Avaliações de partes que não existem mais no Doc (título mudou): ${v.soltas.map(esc).join(", ")}.</p>`:"")
+  +`<p class="tip"><button class="linkbtn" data-vsrm="${esc(v.id)}">Tirar esta VSL do painel</button> (o Doc continua igual)</p>`};
+
+function vsFinal(v){const ps=v.partes.filter(p=>!p.briefing&&p.decisao!=="descartado");return ps.map(p=>`[${p.titulo}]\n\n${vsTxt(p)}`).join("\n\n")+"\n"}
+A.vsl=()=>{$("#main").onclick=async e=>{const t=e.target.closest("button,a");if(!t)return;const v=vsAtual(),of=S.of,p=k=>v&&v.partes.find(x=>x.chave===k);
+ const salva=async(k,patch,msg)=>{try{await api("salvarVsl",of,v.id,k,patch);if(msg)toast(msg);vsLoad(true)}catch(err){toast("Não salvou: "+err.message,true);vsLoad(true)}};
+ if(t.id==="vsRe"){vsLoad(true);toast("Lendo o Doc de novo…");return}
+ if(t.id==="vsAdd"){VS.add=true;render();return}
+ if(t.id==="vsAddX"){VS.add=false;render();return}
+ if(t.id==="vsAddOk"){const l=$("#vsLink").value.trim(),n=$("#vsNome").value.trim();if(!l){toast("Cole o link do Doc.",true);return}t.disabled=true;t.textContent="Lendo o Doc…";
+  try{const r=await api("addVsl",of,l,n);VS.add=false;VS.sel=r.id;toast(`VSL adicionada: ${r.partes} partes.`);vsLoad(true)}catch(err){t.disabled=false;t.textContent="Adicionar VSL";toast(err.message,true)}return}
+ if(t.dataset.vssel){VS.sel=t.dataset.vssel;VS.cmp={};VS.ed=null;render();return}
+ if(t.dataset.vspt){VS.pt=t.dataset.vspt==="1";render();return}
+ if(t.id==="vsBaixa"){const b=new Blob([vsFinal(v)],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),x=document.createElement("a");x.href=u;x.download=(v.nome||"VSL").replace(/[^\w\- ]+/g,"").trim()+".txt";document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast("Texto final baixado: tudo menos o descartado, com as suas edições.");return}
+ if(t.dataset.vsrm){if(!await confirmar("Tirar a VSL do painel?","As avaliações e edições dela somem do painel. O Google Doc continua igual.","Tirar"))return;try{await api("removerVsl",of,t.dataset.vsrm);VS.sel=null;toast("Tirada do painel.");vsLoad(true)}catch(err){toast(err.message,true)}return}
+ if(t.dataset.vscmp){VS.cmp[t.dataset.vscmp]=!VS.cmp[t.dataset.vscmp];render();return}
+ if(t.dataset.vsed){VS.ed=t.dataset.vsed;VS.cmp[VS.ed]=false;render();const x=$("#vsta");if(x){x.focus();x.setSelectionRange(0,0)}return}
+ if(t.dataset.vsedx){VS.ed=null;render();return}
+ if(t.dataset.vssalva){const k=t.dataset.vssalva,x=p(k),nv=$("#vsta").value.trim();VS.ed=null;if(x&&nv!==vsTxt(x).trim()){x.editado=nv===x.texto.trim()?undefined:{texto:nv};render();salva(k,{texto:nv===x.texto.trim()?"":nv},"Edição salva.")}else render();return}
+ if(t.dataset.vsvolta){const k=t.dataset.vsvolta,x=p(k);VS.ed=null;if(x){x.editado=undefined;render()}salva(k,{texto:""},"Voltou ao texto do Doc.");return}
+ if(t.dataset.vsant){const k=t.dataset.vsant,x=p(k),a=(VS.d[of]||{}).antiga||{},ks=Object.keys(a.partes||{}).sort((x,y)=>x-y);if(!ks.length){toast("A VSL antiga não está cadastrada na oferta.",true);return}
+  const r=await pedirTexto(`Trecho da antiga para “${x.titulo}”`,`Quais partes da VSL antiga esta parte substitui? A antiga vai de PT${ks[0]} a PT${ks[ks.length-1]}. Escreva assim: <b>PT05-PT12</b> (ou só PT07). Para desligar, escreva <b>nenhum</b>.`,"Ligar",x.antiga||"PT05-PT12");if(!r)return;
+  const nn=/^nenhum/i.test(r)?"":r;if(nn&&!vsFaixa(nn)){toast("Use o formato PT05-PT12.",true);return}x.antiga=nn?vsFaixaTxt(vsFaixa(nn)).replace("–","-"):undefined;VS.cmp[k]=!!nn;render();salva(k,{antiga:x.antiga||""},nn?"Ligada à antiga.":"Desligada da antiga.");return}
+ if(t.dataset.vsd){const[k,dc]=t.dataset.vsd.split("|"),x=p(k);if(!x)return;let com="";
+  if(x.decisao===dc){x.decisao=undefined;x.comentario=undefined;render();salva(k,{decisao:""},"Avaliação desfeita.");return}
+  if(dc==="ajustar"){com=await pedirTexto(`Ajustar “${x.titulo}”`,"O que precisa mudar? Fica anotado na parte, para você ou o copy chief reescrever.","Marcar para ajustar","ex.: abrir com a cena da vizinha; tirar o número de tortas");if(!com)return}
+  x.decisao=dc;x.comentario=com||undefined;render();
+  const prox=v.partes.find(y=>!y.briefing&&!y.decisao&&y!==x);salva(k,{decisao:dc,comentario:com||""},dc==="aprovado"?(prox?`Aprovada. Próxima: ${prox.titulo}.`:"Aprovada. Todas avaliadas."):dc==="ajustar"?"Marcada para ajustar.":"Descartada.");
+  if(dc==="aprovado"&&prox){const el=$("#vs_"+CSS.escape(prox.chave));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}return}
+ }};
+
+function vsPend(){const v=vsAtual();return v?v.partes.filter(p=>!p.briefing&&!p.decisao).length:0}
 /* ---------- REFERÊNCIAS ---------- */
 const TIPOS={receita:"Receitas e estilo de vida","estilo de vida":"Estilo de vida",cura:"Cura ou tratamento",emag:"Emagrecimento"};
 /* Biblioteca de formatos de edição (página própria, a mesma do painel antigo). */
