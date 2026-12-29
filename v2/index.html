@@ -668,7 +668,7 @@ A.copy=()=>{$("#main").onclick=async e=>{
 
 /* ---------- AVALIAR: vídeo em destaque + catálogo agrupado pelo que muda + aprovação em lote ---------- */
 const AVG=[["hook","Só o hook muda","Mesmo corpo e CTA, começo novo. Mudança pequena: dá para aprovar em lote.","peq"],["ab","A/B","Uma única diferença em relação ao original.","peq"],["otim","Otimização","Mexe numa peça do que já vende (voz, formato, edição, outro hook).","med"],["teste","Teste","Mensagem nova: vale assistir com calma.","novo"],["vsl","VSL","Blocos de 2 minutos da VSL, na ordem. O que você anotar no Ajustar vai também com o tempo da VSL inteira.","novo"]];
-function ganchoPt(id,nome){const it=((S.rot&&S.rot[id]||{}).itens||[]).find(x=>x.nome===nome);if(!it)return"";const v=String(it.volta||"").match(/\*\*\s*(?:hook|gancho)\s*\*\*\s*\n+([^\n]+)/i),t=(v?v[1]:it.pt&&it.pt.hook||"").replace(/\*\*/g,"").trim();if(!t)return"";
+function ganchoPt(id,nome){const it=itemRot(S.rot&&S.rot[id],nome);if(!it)return"";const v=String(it.volta||"").match(/\*\*\s*(?:hook|gancho)\s*\*\*\s*\n+([^\n]+)/i),t=(v?v[1]:it.pt&&it.pt.hook||"").replace(/\*\*/g,"").trim();if(!t)return"";
  const fr=t.match(/[^.!?…]+[.!?…]*/g)||[t];let o=fr[0].trim();if(o.length<32&&fr[1])o+=" "+fr[1].trim();return o.length>96?o.slice(0,93).replace(/\s+\S*$/,"")+"…":o.replace(/\.$/,"")}
 /* Busca os roteiros dos pedidos que aparecem no Avaliar, só para dar nome aos vídeos. */
 let AVT=false;async function avTitulos(){if(AVT)return;AVT=true;let mudou=false;try{for(const id of [...new Set([...pend(),...feitos()].filter(x=>/^Ver o vídeo$/.test(avInfo(x.p,{nome:x.i.nome}).muda[0])||avInfo(x.p,{nome:x.i.nome}).tit===String(x.p.pedido||"").split("\n")[0]).map(x=>x.p.id))].slice(0,8))if(!S.rot[id]){await cpLoad(id);mudou=true}}finally{AVT=false}
@@ -1000,7 +1000,7 @@ function edForm(it,emIt,attr){const o=OF(),idi=IDI[o.idioma]||o.idioma||"idioma"
 function edMudou(it,novo,emIt){const out={};["hook","corpo","cta"].forEach(k=>{if(novo[k]===undefined)return;const base=emIt?it[k]:(it.pt[k]||it[k]);if(String(novo[k]).trim()!==String(base||"").trim())out[k]=novo[k]});return out}
 /* Editar a copy de um vídeo que já foi produzido: o Codex refaz o vídeo com o texto exato (custa produção de novo). */
 async function edCopy(id,nome){$("#sheet").classList.add("on");$("#panel").classList.add("wide");$("#panel").innerHTML=`<p class="loading">Lendo o roteiro…</p>`;
- let it=null;try{const d=S.rot[id]&&!S.rot[id].erro?S.rot[id]:(S.rot[id]=await api("getRoteiros",id));it=(d.itens||[]).find(x=>x.nome===nome)}catch(err){$("#panel").innerHTML=`<p class="loading">Não deu certo: ${esc(err.message)}</p>`;return}
+ let it=null;try{const d=S.rot[id]&&!S.rot[id].erro?S.rot[id]:(S.rot[id]=await api("getRoteiros",id));it=itemRot(d,nome)}catch(err){$("#panel").innerHTML=`<p class="loading">Não deu certo: ${esc(err.message)}</p>`;return}
  const o=OF(),idi=IDI[o.idioma]||o.idioma||"idioma",head=`<div class="ph2"><h3><small>${esc(nome)}</small>Editar a copy deste vídeo</h3><button class="x" data-close aria-label="Fechar">${I.x}</button></div>`;
  if(!it||!it.achou){$("#panel").innerHTML=head+`<div class="pbody"><p class="empty">Não achei o roteiro deste vídeo em “1 roteiros”. Use <b>Ajustar</b> e descreva a mudança em português.</p></div>`;return}
  const draw=()=>{$("#panel").innerHTML=head+`<div class="pbody" style="padding:16px 18px"><div class="tip" style="margin-bottom:14px"><b>Atenção ao custo:</b> este vídeo já foi produzido. Mudar a copy agora faz o Codex <b>produzir de novo</b> (voz, cenas e edição), com nome novo. Use para salvar um criativo que vale a pena. Nos próximos, revise a copy na aba <b>Copy</b>, antes de virar vídeo.</div>
@@ -1012,7 +1012,7 @@ async function edCopy(id,nome){$("#sheet").classList.add("on");$("#panel").class
   if(!await confirmar("Refazer este vídeo com a copy nova?",`O Codex vai ${S.edIt?"usar o seu texto":"adaptar o seu texto para o "+esc(idi)} e produzir de novo (custo de produção). O vídeo atual sai do Avaliar quando o novo chegar.`,"Mandar refazer"))return;
   $("#edgo").disabled=true;toast("Salvando…");
   try{if(S.edIt)await api("salvarCopy",id,nome,novo);else await api("salvarCopyPt",id,nome,mud);
-   await api("avaliar",id,nome,"ajustar",S.edIt?"Copy editada no painel: refaça com o texto exato do roteiro (seção Editado pelo Tiago), com nome novo":"Copy editada no painel (em português): adapte a seção Versão do Tiago em português ao idioma da oferta e refaça com nome novo");
+   await api("avaliar",id,nome,"ajustar",S.edIt?"Copy editada no painel: refaça com o texto exato do roteiro (seção Editado pelo Tiago), com nome novo"+rotOnde(nome):"Copy editada no painel (em português): adapte a seção Versão do Tiago em português ao idioma da oferta e refaça com nome novo"+rotOnde(nome));
    delete CMP[id+"|"+nome];delete S.rot[id];$("#sheet").classList.remove("on");toast(S.edIt?"Copy salva. O vídeo voltou para o Codex refazer.":"Sua versão foi para o Codex adaptar e refazer o vídeo.");await load()}
   catch(err){$("#edgo").disabled=false;toast("Não salvou: "+err.message,true)}}};
  S.edIt=false;draw()}
@@ -1061,8 +1061,10 @@ async function ccChief(){const d=CMP[S.cmpId+"|"+S.cmpNome]||{},tas=[...document
  else{const N=(d.pt||{}).nova||{};t=[N.hook,N.corpo,N.cta].filter(Boolean).join("\n\n")}
  let ok=true;try{await navigator.clipboard.writeText(t)}catch(_){ok=false}window.open(CCHIEF,"_blank","noopener");toast(ok?"Copy copiada. No Copy Chief, é só colar (Cmd+V).":"Abri o Copy Chief, mas não consegui copiar o texto.",!ok)}
 /* ---------- editar dentro do Comparar (sempre em português; o Codex adapta) ---------- */
+/* V2, V3… são o mesmo roteiro da V1: acha pelo nome exato ou pelo código sem o _Vn. */
+const rotOnde=n=>/_V(\d+)$/i.test(n)&&!/_V1$/i.test(n)?" (roteiro: 1 roteiros/"+n.replace(/_V\d+$/i,"_V1")+".md)":"",baseNome=n=>String(n||"").replace(/_V\d+$/i,"").toUpperCase(),itemRot=(d,nome)=>{const xs=(d&&d.itens)||[];return xs.find(x=>x.nome===nome)||xs.find(x=>baseNome(x.nome)===baseNome(nome))};
 async function abrirEd(){const id=S.cmpId,nome=S.cmpNome;$("#panel").innerHTML=`<p class="loading">Abrindo a copy para editar…</p>`;
- try{let d=S.rot[id];if(!d||d.erro)d=S.rot[id]=await api("getRoteiros",id);const it=(d.itens||[]).find(x=>x.nome===nome);
+ try{let d=S.rot[id];if(!d||d.erro)d=S.rot[id]=await api("getRoteiros",id);const it=itemRot(d,nome);
   if(!it||!it.achou){toast("Não achei o roteiro deste vídeo. Use Ajustar e descreva a mudança.",true);S.cmpEd=false;drawCmp();return}
   S.cmpIt=it;S.cmpEd=true;drawCmp()}catch(err){toast("Não abriu: "+err.message,true);S.cmpEd=false;drawCmp()}}
 function drawCmpEd(){const d=CMP[S.cmpId+"|"+S.cmpNome],it=S.cmpIt,O=d.pt.original,inteiro=/^VSL/.test(d.fonte)||(!O.hook&&!O.cta),v=k=>it.pt[k]||it[k]||"";
@@ -1087,7 +1089,7 @@ function drawCmpEd(){const d=CMP[S.cmpId+"|"+S.cmpNome],it=S.cmpIt,O=d.pt.origin
   if(prod&&!await confirmar("Refazer este vídeo com a copy nova?",`O Codex vai adaptar o seu texto para o ${esc(idi)} e produzir de novo (custo de produção). O vídeo atual sai do Avaliar quando o novo chegar.`,"Mandar refazer"))return;
   const id=S.cmpId,nome=S.cmpNome;$("#edgo").disabled=true;toast("Salvando…");
   try{await api("salvarCopyPt",id,nome,mud);
-   if(prod)await api("avaliar",id,nome,"ajustar","Copy editada no painel (em português): adapte a seção Versão do Tiago em português ao idioma da oferta e refaça com nome novo");
+   if(prod)await api("avaliar",id,nome,"ajustar","Copy editada no painel (em português): adapte a seção Versão do Tiago em português ao idioma da oferta e refaça com nome novo"+rotOnde(nome));
    else p.status=await api("avaliarCopy",id,[nome],"ajustar","Editei em português no painel: adapte ao idioma da oferta (seção Versão do Tiago em português)");
    delete CMP[id+"|"+nome];delete S.rot[id];S.cmpEd=false;$("#sheet").classList.remove("on");toast(prod?"Sua versão foi para o Codex adaptar e refazer o vídeo.":"Sua versão foi para o Codex adaptar. Ela volta na aba Copy para você conferir.");await load()}
   catch(err){$("#edgo").disabled=false;toast("Não salvou: "+err.message,true)}}}
