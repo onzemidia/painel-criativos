@@ -437,6 +437,12 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 const EXEC="https://script.google.com/macros/s/AKfycbx6jnz6vu7bhgZUHI8zonJyVAtH86K1o9goxvQSapG4jlSuomYG8KSnubD_RQSHlXl5/exec";
 const api=(fn,...a)=>fetch(EXEC,{method:"POST",body:JSON.stringify({fn:fn,args:a}),credentials:"omit",redirect:"follow"})
   .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(x=>{if(!x.ok)throw new Error(x.erro);return x.r});
+const apiT=(ms,fn,...a)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(EXEC,{method:"POST",body:JSON.stringify({fn:fn,args:a}),credentials:"omit",redirect:"follow",signal:c.signal})
+  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(x=>{if(!x.ok){const e=new Error(x.erro);e.srv=true;throw e}return x.r}).finally(()=>clearTimeout(t))};
+/* Envio do ajuste em sinal fraco: se a resposta se perde, pergunta ao servidor se chegou; se não, manda de novo (o servidor não duplica). */
+async function enviaSeguro(id,nome,pac){pac.envio=nome+"."+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ const chegou=async()=>{for(let i=0;i<6;i++){await new Promise(r=>setTimeout(r,i?5000:2500));try{const r=await apiT(20000,"ajusteEnviado",pac.envio);if(!r)return null;if(!r.rodando)return r}catch(_){}}return null};
+ for(let t=1;;t++){try{return await apiT(120000,"pedirAjusteVideo",id,nome,pac)}catch(err){if(err.srv||t>=3)throw err;toast(t===1?"O sinal caiu no envio. Conferindo se chegou…":"Ainda conferindo, tentando de novo…");const r=await chegou();if(r)return r}}}
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=x=>x==null?"—":(x*100).toFixed(x<.1?1:0).replace(".",",")+"%",brl=x=>x==null?"—":"R$ "+Math.round(x).toLocaleString("pt-BR");
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -960,12 +966,12 @@ async function ajEnviar(){const k=S.ajK,d=ajD(k),x=ajAcha(k);if(S.ajEnv||!x)retu
  const us=[...new Set(notas.flatMap(n=>n.imgs||[]))].filter(q=>d.prints[q]),ix=new Map(us.map((q,j)=>[q,j]));
  const pac={inicio:avVsl(x.p,x.i)?vslIni(x.i):null,velocidade:d.vel||1,geral:d.geral||"",notas:notas.map(n=>({ini:n.ini,fim:n.fim,tipo:n.tipo||"",txt:n.txt||"",imgs:(n.imgs||[]).filter(q=>ix.has(q)).map(q=>ix.get(q))})),prints:us.map(q=>d.prints[q].reuse?{reuse:d.prints[q].reuse}:{type:d.prints[q].type,data:d.prints[q].data.split(",")[1]})};
  const foto=JSON.stringify(pac.notas)+pac.geral+pac.velocidade;S.ajEnv=true;ajRes();
- try{await api("pedirAjusteVideo",x.p.id,x.i.nome,pac);S.ajEnv=false;S.ajNotas=null;
+ try{await enviaSeguro(x.p.id,x.i.nome,pac);S.ajEnv=false;S.ajNotas=null;
   const e=AJ[k],agora=e?JSON.stringify(ajVale(e).map(n=>({ini:n.ini,fim:n.fim,tipo:n.tipo||"",txt:n.txt||"",imgs:(n.imgs||[]).filter(q=>ix.has(q)).map(q=>ix.get(q))})))+(e.geral||"")+(e.vel||1):foto;
   if(agora!==foto){toast("Enviado, mas você continuou escrevendo: o que mudou ficou no rascunho.");ajRes();await load();return}
   delete AJ[k];if(S.ajK===k){const nx=pend().find(y=>avKey(y)!==k);if(nx)S.avFoco=avKey(nx);fechaAj()}else ajGrava();
   toast(`Ajuste enviado${us.length?` com ${us.length} ${us.length===1?"print":"prints"}`:""}. No Codex: “processa a fila”.`);await load()}
- catch(err){S.ajEnv=false;ajRes();toast("Não enviou: "+err.message+". O rascunho continua salvo.",true)}}
+ catch(err){S.ajEnv=false;ajRes();toast("Não enviou: "+(err.srv?err.message:"o sinal caiu 3 vezes. Tente quando a conexão melhorar")+". O rascunho continua salvo.",true)}}
 
 /* Atalhos de teclado no Avaliar (computador): A aprova, D descarta, J ajusta, C copy, E editar copy, ← → navega. */
 document.addEventListener("keydown",e=>{if(route()!=="avaliar"||S.ajK||e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
