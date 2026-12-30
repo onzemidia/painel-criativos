@@ -435,14 +435,22 @@ h2{font:500 20px var(--serif);margin:30px 0 4px}
 <div id="tour"></div>
 <script>
 const EXEC="https://script.google.com/macros/s/AKfycbx6jnz6vu7bhgZUHI8zonJyVAtH86K1o9goxvQSapG4jlSuomYG8KSnubD_RQSHlXl5/exec";
-const api=(fn,...a)=>fetch(EXEC,{method:"POST",body:JSON.stringify({fn:fn,args:a}),credentials:"omit",redirect:"follow"})
-  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(x=>{if(!x.ok)throw new Error(x.erro);return x.r});
-const apiT=(ms,fn,...a)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(EXEC,{method:"POST",body:JSON.stringify({fn:fn,args:a}),credentials:"omit",redirect:"follow",signal:c.signal})
-  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(x=>{if(!x.ok){const e=new Error(x.erro);e.srv=true;throw e}return x.r}).finally(()=>clearTimeout(t))};
-/* Envio do ajuste em sinal fraco: se a resposta se perde, pergunta ao servidor se chegou; se não, manda de novo (o servidor não duplica). */
-async function enviaSeguro(id,nome,pac){pac.envio=nome+"."+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
- const chegou=async()=>{for(let i=0;i<6;i++){await new Promise(r=>setTimeout(r,i?5000:2500));try{const r=await apiT(20000,"ajusteEnviado",pac.envio);if(!r)return null;if(!r.rodando)return r}catch(_){}}return null};
- for(let t=1;;t++){try{return await apiT(120000,"pedirAjusteVideo",id,nome,pac)}catch(err){if(err.srv||t>=3)throw err;toast(t===1?"O sinal caiu no envio. Conferindo se chegou…":"Ainda conferindo, tentando de novo…");const r=await chegou();if(r)return r}}}
+/* Chamada ao servidor: leva a chave do painel e um código de envio. Se o sinal cair, tenta de novo
+   (até 3 vezes); o servidor reconhece o código e não grava duas vezes. */
+const QUEM=(()=>{const u=navigator.userAgent;return(/iPhone|iPad/.test(u)?"iPhone":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":"PC")+" "+(/CriOS|Chrome/.test(u)?"Chrome":/Safari/.test(u)?"Safari":/Firefox/.test(u)?"Firefox":"")})();
+let CHAVE="";try{CHAVE=localStorage.getItem("chavePainel")||""}catch(_){}
+let PCH=null;
+function pedeChave(errada){return PCH||(PCH=(async()=>{try{const v=await pedirTexto(errada?"Chave errada":"Chave do painel",(errada?"Essa chave não confere. ":"")+"Digite a chave do painel. Ela fica guardada neste aparelho; você só digita de novo se limpar o navegador.","Entrar","xxxx-xxxx-xxxx");
+ if(!v)throw new Error("Sem a chave o painel não abre");CHAVE=v.trim().toLowerCase();try{localStorage.setItem("chavePainel",CHAVE)}catch(_){}}finally{PCH=null}})())}
+function chamada(fn,a,envio){const c=new AbortController(),tm=setTimeout(()=>c.abort(),fn==="importarProd"?300000:120000);
+ return fetch(EXEC,{method:"POST",body:JSON.stringify({fn:fn,args:a,chave:CHAVE,envio:envio,quem:QUEM}),credentials:"omit",redirect:"follow",signal:c.signal})
+  .then(r=>{if(!r.ok)throw new Error("o servidor do Google falhou (HTTP "+r.status+")");return r.json()},e=>{throw new Error(e&&e.name==="AbortError"?"demorou demais":"o sinal caiu")})
+  .then(x=>{if(!x.ok){const e=new Error(x.erro==="CHAVE"?"chave do painel errada":x.erro);e.srv=true;e.chave=x.erro==="CHAVE";throw e}return x.r}).finally(()=>clearTimeout(tm))}
+async function api(fn,...a){const envio=fn+"."+Date.now().toString(36)+Math.random().toString(36).slice(2,8);let pediu=0;
+ for(let t=1;;t++){try{return await chamada(fn,a,envio)}catch(err){
+  if(err.chave){if(pediu++>=3)throw err;await pedeChave(!!CHAVE);t--;continue}
+  if(err.srv||t>=3)throw err;await new Promise(r=>setTimeout(r,t*2500))}}}
+async function enviaSeguro(id,nome,pac){return api("pedirAjusteVideo",id,nome,pac)}
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=x=>x==null?"—":(x*100).toFixed(x<.1?1:0).replace(".",",")+"%",brl=x=>x==null?"—":"R$ "+Math.round(x).toLocaleString("pt-BR");
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -462,6 +470,8 @@ const IDI={it:"italiano",fr:"francês",es:"espanhol",en:"inglês",de:"alemão",p
 function toast(m,err){const t=$("#toast");t.textContent=m;t.style.background=err?"#5a2a22":"";t.style.color=err?"#fff":"";t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),err?6000:3200)}
 function toastUndo(m,id){const t=$("#toast");t.innerHTML=`${esc(m)} <button id="undo" style="margin-left:10px;background:none;border:0;color:var(--a);font:inherit;font-weight:600;cursor:pointer">Desfazer</button>`;t.style.background="";t.style.color="";t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),8000);
  $("#undo").onclick=async()=>{t.textContent="Recuperando…";try{await api("restaurarPedido",id);toast(`${id} voltou.`);load()}catch(err){toast("Não recuperou: "+err.message,true)}}}
+function toastDesf(m,id,nome){const t=$("#toast");t.innerHTML=`${esc(m)} <button id="undo" style="margin-left:10px;background:none;border:0;color:var(--a);font:inherit;font-weight:600;cursor:pointer;padding:6px 2px">Desfazer</button>`;t.style.background="";t.style.color="";t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),8000);
+ $("#undo").onclick=async()=>{t.textContent="Desfazendo…";try{await api("desfazerAvaliacao",id,nome);toast("Desfeito: voltou para avaliar.");S.avFoco=null;await load()}catch(err){toast("Não desfez: "+err.message,true)}}}
 function pedirTexto(t,p,ok,ph){return new Promise(res=>{$("#mbox").innerHTML=`<h3>${esc(t)}</h3><p>${p}</p><textarea id="ptx" rows="3" placeholder="${esc(ph||"")}" style="width:100%;margin:10px 0 4px;background:var(--bg,#111);border:1px solid var(--line);border-radius:8px;color:var(--t);font:inherit;font-size:14.5px;padding:10px;resize:vertical"></textarea><div class="row"><button class="btn" data-pt="0">Cancelar</button><button class="btn pri" data-pt="1">${esc(ok||"Enviar")}</button></div>`;$("#modal").classList.add("on");const x=$("#ptx");setTimeout(()=>x.focus(),50);
  const fim=v=>{$("#modal").classList.remove("on");$("#mbox").onclick=null;x.onkeydown=null;res(v)};$("#mbox").onclick=e=>{const b=e.target.closest("[data-pt]");if(!b)return;e.stopPropagation();fim(b.dataset.pt==="1"?x.value.trim():"")};$("#modal").onclick=e=>{if(e.target.id==="modal")fim("")};x.onkeydown=e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))fim(x.value.trim());if(e.key==="Escape")fim("")}})}
 function confirmar(t,p,ok){$("#mbox").innerHTML=`<h3>${esc(t)}</h3><p>${p}</p><div class="row"><button class="btn" data-m="0">Cancelar</button><button class="btn pri" data-m="1">${esc(ok||"Confirmar")}</button></div>`;$("#modal").classList.add("on");
@@ -765,8 +775,8 @@ A.avaliar=()=>{adianta();avTitulos();$("#main").oninput=e=>{const t=e.target;if(
  if(b.dataset.avdrive){S.avDrive=S.avFoco;render();return}
  if(b.dataset.foco){S.avFoco=b.dataset.foco;S.playing=false;render();if(innerWidth<=760)window.scrollTo({top:0,behavior:"smooth"});return}
  if(b.dataset.ler){ler(b.dataset.ler);return}
- if(b.dataset.d){const x=byK(S.avFoco);if(!x)return;let com="";if(b.dataset.d==="ajustar"){abreAj(S.avFoco);return}
-  b.disabled=true;try{await api("avaliar",x.p.id,x.i.nome,b.dataset.d,com);toast(`${avInfo(x.p,x.i).tit}: ${b.dataset.d}`);const nx=pend().filter(y=>avKey(y)!==S.avFoco)[0];S.avFoco=nx?avKey(nx):S.avFoco;S.playing=false;await load()}catch(err){toast("Não salvou: "+err.message,true);b.disabled=false}}}};
+ if(b.dataset.d){if(Date.now()<(S.trava||0))return;const x=byK(S.avFoco);if(!x)return;let com="";if(b.dataset.d==="ajustar"){abreAj(S.avFoco);return}
+  b.disabled=true;try{await api("avaliar",x.p.id,x.i.nome,b.dataset.d,com);S.trava=Date.now()+900;toastDesf(`${avInfo(x.p,x.i).tit}: ${b.dataset.d}`,x.p.id,x.i.nome);const nx=pend().filter(y=>avKey(y)!==S.avFoco)[0];S.avFoco=nx?avKey(nx):S.avFoco;S.playing=false;await load()}catch(err){toast("Não salvou: "+err.message,true);b.disabled=false}}}};
 
 
 /* ---------- JANELA DE AJUSTE (18/12/2026, refeita no mesmo dia depois da inspeção) ----------
@@ -800,7 +810,15 @@ const ajAcha=k=>[...pend(),...feitos()].find(y=>avKey(y)===k);
 /* ---- prévia: uma busca por vídeo, guardada enquanto a página está aberta ---- */
 const PRV={};
 function buscaPrevia(k){const c=PRV[k];if(c&&!c.erro)return c.p;const x=ajAcha(k);if(!x)return Promise.resolve();const o=PRV[k]={lo:true};
- return o.p=api("getPrevia",x.p.id,x.i.nome).then(r=>{o.lo=false;if(r&&r.b64){const b=atob(r.b64),u=new Uint8Array(b.length);for(let j=0;j<b.length;j++)u[j]=b.charCodeAt(j);o.url=URL.createObjectURL(new Blob([u],{type:r.tipo||"video/mp4"}))}else o.sem=r&&r.velha?"velha":"sem"},()=>{o.lo=false;o.erro=true})}
+ const ck=location.origin+"/__previa/"+encodeURIComponent(x.p.id+"/"+x.i.nome);
+ return o.p=(async()=>{let cc=null,guard=null,ver="";
+  try{cc=await caches.open("previas");const h=await cc.match(ck);if(h){ver=h.headers.get("x-ver")||"";guard=await h.blob()}}catch(_){}
+  const r=await api("getPrevia",x.p.id,x.i.nome,guard?ver:"");o.lo=false;
+  if(r&&r.mesma&&guard){o.url=URL.createObjectURL(guard);return}
+  if(r&&r.b64){const b=atob(r.b64),u=new Uint8Array(b.length);for(let j=0;j<b.length;j++)u[j]=b.charCodeAt(j);const bl=new Blob([u],{type:r.tipo||"video/mp4"});o.url=URL.createObjectURL(bl);
+   if(cc&&r.ver){try{await cc.put(ck,new Response(bl,{headers:{"x-ver":r.ver,"content-type":bl.type}}));const ks=await cc.keys();for(const q of ks.slice(0,Math.max(0,ks.length-30)))await cc.delete(q)}catch(_){}}return}
+  if(guard&&cc)try{await cc.delete(ck)}catch(_){}
+  o.sem=r&&r.velha?"velha":"sem"})().catch(()=>{o.lo=false;o.erro=true})}
 let PFT=null,PFR=false;
 function adianta(){clearTimeout(PFT);PFT=setTimeout(async()=>{if(PFR||route()!=="avaliar")return;PFR=true;try{const q=pend().map(avKey),i=Math.max(0,q.indexOf(S.avFoco)),n=innerWidth<=760?1:4;
  for(const k of [...q.slice(i),...q.slice(0,i)].slice(0,n)){if(route()!=="avaliar")break;if(!PRV[k])await buscaPrevia(k)}}finally{PFR=false}},1200)}

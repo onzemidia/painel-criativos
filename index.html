@@ -419,8 +419,9 @@ const base=n=>String(n).toUpperCase().replace(/_V\d+$/,"");
 
 /* dados reais: google.script.run */
 const EXEC="https://script.google.com/macros/s/AKfycbx6jnz6vu7bhgZUHI8zonJyVAtH86K1o9goxvQSapG4jlSuomYG8KSnubD_RQSHlXl5/exec";
-const api=(fn,...a)=>fetch(EXEC,{method:"POST",body:JSON.stringify({fn:fn,args:a}),credentials:"omit",redirect:"follow"})
-  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(x=>{if(!x.ok)throw new Error(x.erro);return x.r}).catch(e=>{throw String(e&&e.message||e)});
+let CHAVE="";try{CHAVE=localStorage.getItem("chavePainel")||""}catch(_){}
+const api=(fn,...a)=>fetch(EXEC,{method:"POST",body:JSON.stringify({fn:fn,args:a,chave:CHAVE,quem:"painel antigo"}),credentials:"omit",redirect:"follow"})
+  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(x=>{if(!x.ok){if(x.erro==="CHAVE"){const v=prompt(CHAVE?"Chave errada. Digite a chave do painel:":"Digite a chave do painel:");if(v){CHAVE=v.trim().toLowerCase();try{localStorage.setItem("chavePainel",CHAVE)}catch(_){}return api(fn,...a)}throw new Error("Sem a chave o painel não abre")}throw new Error(x.erro)}return x.r}).catch(e=>{throw String(e&&e.message||e)});
 const S={role:localStorage["painel.role"]||"MT",pedidos:[],uploads:[],at:null,loaded:false};
 function save(){localStorage["painel.role"]=S.role}
 function prep(p){
